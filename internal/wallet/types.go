@@ -6,15 +6,10 @@ import (
 )
 
 type WalletType string
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 05ee9d0 (Added filter to wallets (#66))
 
 type WalletFilter struct {
 	IsFiat *bool
 }
-<<<<<<< HEAD
 
 type DebitWalletPayload struct {
 	OwnerID               string
@@ -57,7 +52,3 @@ type LedgerEntry struct {
 	Wallet                *WalletResponse
 	DBTransaction         *ent.Tx
 }
-=======
->>>>>>> e7a5b07 (Revert "Added filter to wallets (#63)" (#65))
-=======
->>>>>>> 05ee9d0 (Added filter to wallets (#66))
