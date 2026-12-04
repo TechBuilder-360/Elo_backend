@@ -87,6 +87,56 @@ type ComplexityRoot struct {
 		ID             func(childComplexity int) int
 	}
 
+	InvoiceDetail struct {
+		AdminResolution           func(childComplexity int) int
+		Amount                    func(childComplexity int) int
+		CancellationFeeAmount     func(childComplexity int) int
+		CancellationFeePercentage func(childComplexity int) int
+		CancelledAt               func(childComplexity int) int
+		CompletedAt               func(childComplexity int) int
+		CreatedAt                 func(childComplexity int) int
+		Currency                  func(childComplexity int) int
+		CustomerConfirmed         func(childComplexity int) int
+		CustomerConfirmedAt       func(childComplexity int) int
+		CustomerDisputeReason     func(childComplexity int) int
+		CustomerDisputed          func(childComplexity int) int
+		CustomerDisputedAt        func(childComplexity int) int
+		Description               func(childComplexity int) int
+		DisputePeriodExpiresAt    func(childComplexity int) int
+		DueAt                     func(childComplexity int) int
+		FulfillmentStatus         func(childComplexity int) int
+		GracePeriodExpiresAt      func(childComplexity int) int
+		HoldingAmount             func(childComplexity int) int
+		ID                        func(childComplexity int) int
+		InvoicerConfirmed         func(childComplexity int) int
+		InvoicerConfirmedAt       func(childComplexity int) int
+		InvoicerOwnerID           func(childComplexity int) int
+		Items                     func(childComplexity int) int
+		MobilizationAmount        func(childComplexity int) int
+		MobilizationPercentage    func(childComplexity int) int
+		PaidAmount                func(childComplexity int) int
+		PaidAt                    func(childComplexity int) int
+		PaymentStatus             func(childComplexity int) int
+		RecipientEmail            func(childComplexity int) int
+		RecipientName             func(childComplexity int) int
+		RecipientOwnerID          func(childComplexity int) int
+		Reference                 func(childComplexity int) int
+		RefundedAmount            func(childComplexity int) int
+		SettledAmount             func(childComplexity int) int
+		Status                    func(childComplexity int) int
+		Terms                     func(childComplexity int) int
+		Title                     func(childComplexity int) int
+	}
+
+	InvoiceItem struct {
+		Description func(childComplexity int) int
+		ID          func(childComplexity int) int
+		Quantity    func(childComplexity int) int
+		Status      func(childComplexity int) int
+		TotalAmount func(childComplexity int) int
+		UnitPrice   func(childComplexity int) int
+	}
+
 	LoginResponse struct {
 		AccessToken func(childComplexity int) int
 		ExpireAt    func(childComplexity int) int
@@ -94,20 +144,28 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
-		AddBusinessWallet          func(childComplexity int, currencyCode string, walletType model.WalletType) int
-		BusinessDetail             func(childComplexity int, input model.BusinessDetail) int
-		DeleteDocument             func(childComplexity int, input model.RemoveDocumentInput) int
-		GenerateStablecoin         func(childComplexity int, input *model.StablecoinInput) int
-		GenerateStaticNubanAccount func(childComplexity int, walletType *model.WalletType) int
-		Login                      func(childComplexity int, input model.Login) int
-		Logout                     func(childComplexity int) int
-		NubanTransfer              func(childComplexity int, input model.TransferPayload) int
-		RegisterBusiness           func(childComplexity int, input model.RegisterBusinessInput) int
-		Registration               func(childComplexity int, input model.Registration) int
-		RequestOtp                 func(childComplexity int, input *model.RequestOtp) int
-		RequestUserVerification    func(childComplexity int, input model.VerificationPayload) int
-		UpdateProfile              func(childComplexity int, input model.UpdateProfileInput) int
-		UploadDocument             func(childComplexity int, input model.DocumentInput) int
+		AddBusinessWallet              func(childComplexity int, currencyCode string, walletType model.WalletType) int
+		BusinessDetail                 func(childComplexity int, input model.BusinessDetail) int
+		CancelInvoiceByBusiness        func(childComplexity int, input model.CancelInvoiceByBusinessInput) int
+		CancelInvoiceByCustomer        func(childComplexity int, input model.CancelInvoiceByCustomerInput) int
+		ConfirmInvoiceFulfillment      func(childComplexity int, input model.ConfirmInvoiceFulfillmentInput) int
+		DeleteDocument                 func(childComplexity int, input model.RemoveDocumentInput) int
+		GenerateInvoice                func(childComplexity int, input model.CreateInvoiceInput) int
+		GenerateStablecoin             func(childComplexity int, input *model.StablecoinInput) int
+		GenerateStaticNubanAccount     func(childComplexity int, walletType *model.WalletType) int
+		Login                          func(childComplexity int, input model.Login) int
+		Logout                         func(childComplexity int) int
+		NubanTransfer                  func(childComplexity int, input model.TransferPayload) int
+		PayInvoice                     func(childComplexity int, input model.PayInvoiceInput) int
+		RaiseInvoiceConcern            func(childComplexity int, input model.RaiseInvoiceConcernInput) int
+		RegisterBusiness               func(childComplexity int, input model.RegisterBusinessInput) int
+		Registration                   func(childComplexity int, input model.Registration) int
+		RequestOtp                     func(childComplexity int, input *model.RequestOtp) int
+		RequestUserVerification        func(childComplexity int, input model.VerificationPayload) int
+		SendInvoiceEmail               func(childComplexity int, invoiceID string) int
+		SettlePartialInvoiceCompletion func(childComplexity int, input model.PartialInvoiceCompletionInput) int
+		UpdateProfile                  func(childComplexity int, input model.UpdateProfileInput) int
+		UploadDocument                 func(childComplexity int, input model.DocumentInput) int
 	}
 
 	NubanTransferDetail struct {
@@ -126,20 +184,23 @@ type ComplexityRoot struct {
 	}
 
 	Query struct {
-		Business              func(childComplexity int, id string) int
-		BusinessNubanAccounts func(childComplexity int) int
-		BusinessStablecoins   func(childComplexity int, filter *model.StablecoinFilter) int
-		BusinessWallet        func(childComplexity int, currencyCode string, walletType model.WalletType) int
-		BusinessWallets       func(childComplexity int, walletType model.WalletType, filter *model.WalletFilter) int
-		Currencies            func(childComplexity int, filter *model.CurrencyFilter) int
-		FindBusiness          func(childComplexity int, name *string, service *string, limit *int32) int
-		GetCategories         func(childComplexity int) int
-		GetDocuments          func(childComplexity int) int
-		GetKYBDocuments       func(childComplexity int) int
-		GetUserBusinsses      func(childComplexity int) int
-		Me                    func(childComplexity int) int
-		MyBusinesses          func(childComplexity int) int
-		Transaction           func(childComplexity int, id string) int
+		Business               func(childComplexity int, id string) int
+		BusinessNubanAccounts  func(childComplexity int) int
+		BusinessStablecoins    func(childComplexity int, filter *model.StablecoinFilter) int
+		BusinessWallet         func(childComplexity int, currencyCode string, walletType model.WalletType) int
+		BusinessWallets        func(childComplexity int, walletType model.WalletType, filter *model.WalletFilter) int
+		Currencies             func(childComplexity int, filter *model.CurrencyFilter) int
+		FindBusiness           func(childComplexity int, name *string, service *string, limit *int32) int
+		GetCategories          func(childComplexity int) int
+		GetDocuments           func(childComplexity int) int
+		GetInvoice             func(childComplexity int, id string, callerOwnerID *string) int
+		GetInvoices            func(childComplexity int, filter *model.InvoiceFilterInput) int
+		GetKYBDocuments        func(childComplexity int) int
+		GetOutstandingInvoices func(childComplexity int, recipientOwnerID string, currency *string) int
+		GetUserBusinsses       func(childComplexity int) int
+		Me                     func(childComplexity int) int
+		MyBusinesses           func(childComplexity int) int
+		Transaction            func(childComplexity int, id string) int
 	}
 
 	RegistrationResponse struct {
@@ -497,6 +558,314 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.complexity.DynamicNubanAccountDetail.ID(childComplexity), true
 
+	case "InvoiceDetail.admin_resolution":
+		if e.complexity.InvoiceDetail.AdminResolution == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.AdminResolution(childComplexity), true
+
+	case "InvoiceDetail.amount":
+		if e.complexity.InvoiceDetail.Amount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Amount(childComplexity), true
+
+	case "InvoiceDetail.cancellation_fee_amount":
+		if e.complexity.InvoiceDetail.CancellationFeeAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CancellationFeeAmount(childComplexity), true
+
+	case "InvoiceDetail.cancellation_fee_percentage":
+		if e.complexity.InvoiceDetail.CancellationFeePercentage == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CancellationFeePercentage(childComplexity), true
+
+	case "InvoiceDetail.cancelled_at":
+		if e.complexity.InvoiceDetail.CancelledAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CancelledAt(childComplexity), true
+
+	case "InvoiceDetail.completed_at":
+		if e.complexity.InvoiceDetail.CompletedAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CompletedAt(childComplexity), true
+
+	case "InvoiceDetail.created_at":
+		if e.complexity.InvoiceDetail.CreatedAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CreatedAt(childComplexity), true
+
+	case "InvoiceDetail.currency":
+		if e.complexity.InvoiceDetail.Currency == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Currency(childComplexity), true
+
+	case "InvoiceDetail.customer_confirmed":
+		if e.complexity.InvoiceDetail.CustomerConfirmed == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CustomerConfirmed(childComplexity), true
+
+	case "InvoiceDetail.customer_confirmed_at":
+		if e.complexity.InvoiceDetail.CustomerConfirmedAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CustomerConfirmedAt(childComplexity), true
+
+	case "InvoiceDetail.customer_dispute_reason":
+		if e.complexity.InvoiceDetail.CustomerDisputeReason == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CustomerDisputeReason(childComplexity), true
+
+	case "InvoiceDetail.customer_disputed":
+		if e.complexity.InvoiceDetail.CustomerDisputed == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CustomerDisputed(childComplexity), true
+
+	case "InvoiceDetail.customer_disputed_at":
+		if e.complexity.InvoiceDetail.CustomerDisputedAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.CustomerDisputedAt(childComplexity), true
+
+	case "InvoiceDetail.description":
+		if e.complexity.InvoiceDetail.Description == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Description(childComplexity), true
+
+	case "InvoiceDetail.dispute_period_expires_at":
+		if e.complexity.InvoiceDetail.DisputePeriodExpiresAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.DisputePeriodExpiresAt(childComplexity), true
+
+	case "InvoiceDetail.due_at":
+		if e.complexity.InvoiceDetail.DueAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.DueAt(childComplexity), true
+
+	case "InvoiceDetail.fulfillment_status":
+		if e.complexity.InvoiceDetail.FulfillmentStatus == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.FulfillmentStatus(childComplexity), true
+
+	case "InvoiceDetail.grace_period_expires_at":
+		if e.complexity.InvoiceDetail.GracePeriodExpiresAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.GracePeriodExpiresAt(childComplexity), true
+
+	case "InvoiceDetail.holding_amount":
+		if e.complexity.InvoiceDetail.HoldingAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.HoldingAmount(childComplexity), true
+
+	case "InvoiceDetail.id":
+		if e.complexity.InvoiceDetail.ID == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.ID(childComplexity), true
+
+	case "InvoiceDetail.invoicer_confirmed":
+		if e.complexity.InvoiceDetail.InvoicerConfirmed == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.InvoicerConfirmed(childComplexity), true
+
+	case "InvoiceDetail.invoicer_confirmed_at":
+		if e.complexity.InvoiceDetail.InvoicerConfirmedAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.InvoicerConfirmedAt(childComplexity), true
+
+	case "InvoiceDetail.invoicer_owner_id":
+		if e.complexity.InvoiceDetail.InvoicerOwnerID == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.InvoicerOwnerID(childComplexity), true
+
+	case "InvoiceDetail.items":
+		if e.complexity.InvoiceDetail.Items == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Items(childComplexity), true
+
+	case "InvoiceDetail.mobilization_amount":
+		if e.complexity.InvoiceDetail.MobilizationAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.MobilizationAmount(childComplexity), true
+
+	case "InvoiceDetail.mobilization_percentage":
+		if e.complexity.InvoiceDetail.MobilizationPercentage == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.MobilizationPercentage(childComplexity), true
+
+	case "InvoiceDetail.paid_amount":
+		if e.complexity.InvoiceDetail.PaidAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.PaidAmount(childComplexity), true
+
+	case "InvoiceDetail.paid_at":
+		if e.complexity.InvoiceDetail.PaidAt == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.PaidAt(childComplexity), true
+
+	case "InvoiceDetail.payment_status":
+		if e.complexity.InvoiceDetail.PaymentStatus == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.PaymentStatus(childComplexity), true
+
+	case "InvoiceDetail.recipient_email":
+		if e.complexity.InvoiceDetail.RecipientEmail == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.RecipientEmail(childComplexity), true
+
+	case "InvoiceDetail.recipient_name":
+		if e.complexity.InvoiceDetail.RecipientName == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.RecipientName(childComplexity), true
+
+	case "InvoiceDetail.recipient_owner_id":
+		if e.complexity.InvoiceDetail.RecipientOwnerID == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.RecipientOwnerID(childComplexity), true
+
+	case "InvoiceDetail.reference":
+		if e.complexity.InvoiceDetail.Reference == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Reference(childComplexity), true
+
+	case "InvoiceDetail.refunded_amount":
+		if e.complexity.InvoiceDetail.RefundedAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.RefundedAmount(childComplexity), true
+
+	case "InvoiceDetail.settled_amount":
+		if e.complexity.InvoiceDetail.SettledAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.SettledAmount(childComplexity), true
+
+	case "InvoiceDetail.status":
+		if e.complexity.InvoiceDetail.Status == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Status(childComplexity), true
+
+	case "InvoiceDetail.terms":
+		if e.complexity.InvoiceDetail.Terms == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Terms(childComplexity), true
+
+	case "InvoiceDetail.title":
+		if e.complexity.InvoiceDetail.Title == nil {
+			break
+		}
+
+		return e.complexity.InvoiceDetail.Title(childComplexity), true
+
+	case "InvoiceItem.description":
+		if e.complexity.InvoiceItem.Description == nil {
+			break
+		}
+
+		return e.complexity.InvoiceItem.Description(childComplexity), true
+
+	case "InvoiceItem.id":
+		if e.complexity.InvoiceItem.ID == nil {
+			break
+		}
+
+		return e.complexity.InvoiceItem.ID(childComplexity), true
+
+	case "InvoiceItem.quantity":
+		if e.complexity.InvoiceItem.Quantity == nil {
+			break
+		}
+
+		return e.complexity.InvoiceItem.Quantity(childComplexity), true
+
+	case "InvoiceItem.status":
+		if e.complexity.InvoiceItem.Status == nil {
+			break
+		}
+
+		return e.complexity.InvoiceItem.Status(childComplexity), true
+
+	case "InvoiceItem.total_amount":
+		if e.complexity.InvoiceItem.TotalAmount == nil {
+			break
+		}
+
+		return e.complexity.InvoiceItem.TotalAmount(childComplexity), true
+
+	case "InvoiceItem.unit_price":
+		if e.complexity.InvoiceItem.UnitPrice == nil {
+			break
+		}
+
+		return e.complexity.InvoiceItem.UnitPrice(childComplexity), true
+
 	case "LoginResponse.access_token":
 		if e.complexity.LoginResponse.AccessToken == nil {
 			break
@@ -542,6 +911,42 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.complexity.Mutation.BusinessDetail(childComplexity, args["input"].(model.BusinessDetail)), true
 
+	case "Mutation.cancel_invoice_by_business":
+		if e.complexity.Mutation.CancelInvoiceByBusiness == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_cancel_invoice_by_business_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.CancelInvoiceByBusiness(childComplexity, args["input"].(model.CancelInvoiceByBusinessInput)), true
+
+	case "Mutation.cancel_invoice_by_customer":
+		if e.complexity.Mutation.CancelInvoiceByCustomer == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_cancel_invoice_by_customer_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.CancelInvoiceByCustomer(childComplexity, args["input"].(model.CancelInvoiceByCustomerInput)), true
+
+	case "Mutation.confirm_invoice_fulfillment":
+		if e.complexity.Mutation.ConfirmInvoiceFulfillment == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_confirm_invoice_fulfillment_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.ConfirmInvoiceFulfillment(childComplexity, args["input"].(model.ConfirmInvoiceFulfillmentInput)), true
+
 	case "Mutation.deleteDocument":
 		if e.complexity.Mutation.DeleteDocument == nil {
 			break
@@ -553,6 +958,18 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.complexity.Mutation.DeleteDocument(childComplexity, args["input"].(model.RemoveDocumentInput)), true
+
+	case "Mutation.generate_invoice":
+		if e.complexity.Mutation.GenerateInvoice == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_generate_invoice_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.GenerateInvoice(childComplexity, args["input"].(model.CreateInvoiceInput)), true
 
 	case "Mutation.generateStablecoin":
 		if e.complexity.Mutation.GenerateStablecoin == nil {
@@ -609,6 +1026,30 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.complexity.Mutation.NubanTransfer(childComplexity, args["input"].(model.TransferPayload)), true
 
+	case "Mutation.pay_invoice":
+		if e.complexity.Mutation.PayInvoice == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_pay_invoice_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.PayInvoice(childComplexity, args["input"].(model.PayInvoiceInput)), true
+
+	case "Mutation.raise_invoice_concern":
+		if e.complexity.Mutation.RaiseInvoiceConcern == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_raise_invoice_concern_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.RaiseInvoiceConcern(childComplexity, args["input"].(model.RaiseInvoiceConcernInput)), true
+
 	case "Mutation.registerBusiness":
 		if e.complexity.Mutation.RegisterBusiness == nil {
 			break
@@ -656,6 +1097,30 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.complexity.Mutation.RequestUserVerification(childComplexity, args["input"].(model.VerificationPayload)), true
+
+	case "Mutation.send_invoice_email":
+		if e.complexity.Mutation.SendInvoiceEmail == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_send_invoice_email_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.SendInvoiceEmail(childComplexity, args["invoice_id"].(string)), true
+
+	case "Mutation.settle_partial_invoice_completion":
+		if e.complexity.Mutation.SettlePartialInvoiceCompletion == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_settle_partial_invoice_completion_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Mutation.SettlePartialInvoiceCompletion(childComplexity, args["input"].(model.PartialInvoiceCompletionInput)), true
 
 	case "Mutation.updateProfile":
 		if e.complexity.Mutation.UpdateProfile == nil {
@@ -837,12 +1302,48 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.complexity.Query.GetDocuments(childComplexity), true
 
+	case "Query.get_invoice":
+		if e.complexity.Query.GetInvoice == nil {
+			break
+		}
+
+		args, err := ec.field_Query_get_invoice_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Query.GetInvoice(childComplexity, args["id"].(string), args["caller_owner_id"].(*string)), true
+
+	case "Query.get_invoices":
+		if e.complexity.Query.GetInvoices == nil {
+			break
+		}
+
+		args, err := ec.field_Query_get_invoices_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Query.GetInvoices(childComplexity, args["filter"].(*model.InvoiceFilterInput)), true
+
 	case "Query.getKYBDocuments":
 		if e.complexity.Query.GetKYBDocuments == nil {
 			break
 		}
 
 		return e.complexity.Query.GetKYBDocuments(childComplexity), true
+
+	case "Query.get_outstanding_invoices":
+		if e.complexity.Query.GetOutstandingInvoices == nil {
+			break
+		}
+
+		args, err := ec.field_Query_get_outstanding_invoices_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.Query.GetOutstandingInvoices(childComplexity, args["recipient_owner_id"].(string), args["currency"].(*string)), true
 
 	case "Query.getUserBusinsses":
 		if e.complexity.Query.GetUserBusinsses == nil {
@@ -1377,9 +1878,18 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	inputUnmarshalMap := graphql.BuildUnmarshalerMap(
 		ec.unmarshalInputBusinessAddress,
 		ec.unmarshalInputBusinessRegistrationDetail,
+		ec.unmarshalInputCancelInvoiceByBusinessInput,
+		ec.unmarshalInputCancelInvoiceByCustomerInput,
+		ec.unmarshalInputConfirmInvoiceFulfillmentInput,
+		ec.unmarshalInputCreateInvoiceInput,
+		ec.unmarshalInputCreateInvoiceItemInput,
 		ec.unmarshalInputCurrencyFilter,
 		ec.unmarshalInputDocumentInput,
+		ec.unmarshalInputInvoiceFilterInput,
 		ec.unmarshalInputLogin,
+		ec.unmarshalInputPartialInvoiceCompletionInput,
+		ec.unmarshalInputPayInvoiceInput,
+		ec.unmarshalInputRaiseInvoiceConcernInput,
 		ec.unmarshalInputRegisterBusinessInput,
 		ec.unmarshalInputRegistration,
 		ec.unmarshalInputRemoveDocumentInput,
@@ -1504,6 +2014,165 @@ input CurrencyFilter {
 extend type Query {
   currencies(filter: CurrencyFilter): [Currency!]!
 }`, BuiltIn: false},
+	{Name: "../schema/invoice.graphqls", Input: `enum InvoiceStatus {
+  PENDING
+  PAID
+  FAILED
+  VOID
+  REFUNDED
+  PARTIALLY_REFUNDED
+  CANCELLED
+}
+
+enum InvoicePaymentStatus {
+  UNPAID
+  PAID
+  PARTIALLY_REFUNDED
+  REFUNDED
+  CANCELLED
+}
+
+enum InvoiceFulfillmentStatus {
+  PENDING_PAYMENT
+  IN_PROGRESS
+  COMPLETED
+  DISPUTED
+  RESOLVED
+  CANCELLED
+}
+
+type InvoiceItem {
+  id: String!
+  description: String!
+  quantity: Int!
+  unit_price: Float!
+  total_amount: Float!
+  status: String!
+}
+
+type InvoiceDetail {
+  id: String!
+  reference: String!
+  status: InvoiceStatus!
+  payment_status: InvoicePaymentStatus!
+  fulfillment_status: InvoiceFulfillmentStatus!
+  amount: Float!
+  currency: String!
+  invoicer_owner_id: String!
+  recipient_owner_id: String
+  recipient_email: String!
+  recipient_name: String!
+  title: String
+  description: String
+  terms: String
+  mobilization_percentage: Int!
+  cancellation_fee_percentage: Int!
+  paid_amount: Float!
+  mobilization_amount: Float!
+  holding_amount: Float!
+  refunded_amount: Float!
+  settled_amount: Float!
+  cancellation_fee_amount: Float!
+  invoicer_confirmed: Boolean!
+  invoicer_confirmed_at: String
+  customer_confirmed: Boolean!
+  customer_confirmed_at: String
+  customer_disputed: Boolean!
+  customer_dispute_reason: String
+  customer_disputed_at: String
+  grace_period_expires_at: String
+  dispute_period_expires_at: String
+  admin_resolution: String
+  items: [InvoiceItem!]!
+  due_at: String
+  paid_at: String
+  completed_at: String
+  cancelled_at: String
+  created_at: String!
+}
+
+input CreateInvoiceItemInput {
+  description: String!
+  quantity: Int!
+  unit_price: Float!
+}
+
+input CreateInvoiceInput {
+  invoicer_owner_id: String!
+  recipient_owner_id: String
+  recipient_email: String!
+  recipient_name: String!
+  title: String!
+  description: String
+  terms: String
+  currency: String!
+  mobilization_percentage: Int = 0
+  cancellation_fee_percentage: Int = 5
+  due_at: String
+  items: [CreateInvoiceItemInput!]!
+}
+
+input PayInvoiceInput {
+  invoice_id: String!
+  payer_owner_id: String!
+  wallet_type: String
+}
+
+input ConfirmInvoiceFulfillmentInput {
+  invoice_id: String!
+  confirmer_owner_id: String!
+}
+
+input CancelInvoiceByBusinessInput {
+  invoice_id: String!
+  invoicer_owner_id: String!
+  reason: String!
+}
+
+input CancelInvoiceByCustomerInput {
+  invoice_id: String!
+  customer_owner_id: String!
+  reason: String!
+}
+
+input PartialInvoiceCompletionInput {
+  invoice_id: String!
+  caller_owner_id: String!
+  completed_item_ids: [String!]!
+  undone_item_ids: [String!]!
+}
+
+input RaiseInvoiceConcernInput {
+  invoice_id: String!
+  customer_owner_id: String!
+  reason: String!
+}
+
+input InvoiceFilterInput {
+  invoicer_owner_id: String
+  recipient_owner_id: String
+  payment_status: InvoicePaymentStatus
+  fulfillment_status: InvoiceFulfillmentStatus
+  currency: String
+}
+
+extend type Query {
+  get_invoice(id: String!, caller_owner_id: String): InvoiceDetail
+  get_outstanding_invoices(recipient_owner_id: String!, currency: String): [InvoiceDetail!]!
+  get_invoices(filter: InvoiceFilterInput): [InvoiceDetail!]!
+}
+
+extend type Mutation {
+  generate_invoice(input: CreateInvoiceInput!): InvoiceDetail!
+  send_invoice_email(invoice_id: String!): Boolean!
+  pay_invoice(input: PayInvoiceInput!): InvoiceDetail!
+  confirm_invoice_fulfillment(input: ConfirmInvoiceFulfillmentInput!): InvoiceDetail!
+  cancel_invoice_by_business(input: CancelInvoiceByBusinessInput!): InvoiceDetail!
+  cancel_invoice_by_customer(input: CancelInvoiceByCustomerInput!): InvoiceDetail!
+  settle_partial_invoice_completion(input: PartialInvoiceCompletionInput!): InvoiceDetail!
+  raise_invoice_concern(input: RaiseInvoiceConcernInput!): InvoiceDetail!
+}
+`, BuiltIn: false},
 	{Name: "../schema/nuban.graphqls", Input: `type StaticNubanAccountDetail {
     account_number: String!
     account_name: String!

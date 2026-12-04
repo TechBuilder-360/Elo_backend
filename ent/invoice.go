@@ -3,6 +3,7 @@
 package ent
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -10,6 +11,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/Toflex/directory_v2/ent/invoice"
+	"github.com/Toflex/directory_v2/ent/schema"
 	"github.com/Toflex/directory_v2/ent/subscription"
 	"github.com/Toflex/directory_v2/ent/transaction"
 )
@@ -29,18 +31,80 @@ type Invoice struct {
 	Reference string `json:"reference,omitempty"`
 	// Status holds the value of the "status" field.
 	Status invoice.Status `json:"status,omitempty"`
+	// PaymentStatus holds the value of the "payment_status" field.
+	PaymentStatus invoice.PaymentStatus `json:"payment_status,omitempty"`
+	// FulfillmentStatus holds the value of the "fulfillment_status" field.
+	FulfillmentStatus invoice.FulfillmentStatus `json:"fulfillment_status,omitempty"`
 	// Amount holds the value of the "amount" field.
 	Amount int64 `json:"amount,omitempty"`
 	// Currency holds the value of the "currency" field.
 	Currency string `json:"currency,omitempty"`
+	// InvoicerOwnerID holds the value of the "invoicer_owner_id" field.
+	InvoicerOwnerID string `json:"invoicer_owner_id,omitempty"`
+	// RecipientOwnerID holds the value of the "recipient_owner_id" field.
+	RecipientOwnerID *string `json:"recipient_owner_id,omitempty"`
+	// RecipientEmail holds the value of the "recipient_email" field.
+	RecipientEmail string `json:"recipient_email,omitempty"`
+	// RecipientName holds the value of the "recipient_name" field.
+	RecipientName string `json:"recipient_name,omitempty"`
+	// Title holds the value of the "title" field.
+	Title string `json:"title,omitempty"`
+	// Description holds the value of the "description" field.
+	Description string `json:"description,omitempty"`
+	// Terms holds the value of the "terms" field.
+	Terms string `json:"terms,omitempty"`
+	// MobilizationPercentage holds the value of the "mobilization_percentage" field.
+	MobilizationPercentage int `json:"mobilization_percentage,omitempty"`
+	// CancellationFeePercentage holds the value of the "cancellation_fee_percentage" field.
+	CancellationFeePercentage int `json:"cancellation_fee_percentage,omitempty"`
+	// PaidAmount holds the value of the "paid_amount" field.
+	PaidAmount int64 `json:"paid_amount,omitempty"`
+	// MobilizationAmount holds the value of the "mobilization_amount" field.
+	MobilizationAmount int64 `json:"mobilization_amount,omitempty"`
+	// HoldingAmount holds the value of the "holding_amount" field.
+	HoldingAmount int64 `json:"holding_amount,omitempty"`
+	// RefundedAmount holds the value of the "refunded_amount" field.
+	RefundedAmount int64 `json:"refunded_amount,omitempty"`
+	// SettledAmount holds the value of the "settled_amount" field.
+	SettledAmount int64 `json:"settled_amount,omitempty"`
+	// CancellationFeeAmount holds the value of the "cancellation_fee_amount" field.
+	CancellationFeeAmount int64 `json:"cancellation_fee_amount,omitempty"`
+	// InvoicerConfirmed holds the value of the "invoicer_confirmed" field.
+	InvoicerConfirmed bool `json:"invoicer_confirmed,omitempty"`
+	// InvoicerConfirmedAt holds the value of the "invoicer_confirmed_at" field.
+	InvoicerConfirmedAt *time.Time `json:"invoicer_confirmed_at,omitempty"`
+	// CustomerConfirmed holds the value of the "customer_confirmed" field.
+	CustomerConfirmed bool `json:"customer_confirmed,omitempty"`
+	// CustomerConfirmedAt holds the value of the "customer_confirmed_at" field.
+	CustomerConfirmedAt *time.Time `json:"customer_confirmed_at,omitempty"`
+	// CustomerDisputed holds the value of the "customer_disputed" field.
+	CustomerDisputed bool `json:"customer_disputed,omitempty"`
+	// CustomerDisputeReason holds the value of the "customer_dispute_reason" field.
+	CustomerDisputeReason string `json:"customer_dispute_reason,omitempty"`
+	// CustomerDisputedAt holds the value of the "customer_disputed_at" field.
+	CustomerDisputedAt *time.Time `json:"customer_disputed_at,omitempty"`
+	// GracePeriodExpiresAt holds the value of the "grace_period_expires_at" field.
+	GracePeriodExpiresAt *time.Time `json:"grace_period_expires_at,omitempty"`
+	// DisputePeriodExpiresAt holds the value of the "dispute_period_expires_at" field.
+	DisputePeriodExpiresAt *time.Time `json:"dispute_period_expires_at,omitempty"`
+	// AdminResolution holds the value of the "admin_resolution" field.
+	AdminResolution string `json:"admin_resolution,omitempty"`
+	// WorkflowID holds the value of the "workflow_id" field.
+	WorkflowID string `json:"workflow_id,omitempty"`
+	// Items holds the value of the "items" field.
+	Items []schema.InvoiceItem `json:"items,omitempty"`
 	// PeriodStart holds the value of the "period_start" field.
-	PeriodStart time.Time `json:"period_start,omitempty"`
+	PeriodStart *time.Time `json:"period_start,omitempty"`
 	// PeriodEnd holds the value of the "period_end" field.
-	PeriodEnd time.Time `json:"period_end,omitempty"`
+	PeriodEnd *time.Time `json:"period_end,omitempty"`
 	// DueAt holds the value of the "due_at" field.
-	DueAt time.Time `json:"due_at,omitempty"`
+	DueAt *time.Time `json:"due_at,omitempty"`
 	// PaidAt holds the value of the "paid_at" field.
 	PaidAt *time.Time `json:"paid_at,omitempty"`
+	// CompletedAt holds the value of the "completed_at" field.
+	CompletedAt *time.Time `json:"completed_at,omitempty"`
+	// CancelledAt holds the value of the "cancelled_at" field.
+	CancelledAt *time.Time `json:"cancelled_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the InvoiceQuery when eager-loading is set.
 	Edges                 InvoiceEdges `json:"edges"`
@@ -87,11 +151,15 @@ func (*Invoice) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case invoice.FieldAmount:
+		case invoice.FieldItems:
+			values[i] = new([]byte)
+		case invoice.FieldInvoicerConfirmed, invoice.FieldCustomerConfirmed, invoice.FieldCustomerDisputed:
+			values[i] = new(sql.NullBool)
+		case invoice.FieldAmount, invoice.FieldMobilizationPercentage, invoice.FieldCancellationFeePercentage, invoice.FieldPaidAmount, invoice.FieldMobilizationAmount, invoice.FieldHoldingAmount, invoice.FieldRefundedAmount, invoice.FieldSettledAmount, invoice.FieldCancellationFeeAmount:
 			values[i] = new(sql.NullInt64)
-		case invoice.FieldID, invoice.FieldReference, invoice.FieldStatus, invoice.FieldCurrency:
+		case invoice.FieldID, invoice.FieldReference, invoice.FieldStatus, invoice.FieldPaymentStatus, invoice.FieldFulfillmentStatus, invoice.FieldCurrency, invoice.FieldInvoicerOwnerID, invoice.FieldRecipientOwnerID, invoice.FieldRecipientEmail, invoice.FieldRecipientName, invoice.FieldTitle, invoice.FieldDescription, invoice.FieldTerms, invoice.FieldCustomerDisputeReason, invoice.FieldAdminResolution, invoice.FieldWorkflowID:
 			values[i] = new(sql.NullString)
-		case invoice.FieldCreatedAt, invoice.FieldUpdatedAt, invoice.FieldDeletedAt, invoice.FieldPeriodStart, invoice.FieldPeriodEnd, invoice.FieldDueAt, invoice.FieldPaidAt:
+		case invoice.FieldCreatedAt, invoice.FieldUpdatedAt, invoice.FieldDeletedAt, invoice.FieldInvoicerConfirmedAt, invoice.FieldCustomerConfirmedAt, invoice.FieldCustomerDisputedAt, invoice.FieldGracePeriodExpiresAt, invoice.FieldDisputePeriodExpiresAt, invoice.FieldPeriodStart, invoice.FieldPeriodEnd, invoice.FieldDueAt, invoice.FieldPaidAt, invoice.FieldCompletedAt, invoice.FieldCancelledAt:
 			values[i] = new(sql.NullTime)
 		case invoice.ForeignKeys[0]: // subscription_invoices
 			values[i] = new(sql.NullString)
@@ -149,6 +217,18 @@ func (i *Invoice) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				i.Status = invoice.Status(value.String)
 			}
+		case invoice.FieldPaymentStatus:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field payment_status", values[j])
+			} else if value.Valid {
+				i.PaymentStatus = invoice.PaymentStatus(value.String)
+			}
+		case invoice.FieldFulfillmentStatus:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field fulfillment_status", values[j])
+			} else if value.Valid {
+				i.FulfillmentStatus = invoice.FulfillmentStatus(value.String)
+			}
 		case invoice.FieldAmount:
 			if value, ok := values[j].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field amount", values[j])
@@ -161,23 +241,196 @@ func (i *Invoice) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				i.Currency = value.String
 			}
+		case invoice.FieldInvoicerOwnerID:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field invoicer_owner_id", values[j])
+			} else if value.Valid {
+				i.InvoicerOwnerID = value.String
+			}
+		case invoice.FieldRecipientOwnerID:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field recipient_owner_id", values[j])
+			} else if value.Valid {
+				i.RecipientOwnerID = new(string)
+				*i.RecipientOwnerID = value.String
+			}
+		case invoice.FieldRecipientEmail:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field recipient_email", values[j])
+			} else if value.Valid {
+				i.RecipientEmail = value.String
+			}
+		case invoice.FieldRecipientName:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field recipient_name", values[j])
+			} else if value.Valid {
+				i.RecipientName = value.String
+			}
+		case invoice.FieldTitle:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field title", values[j])
+			} else if value.Valid {
+				i.Title = value.String
+			}
+		case invoice.FieldDescription:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field description", values[j])
+			} else if value.Valid {
+				i.Description = value.String
+			}
+		case invoice.FieldTerms:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field terms", values[j])
+			} else if value.Valid {
+				i.Terms = value.String
+			}
+		case invoice.FieldMobilizationPercentage:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field mobilization_percentage", values[j])
+			} else if value.Valid {
+				i.MobilizationPercentage = int(value.Int64)
+			}
+		case invoice.FieldCancellationFeePercentage:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field cancellation_fee_percentage", values[j])
+			} else if value.Valid {
+				i.CancellationFeePercentage = int(value.Int64)
+			}
+		case invoice.FieldPaidAmount:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field paid_amount", values[j])
+			} else if value.Valid {
+				i.PaidAmount = value.Int64
+			}
+		case invoice.FieldMobilizationAmount:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field mobilization_amount", values[j])
+			} else if value.Valid {
+				i.MobilizationAmount = value.Int64
+			}
+		case invoice.FieldHoldingAmount:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field holding_amount", values[j])
+			} else if value.Valid {
+				i.HoldingAmount = value.Int64
+			}
+		case invoice.FieldRefundedAmount:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field refunded_amount", values[j])
+			} else if value.Valid {
+				i.RefundedAmount = value.Int64
+			}
+		case invoice.FieldSettledAmount:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field settled_amount", values[j])
+			} else if value.Valid {
+				i.SettledAmount = value.Int64
+			}
+		case invoice.FieldCancellationFeeAmount:
+			if value, ok := values[j].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field cancellation_fee_amount", values[j])
+			} else if value.Valid {
+				i.CancellationFeeAmount = value.Int64
+			}
+		case invoice.FieldInvoicerConfirmed:
+			if value, ok := values[j].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field invoicer_confirmed", values[j])
+			} else if value.Valid {
+				i.InvoicerConfirmed = value.Bool
+			}
+		case invoice.FieldInvoicerConfirmedAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field invoicer_confirmed_at", values[j])
+			} else if value.Valid {
+				i.InvoicerConfirmedAt = new(time.Time)
+				*i.InvoicerConfirmedAt = value.Time
+			}
+		case invoice.FieldCustomerConfirmed:
+			if value, ok := values[j].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field customer_confirmed", values[j])
+			} else if value.Valid {
+				i.CustomerConfirmed = value.Bool
+			}
+		case invoice.FieldCustomerConfirmedAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field customer_confirmed_at", values[j])
+			} else if value.Valid {
+				i.CustomerConfirmedAt = new(time.Time)
+				*i.CustomerConfirmedAt = value.Time
+			}
+		case invoice.FieldCustomerDisputed:
+			if value, ok := values[j].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field customer_disputed", values[j])
+			} else if value.Valid {
+				i.CustomerDisputed = value.Bool
+			}
+		case invoice.FieldCustomerDisputeReason:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field customer_dispute_reason", values[j])
+			} else if value.Valid {
+				i.CustomerDisputeReason = value.String
+			}
+		case invoice.FieldCustomerDisputedAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field customer_disputed_at", values[j])
+			} else if value.Valid {
+				i.CustomerDisputedAt = new(time.Time)
+				*i.CustomerDisputedAt = value.Time
+			}
+		case invoice.FieldGracePeriodExpiresAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field grace_period_expires_at", values[j])
+			} else if value.Valid {
+				i.GracePeriodExpiresAt = new(time.Time)
+				*i.GracePeriodExpiresAt = value.Time
+			}
+		case invoice.FieldDisputePeriodExpiresAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field dispute_period_expires_at", values[j])
+			} else if value.Valid {
+				i.DisputePeriodExpiresAt = new(time.Time)
+				*i.DisputePeriodExpiresAt = value.Time
+			}
+		case invoice.FieldAdminResolution:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field admin_resolution", values[j])
+			} else if value.Valid {
+				i.AdminResolution = value.String
+			}
+		case invoice.FieldWorkflowID:
+			if value, ok := values[j].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field workflow_id", values[j])
+			} else if value.Valid {
+				i.WorkflowID = value.String
+			}
+		case invoice.FieldItems:
+			if value, ok := values[j].(*[]byte); !ok {
+				return fmt.Errorf("unexpected type %T for field items", values[j])
+			} else if value != nil && len(*value) > 0 {
+				if err := json.Unmarshal(*value, &i.Items); err != nil {
+					return fmt.Errorf("unmarshal field items: %w", err)
+				}
+			}
 		case invoice.FieldPeriodStart:
 			if value, ok := values[j].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field period_start", values[j])
 			} else if value.Valid {
-				i.PeriodStart = value.Time
+				i.PeriodStart = new(time.Time)
+				*i.PeriodStart = value.Time
 			}
 		case invoice.FieldPeriodEnd:
 			if value, ok := values[j].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field period_end", values[j])
 			} else if value.Valid {
-				i.PeriodEnd = value.Time
+				i.PeriodEnd = new(time.Time)
+				*i.PeriodEnd = value.Time
 			}
 		case invoice.FieldDueAt:
 			if value, ok := values[j].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field due_at", values[j])
 			} else if value.Valid {
-				i.DueAt = value.Time
+				i.DueAt = new(time.Time)
+				*i.DueAt = value.Time
 			}
 		case invoice.FieldPaidAt:
 			if value, ok := values[j].(*sql.NullTime); !ok {
@@ -185,6 +438,20 @@ func (i *Invoice) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				i.PaidAt = new(time.Time)
 				*i.PaidAt = value.Time
+			}
+		case invoice.FieldCompletedAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field completed_at", values[j])
+			} else if value.Valid {
+				i.CompletedAt = new(time.Time)
+				*i.CompletedAt = value.Time
+			}
+		case invoice.FieldCancelledAt:
+			if value, ok := values[j].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field cancelled_at", values[j])
+			} else if value.Valid {
+				i.CancelledAt = new(time.Time)
+				*i.CancelledAt = value.Time
 			}
 		case invoice.ForeignKeys[0]:
 			if value, ok := values[j].(*sql.NullString); !ok {
@@ -263,23 +530,138 @@ func (i *Invoice) String() string {
 	builder.WriteString("status=")
 	builder.WriteString(fmt.Sprintf("%v", i.Status))
 	builder.WriteString(", ")
+	builder.WriteString("payment_status=")
+	builder.WriteString(fmt.Sprintf("%v", i.PaymentStatus))
+	builder.WriteString(", ")
+	builder.WriteString("fulfillment_status=")
+	builder.WriteString(fmt.Sprintf("%v", i.FulfillmentStatus))
+	builder.WriteString(", ")
 	builder.WriteString("amount=")
 	builder.WriteString(fmt.Sprintf("%v", i.Amount))
 	builder.WriteString(", ")
 	builder.WriteString("currency=")
 	builder.WriteString(i.Currency)
 	builder.WriteString(", ")
-	builder.WriteString("period_start=")
-	builder.WriteString(i.PeriodStart.Format(time.ANSIC))
+	builder.WriteString("invoicer_owner_id=")
+	builder.WriteString(i.InvoicerOwnerID)
 	builder.WriteString(", ")
-	builder.WriteString("period_end=")
-	builder.WriteString(i.PeriodEnd.Format(time.ANSIC))
+	if v := i.RecipientOwnerID; v != nil {
+		builder.WriteString("recipient_owner_id=")
+		builder.WriteString(*v)
+	}
 	builder.WriteString(", ")
-	builder.WriteString("due_at=")
-	builder.WriteString(i.DueAt.Format(time.ANSIC))
+	builder.WriteString("recipient_email=")
+	builder.WriteString(i.RecipientEmail)
+	builder.WriteString(", ")
+	builder.WriteString("recipient_name=")
+	builder.WriteString(i.RecipientName)
+	builder.WriteString(", ")
+	builder.WriteString("title=")
+	builder.WriteString(i.Title)
+	builder.WriteString(", ")
+	builder.WriteString("description=")
+	builder.WriteString(i.Description)
+	builder.WriteString(", ")
+	builder.WriteString("terms=")
+	builder.WriteString(i.Terms)
+	builder.WriteString(", ")
+	builder.WriteString("mobilization_percentage=")
+	builder.WriteString(fmt.Sprintf("%v", i.MobilizationPercentage))
+	builder.WriteString(", ")
+	builder.WriteString("cancellation_fee_percentage=")
+	builder.WriteString(fmt.Sprintf("%v", i.CancellationFeePercentage))
+	builder.WriteString(", ")
+	builder.WriteString("paid_amount=")
+	builder.WriteString(fmt.Sprintf("%v", i.PaidAmount))
+	builder.WriteString(", ")
+	builder.WriteString("mobilization_amount=")
+	builder.WriteString(fmt.Sprintf("%v", i.MobilizationAmount))
+	builder.WriteString(", ")
+	builder.WriteString("holding_amount=")
+	builder.WriteString(fmt.Sprintf("%v", i.HoldingAmount))
+	builder.WriteString(", ")
+	builder.WriteString("refunded_amount=")
+	builder.WriteString(fmt.Sprintf("%v", i.RefundedAmount))
+	builder.WriteString(", ")
+	builder.WriteString("settled_amount=")
+	builder.WriteString(fmt.Sprintf("%v", i.SettledAmount))
+	builder.WriteString(", ")
+	builder.WriteString("cancellation_fee_amount=")
+	builder.WriteString(fmt.Sprintf("%v", i.CancellationFeeAmount))
+	builder.WriteString(", ")
+	builder.WriteString("invoicer_confirmed=")
+	builder.WriteString(fmt.Sprintf("%v", i.InvoicerConfirmed))
+	builder.WriteString(", ")
+	if v := i.InvoicerConfirmedAt; v != nil {
+		builder.WriteString("invoicer_confirmed_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	builder.WriteString("customer_confirmed=")
+	builder.WriteString(fmt.Sprintf("%v", i.CustomerConfirmed))
+	builder.WriteString(", ")
+	if v := i.CustomerConfirmedAt; v != nil {
+		builder.WriteString("customer_confirmed_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	builder.WriteString("customer_disputed=")
+	builder.WriteString(fmt.Sprintf("%v", i.CustomerDisputed))
+	builder.WriteString(", ")
+	builder.WriteString("customer_dispute_reason=")
+	builder.WriteString(i.CustomerDisputeReason)
+	builder.WriteString(", ")
+	if v := i.CustomerDisputedAt; v != nil {
+		builder.WriteString("customer_disputed_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := i.GracePeriodExpiresAt; v != nil {
+		builder.WriteString("grace_period_expires_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := i.DisputePeriodExpiresAt; v != nil {
+		builder.WriteString("dispute_period_expires_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	builder.WriteString("admin_resolution=")
+	builder.WriteString(i.AdminResolution)
+	builder.WriteString(", ")
+	builder.WriteString("workflow_id=")
+	builder.WriteString(i.WorkflowID)
+	builder.WriteString(", ")
+	builder.WriteString("items=")
+	builder.WriteString(fmt.Sprintf("%v", i.Items))
+	builder.WriteString(", ")
+	if v := i.PeriodStart; v != nil {
+		builder.WriteString("period_start=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := i.PeriodEnd; v != nil {
+		builder.WriteString("period_end=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := i.DueAt; v != nil {
+		builder.WriteString("due_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
 	builder.WriteString(", ")
 	if v := i.PaidAt; v != nil {
 		builder.WriteString("paid_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := i.CompletedAt; v != nil {
+		builder.WriteString("completed_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := i.CancelledAt; v != nil {
+		builder.WriteString("cancelled_at=")
 		builder.WriteString(v.Format(time.ANSIC))
 	}
 	builder.WriteByte(')')

@@ -33,8 +33,11 @@ type baseConfig struct {
 	BasicPassword string      `env:"BASIC_PASSWORD"`
 	DashboardUrl  string      `env:"DASHBOARD_URL"`
 
-	TemporalURL    string `env:"TEMPORAL_URL"`
-	TemporalWorker string `env:"TEMPORAL_WORKER"`
+	TemporalURL       string `env:"TEMPORAL_URL"`
+	TemporalWorker    string `env:"TEMPORAL_WORKER"`
+	TemporalNamespace string `env:"TEMPORAL_NAMESPACE"`
+	TemporalAPIKey    string `env:"TEMPORAL_API_KEY"`
+	TemporalUseTTL    bool   `env:"TEMPORAL_USE_TTL"`
 }
 
 func LoadBaseConfiguration() {

@@ -1,0 +1,10 @@
+directive @hasRole(role: Role!) on FIELD_DEFINITION
+
+enum Role {
+  SUPERADMIN
+  ADMIN
+  MANAGER
+}
+
+type Query
+type Mutation

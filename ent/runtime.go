@@ -376,9 +376,65 @@ func init() {
 	// invoice.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
 	invoice.UpdateDefaultUpdatedAt = invoiceDescUpdatedAt.UpdateDefault.(func() time.Time)
 	// invoiceDescCurrency is the schema descriptor for currency field.
-	invoiceDescCurrency := invoiceFields[3].Descriptor()
+	invoiceDescCurrency := invoiceFields[5].Descriptor()
 	// invoice.CurrencyValidator is a validator for the "currency" field. It is called by the builders before save.
 	invoice.CurrencyValidator = invoiceDescCurrency.Validators[0].(func(string) error)
+	// invoiceDescInvoicerOwnerID is the schema descriptor for invoicer_owner_id field.
+	invoiceDescInvoicerOwnerID := invoiceFields[6].Descriptor()
+	// invoice.InvoicerOwnerIDValidator is a validator for the "invoicer_owner_id" field. It is called by the builders before save.
+	invoice.InvoicerOwnerIDValidator = invoiceDescInvoicerOwnerID.Validators[0].(func(string) error)
+	// invoiceDescRecipientEmail is the schema descriptor for recipient_email field.
+	invoiceDescRecipientEmail := invoiceFields[8].Descriptor()
+	// invoice.RecipientEmailValidator is a validator for the "recipient_email" field. It is called by the builders before save.
+	invoice.RecipientEmailValidator = invoiceDescRecipientEmail.Validators[0].(func(string) error)
+	// invoiceDescRecipientName is the schema descriptor for recipient_name field.
+	invoiceDescRecipientName := invoiceFields[9].Descriptor()
+	// invoice.RecipientNameValidator is a validator for the "recipient_name" field. It is called by the builders before save.
+	invoice.RecipientNameValidator = invoiceDescRecipientName.Validators[0].(func(string) error)
+	// invoiceDescMobilizationPercentage is the schema descriptor for mobilization_percentage field.
+	invoiceDescMobilizationPercentage := invoiceFields[13].Descriptor()
+	// invoice.DefaultMobilizationPercentage holds the default value on creation for the mobilization_percentage field.
+	invoice.DefaultMobilizationPercentage = invoiceDescMobilizationPercentage.Default.(int)
+	// invoiceDescCancellationFeePercentage is the schema descriptor for cancellation_fee_percentage field.
+	invoiceDescCancellationFeePercentage := invoiceFields[14].Descriptor()
+	// invoice.DefaultCancellationFeePercentage holds the default value on creation for the cancellation_fee_percentage field.
+	invoice.DefaultCancellationFeePercentage = invoiceDescCancellationFeePercentage.Default.(int)
+	// invoiceDescPaidAmount is the schema descriptor for paid_amount field.
+	invoiceDescPaidAmount := invoiceFields[15].Descriptor()
+	// invoice.DefaultPaidAmount holds the default value on creation for the paid_amount field.
+	invoice.DefaultPaidAmount = invoiceDescPaidAmount.Default.(int64)
+	// invoiceDescMobilizationAmount is the schema descriptor for mobilization_amount field.
+	invoiceDescMobilizationAmount := invoiceFields[16].Descriptor()
+	// invoice.DefaultMobilizationAmount holds the default value on creation for the mobilization_amount field.
+	invoice.DefaultMobilizationAmount = invoiceDescMobilizationAmount.Default.(int64)
+	// invoiceDescHoldingAmount is the schema descriptor for holding_amount field.
+	invoiceDescHoldingAmount := invoiceFields[17].Descriptor()
+	// invoice.DefaultHoldingAmount holds the default value on creation for the holding_amount field.
+	invoice.DefaultHoldingAmount = invoiceDescHoldingAmount.Default.(int64)
+	// invoiceDescRefundedAmount is the schema descriptor for refunded_amount field.
+	invoiceDescRefundedAmount := invoiceFields[18].Descriptor()
+	// invoice.DefaultRefundedAmount holds the default value on creation for the refunded_amount field.
+	invoice.DefaultRefundedAmount = invoiceDescRefundedAmount.Default.(int64)
+	// invoiceDescSettledAmount is the schema descriptor for settled_amount field.
+	invoiceDescSettledAmount := invoiceFields[19].Descriptor()
+	// invoice.DefaultSettledAmount holds the default value on creation for the settled_amount field.
+	invoice.DefaultSettledAmount = invoiceDescSettledAmount.Default.(int64)
+	// invoiceDescCancellationFeeAmount is the schema descriptor for cancellation_fee_amount field.
+	invoiceDescCancellationFeeAmount := invoiceFields[20].Descriptor()
+	// invoice.DefaultCancellationFeeAmount holds the default value on creation for the cancellation_fee_amount field.
+	invoice.DefaultCancellationFeeAmount = invoiceDescCancellationFeeAmount.Default.(int64)
+	// invoiceDescInvoicerConfirmed is the schema descriptor for invoicer_confirmed field.
+	invoiceDescInvoicerConfirmed := invoiceFields[21].Descriptor()
+	// invoice.DefaultInvoicerConfirmed holds the default value on creation for the invoicer_confirmed field.
+	invoice.DefaultInvoicerConfirmed = invoiceDescInvoicerConfirmed.Default.(bool)
+	// invoiceDescCustomerConfirmed is the schema descriptor for customer_confirmed field.
+	invoiceDescCustomerConfirmed := invoiceFields[23].Descriptor()
+	// invoice.DefaultCustomerConfirmed holds the default value on creation for the customer_confirmed field.
+	invoice.DefaultCustomerConfirmed = invoiceDescCustomerConfirmed.Default.(bool)
+	// invoiceDescCustomerDisputed is the schema descriptor for customer_disputed field.
+	invoiceDescCustomerDisputed := invoiceFields[25].Descriptor()
+	// invoice.DefaultCustomerDisputed holds the default value on creation for the customer_disputed field.
+	invoice.DefaultCustomerDisputed = invoiceDescCustomerDisputed.Default.(bool)
 	// invoiceDescID is the schema descriptor for id field.
 	invoiceDescID := invoiceMixinFields0[0].Descriptor()
 	// invoice.DefaultID holds the default value on creation for the id field.

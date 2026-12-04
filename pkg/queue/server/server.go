@@ -53,6 +53,7 @@ func NewServer(i do.Injector) (*Server, error) {
 	mux.HandleFunc(constant.TaskTypeOTPEmail, email.HandleOTPEmailTask)
 	mux.HandleFunc(constant.TaskTypeIdentityVerification, verification.ProcessVerificationTask)
 	mux.HandleFunc(constant.TaskUserVerification, email.HandleVericationEmailTask)
+	mux.HandleFunc(constant.TaskTypeInvoiceEmail, email.HandleInvoiceEmailTask)
 
 	return &Server{srv: srv, mux: mux}, nil
 }

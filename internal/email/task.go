@@ -45,3 +45,15 @@ func NewUserVerificationTask(request VerificationMailPayload) error {
 		Data:      request,
 	})
 }
+
+func NewInvoiceEmailTask(request InvoiceEmailPayload) error {
+	return queue.Enqueue(constant.TaskTypeInvoiceEmail, queue.TaskPayload{
+		TaskID:    util.GenerateUUID(),
+		QueueName: queueName,
+		Retention: time.Hour,
+		Retry:     3,
+		Timeout:   time.Second * 30,
+		WaitTime:  0,
+		Data:      request,
+	})
+}

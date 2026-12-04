@@ -25,10 +25,68 @@ const (
 	FieldReference = "reference"
 	// FieldStatus holds the string denoting the status field in the database.
 	FieldStatus = "status"
+	// FieldPaymentStatus holds the string denoting the payment_status field in the database.
+	FieldPaymentStatus = "payment_status"
+	// FieldFulfillmentStatus holds the string denoting the fulfillment_status field in the database.
+	FieldFulfillmentStatus = "fulfillment_status"
 	// FieldAmount holds the string denoting the amount field in the database.
 	FieldAmount = "amount"
 	// FieldCurrency holds the string denoting the currency field in the database.
 	FieldCurrency = "currency"
+	// FieldInvoicerOwnerID holds the string denoting the invoicer_owner_id field in the database.
+	FieldInvoicerOwnerID = "invoicer_owner_id"
+	// FieldRecipientOwnerID holds the string denoting the recipient_owner_id field in the database.
+	FieldRecipientOwnerID = "recipient_owner_id"
+	// FieldRecipientEmail holds the string denoting the recipient_email field in the database.
+	FieldRecipientEmail = "recipient_email"
+	// FieldRecipientName holds the string denoting the recipient_name field in the database.
+	FieldRecipientName = "recipient_name"
+	// FieldTitle holds the string denoting the title field in the database.
+	FieldTitle = "title"
+	// FieldDescription holds the string denoting the description field in the database.
+	FieldDescription = "description"
+	// FieldTerms holds the string denoting the terms field in the database.
+	FieldTerms = "terms"
+	// FieldMobilizationPercentage holds the string denoting the mobilization_percentage field in the database.
+	FieldMobilizationPercentage = "mobilization_percentage"
+	// FieldCancellationFeePercentage holds the string denoting the cancellation_fee_percentage field in the database.
+	FieldCancellationFeePercentage = "cancellation_fee_percentage"
+	// FieldPaidAmount holds the string denoting the paid_amount field in the database.
+	FieldPaidAmount = "paid_amount"
+	// FieldMobilizationAmount holds the string denoting the mobilization_amount field in the database.
+	FieldMobilizationAmount = "mobilization_amount"
+	// FieldHoldingAmount holds the string denoting the holding_amount field in the database.
+	FieldHoldingAmount = "holding_amount"
+	// FieldRefundedAmount holds the string denoting the refunded_amount field in the database.
+	FieldRefundedAmount = "refunded_amount"
+	// FieldSettledAmount holds the string denoting the settled_amount field in the database.
+	FieldSettledAmount = "settled_amount"
+	// FieldCancellationFeeAmount holds the string denoting the cancellation_fee_amount field in the database.
+	FieldCancellationFeeAmount = "cancellation_fee_amount"
+	// FieldInvoicerConfirmed holds the string denoting the invoicer_confirmed field in the database.
+	FieldInvoicerConfirmed = "invoicer_confirmed"
+	// FieldInvoicerConfirmedAt holds the string denoting the invoicer_confirmed_at field in the database.
+	FieldInvoicerConfirmedAt = "invoicer_confirmed_at"
+	// FieldCustomerConfirmed holds the string denoting the customer_confirmed field in the database.
+	FieldCustomerConfirmed = "customer_confirmed"
+	// FieldCustomerConfirmedAt holds the string denoting the customer_confirmed_at field in the database.
+	FieldCustomerConfirmedAt = "customer_confirmed_at"
+	// FieldCustomerDisputed holds the string denoting the customer_disputed field in the database.
+	FieldCustomerDisputed = "customer_disputed"
+	// FieldCustomerDisputeReason holds the string denoting the customer_dispute_reason field in the database.
+	FieldCustomerDisputeReason = "customer_dispute_reason"
+	// FieldCustomerDisputedAt holds the string denoting the customer_disputed_at field in the database.
+	FieldCustomerDisputedAt = "customer_disputed_at"
+	// FieldGracePeriodExpiresAt holds the string denoting the grace_period_expires_at field in the database.
+	FieldGracePeriodExpiresAt = "grace_period_expires_at"
+	// FieldDisputePeriodExpiresAt holds the string denoting the dispute_period_expires_at field in the database.
+	FieldDisputePeriodExpiresAt = "dispute_period_expires_at"
+	// FieldAdminResolution holds the string denoting the admin_resolution field in the database.
+	FieldAdminResolution = "admin_resolution"
+	// FieldWorkflowID holds the string denoting the workflow_id field in the database.
+	FieldWorkflowID = "workflow_id"
+	// FieldItems holds the string denoting the items field in the database.
+	FieldItems = "items"
 	// FieldPeriodStart holds the string denoting the period_start field in the database.
 	FieldPeriodStart = "period_start"
 	// FieldPeriodEnd holds the string denoting the period_end field in the database.
@@ -37,6 +95,10 @@ const (
 	FieldDueAt = "due_at"
 	// FieldPaidAt holds the string denoting the paid_at field in the database.
 	FieldPaidAt = "paid_at"
+	// FieldCompletedAt holds the string denoting the completed_at field in the database.
+	FieldCompletedAt = "completed_at"
+	// FieldCancelledAt holds the string denoting the cancelled_at field in the database.
+	FieldCancelledAt = "cancelled_at"
 	// EdgeSubscription holds the string denoting the subscription edge name in mutations.
 	EdgeSubscription = "subscription"
 	// EdgeTransaction holds the string denoting the transaction edge name in mutations.
@@ -67,12 +129,43 @@ var Columns = []string{
 	FieldDeletedAt,
 	FieldReference,
 	FieldStatus,
+	FieldPaymentStatus,
+	FieldFulfillmentStatus,
 	FieldAmount,
 	FieldCurrency,
+	FieldInvoicerOwnerID,
+	FieldRecipientOwnerID,
+	FieldRecipientEmail,
+	FieldRecipientName,
+	FieldTitle,
+	FieldDescription,
+	FieldTerms,
+	FieldMobilizationPercentage,
+	FieldCancellationFeePercentage,
+	FieldPaidAmount,
+	FieldMobilizationAmount,
+	FieldHoldingAmount,
+	FieldRefundedAmount,
+	FieldSettledAmount,
+	FieldCancellationFeeAmount,
+	FieldInvoicerConfirmed,
+	FieldInvoicerConfirmedAt,
+	FieldCustomerConfirmed,
+	FieldCustomerConfirmedAt,
+	FieldCustomerDisputed,
+	FieldCustomerDisputeReason,
+	FieldCustomerDisputedAt,
+	FieldGracePeriodExpiresAt,
+	FieldDisputePeriodExpiresAt,
+	FieldAdminResolution,
+	FieldWorkflowID,
+	FieldItems,
 	FieldPeriodStart,
 	FieldPeriodEnd,
 	FieldDueAt,
 	FieldPaidAt,
+	FieldCompletedAt,
+	FieldCancelledAt,
 }
 
 // ForeignKeys holds the SQL foreign-keys that are owned by the "invoices"
@@ -106,6 +199,34 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// CurrencyValidator is a validator for the "currency" field. It is called by the builders before save.
 	CurrencyValidator func(string) error
+	// InvoicerOwnerIDValidator is a validator for the "invoicer_owner_id" field. It is called by the builders before save.
+	InvoicerOwnerIDValidator func(string) error
+	// RecipientEmailValidator is a validator for the "recipient_email" field. It is called by the builders before save.
+	RecipientEmailValidator func(string) error
+	// RecipientNameValidator is a validator for the "recipient_name" field. It is called by the builders before save.
+	RecipientNameValidator func(string) error
+	// DefaultMobilizationPercentage holds the default value on creation for the "mobilization_percentage" field.
+	DefaultMobilizationPercentage int
+	// DefaultCancellationFeePercentage holds the default value on creation for the "cancellation_fee_percentage" field.
+	DefaultCancellationFeePercentage int
+	// DefaultPaidAmount holds the default value on creation for the "paid_amount" field.
+	DefaultPaidAmount int64
+	// DefaultMobilizationAmount holds the default value on creation for the "mobilization_amount" field.
+	DefaultMobilizationAmount int64
+	// DefaultHoldingAmount holds the default value on creation for the "holding_amount" field.
+	DefaultHoldingAmount int64
+	// DefaultRefundedAmount holds the default value on creation for the "refunded_amount" field.
+	DefaultRefundedAmount int64
+	// DefaultSettledAmount holds the default value on creation for the "settled_amount" field.
+	DefaultSettledAmount int64
+	// DefaultCancellationFeeAmount holds the default value on creation for the "cancellation_fee_amount" field.
+	DefaultCancellationFeeAmount int64
+	// DefaultInvoicerConfirmed holds the default value on creation for the "invoicer_confirmed" field.
+	DefaultInvoicerConfirmed bool
+	// DefaultCustomerConfirmed holds the default value on creation for the "customer_confirmed" field.
+	DefaultCustomerConfirmed bool
+	// DefaultCustomerDisputed holds the default value on creation for the "customer_disputed" field.
+	DefaultCustomerDisputed bool
 	// DefaultID holds the default value on creation for the "id" field.
 	DefaultID func() string
 )
@@ -113,13 +234,18 @@ var (
 // Status defines the type for the "status" enum field.
 type Status string
 
+// StatusPENDING is the default value of the Status enum.
+const DefaultStatus = StatusPENDING
+
 // Status values.
 const (
-	StatusPENDING  Status = "PENDING"
-	StatusPAID     Status = "PAID"
-	StatusFAILED   Status = "FAILED"
-	StatusVOID     Status = "VOID"
-	StatusREFUNDED Status = "REFUNDED"
+	StatusPENDING            Status = "PENDING"
+	StatusPAID               Status = "PAID"
+	StatusFAILED             Status = "FAILED"
+	StatusVOID               Status = "VOID"
+	StatusREFUNDED           Status = "REFUNDED"
+	StatusPARTIALLY_REFUNDED Status = "PARTIALLY_REFUNDED"
+	StatusCANCELLED          Status = "CANCELLED"
 )
 
 func (s Status) String() string {
@@ -129,10 +255,69 @@ func (s Status) String() string {
 // StatusValidator is a validator for the "status" field enum values. It is called by the builders before save.
 func StatusValidator(s Status) error {
 	switch s {
-	case StatusPENDING, StatusPAID, StatusFAILED, StatusVOID, StatusREFUNDED:
+	case StatusPENDING, StatusPAID, StatusFAILED, StatusVOID, StatusREFUNDED, StatusPARTIALLY_REFUNDED, StatusCANCELLED:
 		return nil
 	default:
 		return fmt.Errorf("invoice: invalid enum value for status field: %q", s)
+	}
+}
+
+// PaymentStatus defines the type for the "payment_status" enum field.
+type PaymentStatus string
+
+// PaymentStatusUNPAID is the default value of the PaymentStatus enum.
+const DefaultPaymentStatus = PaymentStatusUNPAID
+
+// PaymentStatus values.
+const (
+	PaymentStatusUNPAID             PaymentStatus = "UNPAID"
+	PaymentStatusPAID               PaymentStatus = "PAID"
+	PaymentStatusPARTIALLY_REFUNDED PaymentStatus = "PARTIALLY_REFUNDED"
+	PaymentStatusREFUNDED           PaymentStatus = "REFUNDED"
+	PaymentStatusCANCELLED          PaymentStatus = "CANCELLED"
+)
+
+func (ps PaymentStatus) String() string {
+	return string(ps)
+}
+
+// PaymentStatusValidator is a validator for the "payment_status" field enum values. It is called by the builders before save.
+func PaymentStatusValidator(ps PaymentStatus) error {
+	switch ps {
+	case PaymentStatusUNPAID, PaymentStatusPAID, PaymentStatusPARTIALLY_REFUNDED, PaymentStatusREFUNDED, PaymentStatusCANCELLED:
+		return nil
+	default:
+		return fmt.Errorf("invoice: invalid enum value for payment_status field: %q", ps)
+	}
+}
+
+// FulfillmentStatus defines the type for the "fulfillment_status" enum field.
+type FulfillmentStatus string
+
+// FulfillmentStatusPENDING_PAYMENT is the default value of the FulfillmentStatus enum.
+const DefaultFulfillmentStatus = FulfillmentStatusPENDING_PAYMENT
+
+// FulfillmentStatus values.
+const (
+	FulfillmentStatusPENDING_PAYMENT FulfillmentStatus = "PENDING_PAYMENT"
+	FulfillmentStatusIN_PROGRESS     FulfillmentStatus = "IN_PROGRESS"
+	FulfillmentStatusCOMPLETED       FulfillmentStatus = "COMPLETED"
+	FulfillmentStatusDISPUTED        FulfillmentStatus = "DISPUTED"
+	FulfillmentStatusRESOLVED        FulfillmentStatus = "RESOLVED"
+	FulfillmentStatusCANCELLED       FulfillmentStatus = "CANCELLED"
+)
+
+func (fs FulfillmentStatus) String() string {
+	return string(fs)
+}
+
+// FulfillmentStatusValidator is a validator for the "fulfillment_status" field enum values. It is called by the builders before save.
+func FulfillmentStatusValidator(fs FulfillmentStatus) error {
+	switch fs {
+	case FulfillmentStatusPENDING_PAYMENT, FulfillmentStatusIN_PROGRESS, FulfillmentStatusCOMPLETED, FulfillmentStatusDISPUTED, FulfillmentStatusRESOLVED, FulfillmentStatusCANCELLED:
+		return nil
+	default:
+		return fmt.Errorf("invoice: invalid enum value for fulfillment_status field: %q", fs)
 	}
 }
 
@@ -169,6 +354,16 @@ func ByStatus(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldStatus, opts...).ToFunc()
 }
 
+// ByPaymentStatus orders the results by the payment_status field.
+func ByPaymentStatus(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPaymentStatus, opts...).ToFunc()
+}
+
+// ByFulfillmentStatus orders the results by the fulfillment_status field.
+func ByFulfillmentStatus(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldFulfillmentStatus, opts...).ToFunc()
+}
+
 // ByAmount orders the results by the amount field.
 func ByAmount(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldAmount, opts...).ToFunc()
@@ -177,6 +372,136 @@ func ByAmount(opts ...sql.OrderTermOption) OrderOption {
 // ByCurrency orders the results by the currency field.
 func ByCurrency(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldCurrency, opts...).ToFunc()
+}
+
+// ByInvoicerOwnerID orders the results by the invoicer_owner_id field.
+func ByInvoicerOwnerID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldInvoicerOwnerID, opts...).ToFunc()
+}
+
+// ByRecipientOwnerID orders the results by the recipient_owner_id field.
+func ByRecipientOwnerID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldRecipientOwnerID, opts...).ToFunc()
+}
+
+// ByRecipientEmail orders the results by the recipient_email field.
+func ByRecipientEmail(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldRecipientEmail, opts...).ToFunc()
+}
+
+// ByRecipientName orders the results by the recipient_name field.
+func ByRecipientName(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldRecipientName, opts...).ToFunc()
+}
+
+// ByTitle orders the results by the title field.
+func ByTitle(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldTitle, opts...).ToFunc()
+}
+
+// ByDescription orders the results by the description field.
+func ByDescription(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldDescription, opts...).ToFunc()
+}
+
+// ByTerms orders the results by the terms field.
+func ByTerms(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldTerms, opts...).ToFunc()
+}
+
+// ByMobilizationPercentage orders the results by the mobilization_percentage field.
+func ByMobilizationPercentage(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldMobilizationPercentage, opts...).ToFunc()
+}
+
+// ByCancellationFeePercentage orders the results by the cancellation_fee_percentage field.
+func ByCancellationFeePercentage(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCancellationFeePercentage, opts...).ToFunc()
+}
+
+// ByPaidAmount orders the results by the paid_amount field.
+func ByPaidAmount(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPaidAmount, opts...).ToFunc()
+}
+
+// ByMobilizationAmount orders the results by the mobilization_amount field.
+func ByMobilizationAmount(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldMobilizationAmount, opts...).ToFunc()
+}
+
+// ByHoldingAmount orders the results by the holding_amount field.
+func ByHoldingAmount(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldHoldingAmount, opts...).ToFunc()
+}
+
+// ByRefundedAmount orders the results by the refunded_amount field.
+func ByRefundedAmount(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldRefundedAmount, opts...).ToFunc()
+}
+
+// BySettledAmount orders the results by the settled_amount field.
+func BySettledAmount(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSettledAmount, opts...).ToFunc()
+}
+
+// ByCancellationFeeAmount orders the results by the cancellation_fee_amount field.
+func ByCancellationFeeAmount(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCancellationFeeAmount, opts...).ToFunc()
+}
+
+// ByInvoicerConfirmed orders the results by the invoicer_confirmed field.
+func ByInvoicerConfirmed(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldInvoicerConfirmed, opts...).ToFunc()
+}
+
+// ByInvoicerConfirmedAt orders the results by the invoicer_confirmed_at field.
+func ByInvoicerConfirmedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldInvoicerConfirmedAt, opts...).ToFunc()
+}
+
+// ByCustomerConfirmed orders the results by the customer_confirmed field.
+func ByCustomerConfirmed(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCustomerConfirmed, opts...).ToFunc()
+}
+
+// ByCustomerConfirmedAt orders the results by the customer_confirmed_at field.
+func ByCustomerConfirmedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCustomerConfirmedAt, opts...).ToFunc()
+}
+
+// ByCustomerDisputed orders the results by the customer_disputed field.
+func ByCustomerDisputed(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCustomerDisputed, opts...).ToFunc()
+}
+
+// ByCustomerDisputeReason orders the results by the customer_dispute_reason field.
+func ByCustomerDisputeReason(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCustomerDisputeReason, opts...).ToFunc()
+}
+
+// ByCustomerDisputedAt orders the results by the customer_disputed_at field.
+func ByCustomerDisputedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCustomerDisputedAt, opts...).ToFunc()
+}
+
+// ByGracePeriodExpiresAt orders the results by the grace_period_expires_at field.
+func ByGracePeriodExpiresAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldGracePeriodExpiresAt, opts...).ToFunc()
+}
+
+// ByDisputePeriodExpiresAt orders the results by the dispute_period_expires_at field.
+func ByDisputePeriodExpiresAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldDisputePeriodExpiresAt, opts...).ToFunc()
+}
+
+// ByAdminResolution orders the results by the admin_resolution field.
+func ByAdminResolution(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAdminResolution, opts...).ToFunc()
+}
+
+// ByWorkflowID orders the results by the workflow_id field.
+func ByWorkflowID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldWorkflowID, opts...).ToFunc()
 }
 
 // ByPeriodStart orders the results by the period_start field.
@@ -197,6 +522,16 @@ func ByDueAt(opts ...sql.OrderTermOption) OrderOption {
 // ByPaidAt orders the results by the paid_at field.
 func ByPaidAt(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldPaidAt, opts...).ToFunc()
+}
+
+// ByCompletedAt orders the results by the completed_at field.
+func ByCompletedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCompletedAt, opts...).ToFunc()
+}
+
+// ByCancelledAt orders the results by the cancelled_at field.
+func ByCancelledAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCancelledAt, opts...).ToFunc()
 }
 
 // BySubscriptionField orders the results by subscription field.

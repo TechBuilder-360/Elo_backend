@@ -10,10 +10,16 @@ import (
 )
 
 type MailPayload struct {
-	HTMLContent string   `json:"htmlContent"`
-	Sender      Sender   `json:"sender"`
-	Subject     string   `json:"subject"`
-	To          []Sender `json:"to"`
+	HTMLContent string       `json:"htmlContent"`
+	Sender      Sender       `json:"sender"`
+	Subject     string       `json:"subject"`
+	To          []Sender     `json:"to"`
+	Attachment  []Attachment `json:"attachment,omitempty"`
+}
+
+type Attachment struct {
+	Content string `json:"content"`
+	Name    string `json:"name"`
 }
 
 type Sender struct {
@@ -42,10 +48,19 @@ func (b *brevo) Send(ctx context.Context, payload email.MailPayload) error {
 		})
 	}
 
+	var attachments []Attachment
+	for _, att := range payload.Attachments {
+		attachments = append(attachments, Attachment{
+			Content: att.Content,
+			Name:    att.Name,
+		})
+	}
+
 	request := &MailPayload{
 		HTMLContent: payload.HTMLContent,
 		To:          to,
 		Subject:     payload.Subject,
+		Attachment:  attachments,
 		Sender: Sender{
 			Email: "tech.builder.circle@gmail.com",
 			Name:  "Elo",

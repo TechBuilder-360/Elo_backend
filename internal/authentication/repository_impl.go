@@ -6,11 +6,20 @@ import (
 	"time"
 
 	"github.com/Toflex/directory_v2/ent"
+	"github.com/Toflex/directory_v2/ent/ledgerowner"
 	"github.com/Toflex/directory_v2/ent/user"
 	"github.com/Toflex/directory_v2/pkg/util"
 )
 
 func (r *repository) Create(ctx context.Context, payload Onboarding) (*string, error) {
+	owner, err := r.db.LedgerOwner.
+		Create().
+		SetType(ledgerowner.TypeUSER).
+		Save(ctx)
+	if err != nil {
+		return nil, err
+	}
+
 	u, err := r.db.User.
 		Create().
 		SetFirstName(payload.FirstName).
@@ -22,6 +31,7 @@ func (r *repository) Create(ctx context.Context, payload Onboarding) (*string, e
 		SetNillableDisplayName(payload.DisplayName).
 		SetNillablePhoneNumber(payload.PhoneNumber).
 		SetPassword(payload.Password).
+		SetOwner(owner).
 		Save(ctx)
 
 	if err != nil {
