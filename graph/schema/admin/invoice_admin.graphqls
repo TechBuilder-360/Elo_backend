@@ -1,0 +1,102 @@
+enum InvoiceStatus {
+  PENDING
+  PAID
+  FAILED
+  VOID
+  REFUNDED
+  PARTIALLY_REFUNDED
+  CANCELLED
+}
+
+enum InvoicePaymentStatus {
+  UNPAID
+  PAID
+  PARTIALLY_REFUNDED
+  REFUNDED
+  CANCELLED
+}
+
+enum InvoiceFulfillmentStatus {
+  PENDING_PAYMENT
+  IN_PROGRESS
+  COMPLETED
+  DISPUTED
+  RESOLVED
+  CANCELLED
+}
+
+type InvoiceItem {
+  id: String!
+  description: String!
+  quantity: Int!
+  unit_price: Float!
+  total_amount: Float!
+  status: String!
+}
+
+type InvoiceDetail {
+  id: String!
+  reference: String!
+  status: InvoiceStatus!
+  payment_status: InvoicePaymentStatus!
+  fulfillment_status: InvoiceFulfillmentStatus!
+  amount: Float!
+  currency: String!
+  invoicer_owner_id: String!
+  recipient_owner_id: String
+  recipient_email: String!
+  recipient_name: String!
+  title: String
+  description: String
+  terms: String
+  mobilization_percentage: Int!
+  cancellation_fee_percentage: Int!
+  paid_amount: Float!
+  mobilization_amount: Float!
+  holding_amount: Float!
+  refunded_amount: Float!
+  settled_amount: Float!
+  cancellation_fee_amount: Float!
+  invoicer_confirmed: Boolean!
+  invoicer_confirmed_at: String
+  customer_confirmed: Boolean!
+  customer_confirmed_at: String
+  customer_disputed: Boolean!
+  customer_dispute_reason: String
+  customer_disputed_at: String
+  grace_period_expires_at: String
+  dispute_period_expires_at: String
+  admin_resolution: String
+  items: [InvoiceItem!]!
+  due_at: String
+  paid_at: String
+  completed_at: String
+  cancelled_at: String
+  created_at: String!
+}
+
+input AdminResolveDisputeInput {
+  invoice_id: String!
+  admin_user_id: String!
+  refund_to_customer_amount: Float!
+  release_to_invoicer_amount: Float!
+  resolution_notes: String!
+}
+
+input AdminInvoiceFilterInput {
+  invoicer_owner_id: String
+  recipient_owner_id: String
+  payment_status: InvoicePaymentStatus
+  fulfillment_status: InvoiceFulfillmentStatus
+  currency: String
+}
+
+extend type Query {
+  admin_get_invoice(id: String!): InvoiceDetail @hasRole(role: ADMIN)
+  admin_get_disputed_invoices(currency: String): [InvoiceDetail!]! @hasRole(role: ADMIN)
+  admin_get_invoices(filter: AdminInvoiceFilterInput): [InvoiceDetail!]! @hasRole(role: ADMIN)
+}
+
+extend type Mutation {
+  resolve_invoice_dispute_by_admin(input: AdminResolveDisputeInput!): InvoiceDetail! @hasRole(role: ADMIN)
+}
