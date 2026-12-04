@@ -95,6 +95,136 @@ func Currency(v string) predicate.Invoice {
 	return predicate.Invoice(sql.FieldEQ(FieldCurrency, v))
 }
 
+// InvoicerOwnerID applies equality check predicate on the "invoicer_owner_id" field. It's identical to InvoicerOwnerIDEQ.
+func InvoicerOwnerID(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldInvoicerOwnerID, v))
+}
+
+// RecipientOwnerID applies equality check predicate on the "recipient_owner_id" field. It's identical to RecipientOwnerIDEQ.
+func RecipientOwnerID(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRecipientOwnerID, v))
+}
+
+// RecipientEmail applies equality check predicate on the "recipient_email" field. It's identical to RecipientEmailEQ.
+func RecipientEmail(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRecipientEmail, v))
+}
+
+// RecipientName applies equality check predicate on the "recipient_name" field. It's identical to RecipientNameEQ.
+func RecipientName(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRecipientName, v))
+}
+
+// Title applies equality check predicate on the "title" field. It's identical to TitleEQ.
+func Title(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldTitle, v))
+}
+
+// Description applies equality check predicate on the "description" field. It's identical to DescriptionEQ.
+func Description(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldDescription, v))
+}
+
+// Terms applies equality check predicate on the "terms" field. It's identical to TermsEQ.
+func Terms(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldTerms, v))
+}
+
+// MobilizationPercentage applies equality check predicate on the "mobilization_percentage" field. It's identical to MobilizationPercentageEQ.
+func MobilizationPercentage(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldMobilizationPercentage, v))
+}
+
+// CancellationFeePercentage applies equality check predicate on the "cancellation_fee_percentage" field. It's identical to CancellationFeePercentageEQ.
+func CancellationFeePercentage(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCancellationFeePercentage, v))
+}
+
+// PaidAmount applies equality check predicate on the "paid_amount" field. It's identical to PaidAmountEQ.
+func PaidAmount(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldPaidAmount, v))
+}
+
+// MobilizationAmount applies equality check predicate on the "mobilization_amount" field. It's identical to MobilizationAmountEQ.
+func MobilizationAmount(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldMobilizationAmount, v))
+}
+
+// HoldingAmount applies equality check predicate on the "holding_amount" field. It's identical to HoldingAmountEQ.
+func HoldingAmount(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldHoldingAmount, v))
+}
+
+// RefundedAmount applies equality check predicate on the "refunded_amount" field. It's identical to RefundedAmountEQ.
+func RefundedAmount(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRefundedAmount, v))
+}
+
+// SettledAmount applies equality check predicate on the "settled_amount" field. It's identical to SettledAmountEQ.
+func SettledAmount(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldSettledAmount, v))
+}
+
+// CancellationFeeAmount applies equality check predicate on the "cancellation_fee_amount" field. It's identical to CancellationFeeAmountEQ.
+func CancellationFeeAmount(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCancellationFeeAmount, v))
+}
+
+// InvoicerConfirmed applies equality check predicate on the "invoicer_confirmed" field. It's identical to InvoicerConfirmedEQ.
+func InvoicerConfirmed(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldInvoicerConfirmed, v))
+}
+
+// InvoicerConfirmedAt applies equality check predicate on the "invoicer_confirmed_at" field. It's identical to InvoicerConfirmedAtEQ.
+func InvoicerConfirmedAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldInvoicerConfirmedAt, v))
+}
+
+// CustomerConfirmed applies equality check predicate on the "customer_confirmed" field. It's identical to CustomerConfirmedEQ.
+func CustomerConfirmed(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerConfirmed, v))
+}
+
+// CustomerConfirmedAt applies equality check predicate on the "customer_confirmed_at" field. It's identical to CustomerConfirmedAtEQ.
+func CustomerConfirmedAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerDisputed applies equality check predicate on the "customer_disputed" field. It's identical to CustomerDisputedEQ.
+func CustomerDisputed(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerDisputed, v))
+}
+
+// CustomerDisputeReason applies equality check predicate on the "customer_dispute_reason" field. It's identical to CustomerDisputeReasonEQ.
+func CustomerDisputeReason(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputedAt applies equality check predicate on the "customer_disputed_at" field. It's identical to CustomerDisputedAtEQ.
+func CustomerDisputedAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerDisputedAt, v))
+}
+
+// GracePeriodExpiresAt applies equality check predicate on the "grace_period_expires_at" field. It's identical to GracePeriodExpiresAtEQ.
+func GracePeriodExpiresAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldGracePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAt applies equality check predicate on the "dispute_period_expires_at" field. It's identical to DisputePeriodExpiresAtEQ.
+func DisputePeriodExpiresAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldDisputePeriodExpiresAt, v))
+}
+
+// AdminResolution applies equality check predicate on the "admin_resolution" field. It's identical to AdminResolutionEQ.
+func AdminResolution(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldAdminResolution, v))
+}
+
+// WorkflowID applies equality check predicate on the "workflow_id" field. It's identical to WorkflowIDEQ.
+func WorkflowID(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldWorkflowID, v))
+}
+
 // PeriodStart applies equality check predicate on the "period_start" field. It's identical to PeriodStartEQ.
 func PeriodStart(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldEQ(FieldPeriodStart, v))
@@ -113,6 +243,16 @@ func DueAt(v time.Time) predicate.Invoice {
 // PaidAt applies equality check predicate on the "paid_at" field. It's identical to PaidAtEQ.
 func PaidAt(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldEQ(FieldPaidAt, v))
+}
+
+// CompletedAt applies equality check predicate on the "completed_at" field. It's identical to CompletedAtEQ.
+func CompletedAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCompletedAt, v))
+}
+
+// CancelledAt applies equality check predicate on the "cancelled_at" field. It's identical to CancelledAtEQ.
+func CancelledAt(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCancelledAt, v))
 }
 
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.
@@ -330,6 +470,46 @@ func StatusNotIn(vs ...Status) predicate.Invoice {
 	return predicate.Invoice(sql.FieldNotIn(FieldStatus, vs...))
 }
 
+// PaymentStatusEQ applies the EQ predicate on the "payment_status" field.
+func PaymentStatusEQ(v PaymentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldPaymentStatus, v))
+}
+
+// PaymentStatusNEQ applies the NEQ predicate on the "payment_status" field.
+func PaymentStatusNEQ(v PaymentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldPaymentStatus, v))
+}
+
+// PaymentStatusIn applies the In predicate on the "payment_status" field.
+func PaymentStatusIn(vs ...PaymentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldPaymentStatus, vs...))
+}
+
+// PaymentStatusNotIn applies the NotIn predicate on the "payment_status" field.
+func PaymentStatusNotIn(vs ...PaymentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldPaymentStatus, vs...))
+}
+
+// FulfillmentStatusEQ applies the EQ predicate on the "fulfillment_status" field.
+func FulfillmentStatusEQ(v FulfillmentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldFulfillmentStatus, v))
+}
+
+// FulfillmentStatusNEQ applies the NEQ predicate on the "fulfillment_status" field.
+func FulfillmentStatusNEQ(v FulfillmentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldFulfillmentStatus, v))
+}
+
+// FulfillmentStatusIn applies the In predicate on the "fulfillment_status" field.
+func FulfillmentStatusIn(vs ...FulfillmentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldFulfillmentStatus, vs...))
+}
+
+// FulfillmentStatusNotIn applies the NotIn predicate on the "fulfillment_status" field.
+func FulfillmentStatusNotIn(vs ...FulfillmentStatus) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldFulfillmentStatus, vs...))
+}
+
 // AmountEQ applies the EQ predicate on the "amount" field.
 func AmountEQ(v int64) predicate.Invoice {
 	return predicate.Invoice(sql.FieldEQ(FieldAmount, v))
@@ -435,6 +615,1336 @@ func CurrencyContainsFold(v string) predicate.Invoice {
 	return predicate.Invoice(sql.FieldContainsFold(FieldCurrency, v))
 }
 
+// InvoicerOwnerIDEQ applies the EQ predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDNEQ applies the NEQ predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDIn applies the In predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldInvoicerOwnerID, vs...))
+}
+
+// InvoicerOwnerIDNotIn applies the NotIn predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldInvoicerOwnerID, vs...))
+}
+
+// InvoicerOwnerIDGT applies the GT predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDGTE applies the GTE predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDLT applies the LT predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDLTE applies the LTE predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDContains applies the Contains predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDHasPrefix applies the HasPrefix predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDHasSuffix applies the HasSuffix predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDEqualFold applies the EqualFold predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldInvoicerOwnerID, v))
+}
+
+// InvoicerOwnerIDContainsFold applies the ContainsFold predicate on the "invoicer_owner_id" field.
+func InvoicerOwnerIDContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldInvoicerOwnerID, v))
+}
+
+// RecipientOwnerIDEQ applies the EQ predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDNEQ applies the NEQ predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDIn applies the In predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldRecipientOwnerID, vs...))
+}
+
+// RecipientOwnerIDNotIn applies the NotIn predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldRecipientOwnerID, vs...))
+}
+
+// RecipientOwnerIDGT applies the GT predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDGTE applies the GTE predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDLT applies the LT predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDLTE applies the LTE predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDContains applies the Contains predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDHasPrefix applies the HasPrefix predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDHasSuffix applies the HasSuffix predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDIsNil applies the IsNil predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldRecipientOwnerID))
+}
+
+// RecipientOwnerIDNotNil applies the NotNil predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldRecipientOwnerID))
+}
+
+// RecipientOwnerIDEqualFold applies the EqualFold predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldRecipientOwnerID, v))
+}
+
+// RecipientOwnerIDContainsFold applies the ContainsFold predicate on the "recipient_owner_id" field.
+func RecipientOwnerIDContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldRecipientOwnerID, v))
+}
+
+// RecipientEmailEQ applies the EQ predicate on the "recipient_email" field.
+func RecipientEmailEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRecipientEmail, v))
+}
+
+// RecipientEmailNEQ applies the NEQ predicate on the "recipient_email" field.
+func RecipientEmailNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldRecipientEmail, v))
+}
+
+// RecipientEmailIn applies the In predicate on the "recipient_email" field.
+func RecipientEmailIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldRecipientEmail, vs...))
+}
+
+// RecipientEmailNotIn applies the NotIn predicate on the "recipient_email" field.
+func RecipientEmailNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldRecipientEmail, vs...))
+}
+
+// RecipientEmailGT applies the GT predicate on the "recipient_email" field.
+func RecipientEmailGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldRecipientEmail, v))
+}
+
+// RecipientEmailGTE applies the GTE predicate on the "recipient_email" field.
+func RecipientEmailGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldRecipientEmail, v))
+}
+
+// RecipientEmailLT applies the LT predicate on the "recipient_email" field.
+func RecipientEmailLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldRecipientEmail, v))
+}
+
+// RecipientEmailLTE applies the LTE predicate on the "recipient_email" field.
+func RecipientEmailLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldRecipientEmail, v))
+}
+
+// RecipientEmailContains applies the Contains predicate on the "recipient_email" field.
+func RecipientEmailContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldRecipientEmail, v))
+}
+
+// RecipientEmailHasPrefix applies the HasPrefix predicate on the "recipient_email" field.
+func RecipientEmailHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldRecipientEmail, v))
+}
+
+// RecipientEmailHasSuffix applies the HasSuffix predicate on the "recipient_email" field.
+func RecipientEmailHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldRecipientEmail, v))
+}
+
+// RecipientEmailEqualFold applies the EqualFold predicate on the "recipient_email" field.
+func RecipientEmailEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldRecipientEmail, v))
+}
+
+// RecipientEmailContainsFold applies the ContainsFold predicate on the "recipient_email" field.
+func RecipientEmailContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldRecipientEmail, v))
+}
+
+// RecipientNameEQ applies the EQ predicate on the "recipient_name" field.
+func RecipientNameEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRecipientName, v))
+}
+
+// RecipientNameNEQ applies the NEQ predicate on the "recipient_name" field.
+func RecipientNameNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldRecipientName, v))
+}
+
+// RecipientNameIn applies the In predicate on the "recipient_name" field.
+func RecipientNameIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldRecipientName, vs...))
+}
+
+// RecipientNameNotIn applies the NotIn predicate on the "recipient_name" field.
+func RecipientNameNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldRecipientName, vs...))
+}
+
+// RecipientNameGT applies the GT predicate on the "recipient_name" field.
+func RecipientNameGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldRecipientName, v))
+}
+
+// RecipientNameGTE applies the GTE predicate on the "recipient_name" field.
+func RecipientNameGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldRecipientName, v))
+}
+
+// RecipientNameLT applies the LT predicate on the "recipient_name" field.
+func RecipientNameLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldRecipientName, v))
+}
+
+// RecipientNameLTE applies the LTE predicate on the "recipient_name" field.
+func RecipientNameLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldRecipientName, v))
+}
+
+// RecipientNameContains applies the Contains predicate on the "recipient_name" field.
+func RecipientNameContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldRecipientName, v))
+}
+
+// RecipientNameHasPrefix applies the HasPrefix predicate on the "recipient_name" field.
+func RecipientNameHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldRecipientName, v))
+}
+
+// RecipientNameHasSuffix applies the HasSuffix predicate on the "recipient_name" field.
+func RecipientNameHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldRecipientName, v))
+}
+
+// RecipientNameEqualFold applies the EqualFold predicate on the "recipient_name" field.
+func RecipientNameEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldRecipientName, v))
+}
+
+// RecipientNameContainsFold applies the ContainsFold predicate on the "recipient_name" field.
+func RecipientNameContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldRecipientName, v))
+}
+
+// TitleEQ applies the EQ predicate on the "title" field.
+func TitleEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldTitle, v))
+}
+
+// TitleNEQ applies the NEQ predicate on the "title" field.
+func TitleNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldTitle, v))
+}
+
+// TitleIn applies the In predicate on the "title" field.
+func TitleIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldTitle, vs...))
+}
+
+// TitleNotIn applies the NotIn predicate on the "title" field.
+func TitleNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldTitle, vs...))
+}
+
+// TitleGT applies the GT predicate on the "title" field.
+func TitleGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldTitle, v))
+}
+
+// TitleGTE applies the GTE predicate on the "title" field.
+func TitleGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldTitle, v))
+}
+
+// TitleLT applies the LT predicate on the "title" field.
+func TitleLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldTitle, v))
+}
+
+// TitleLTE applies the LTE predicate on the "title" field.
+func TitleLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldTitle, v))
+}
+
+// TitleContains applies the Contains predicate on the "title" field.
+func TitleContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldTitle, v))
+}
+
+// TitleHasPrefix applies the HasPrefix predicate on the "title" field.
+func TitleHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldTitle, v))
+}
+
+// TitleHasSuffix applies the HasSuffix predicate on the "title" field.
+func TitleHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldTitle, v))
+}
+
+// TitleIsNil applies the IsNil predicate on the "title" field.
+func TitleIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldTitle))
+}
+
+// TitleNotNil applies the NotNil predicate on the "title" field.
+func TitleNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldTitle))
+}
+
+// TitleEqualFold applies the EqualFold predicate on the "title" field.
+func TitleEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldTitle, v))
+}
+
+// TitleContainsFold applies the ContainsFold predicate on the "title" field.
+func TitleContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldTitle, v))
+}
+
+// DescriptionEQ applies the EQ predicate on the "description" field.
+func DescriptionEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldDescription, v))
+}
+
+// DescriptionNEQ applies the NEQ predicate on the "description" field.
+func DescriptionNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldDescription, v))
+}
+
+// DescriptionIn applies the In predicate on the "description" field.
+func DescriptionIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldDescription, vs...))
+}
+
+// DescriptionNotIn applies the NotIn predicate on the "description" field.
+func DescriptionNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldDescription, vs...))
+}
+
+// DescriptionGT applies the GT predicate on the "description" field.
+func DescriptionGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldDescription, v))
+}
+
+// DescriptionGTE applies the GTE predicate on the "description" field.
+func DescriptionGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldDescription, v))
+}
+
+// DescriptionLT applies the LT predicate on the "description" field.
+func DescriptionLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldDescription, v))
+}
+
+// DescriptionLTE applies the LTE predicate on the "description" field.
+func DescriptionLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldDescription, v))
+}
+
+// DescriptionContains applies the Contains predicate on the "description" field.
+func DescriptionContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldDescription, v))
+}
+
+// DescriptionHasPrefix applies the HasPrefix predicate on the "description" field.
+func DescriptionHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldDescription, v))
+}
+
+// DescriptionHasSuffix applies the HasSuffix predicate on the "description" field.
+func DescriptionHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldDescription, v))
+}
+
+// DescriptionIsNil applies the IsNil predicate on the "description" field.
+func DescriptionIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldDescription))
+}
+
+// DescriptionNotNil applies the NotNil predicate on the "description" field.
+func DescriptionNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldDescription))
+}
+
+// DescriptionEqualFold applies the EqualFold predicate on the "description" field.
+func DescriptionEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldDescription, v))
+}
+
+// DescriptionContainsFold applies the ContainsFold predicate on the "description" field.
+func DescriptionContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldDescription, v))
+}
+
+// TermsEQ applies the EQ predicate on the "terms" field.
+func TermsEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldTerms, v))
+}
+
+// TermsNEQ applies the NEQ predicate on the "terms" field.
+func TermsNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldTerms, v))
+}
+
+// TermsIn applies the In predicate on the "terms" field.
+func TermsIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldTerms, vs...))
+}
+
+// TermsNotIn applies the NotIn predicate on the "terms" field.
+func TermsNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldTerms, vs...))
+}
+
+// TermsGT applies the GT predicate on the "terms" field.
+func TermsGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldTerms, v))
+}
+
+// TermsGTE applies the GTE predicate on the "terms" field.
+func TermsGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldTerms, v))
+}
+
+// TermsLT applies the LT predicate on the "terms" field.
+func TermsLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldTerms, v))
+}
+
+// TermsLTE applies the LTE predicate on the "terms" field.
+func TermsLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldTerms, v))
+}
+
+// TermsContains applies the Contains predicate on the "terms" field.
+func TermsContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldTerms, v))
+}
+
+// TermsHasPrefix applies the HasPrefix predicate on the "terms" field.
+func TermsHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldTerms, v))
+}
+
+// TermsHasSuffix applies the HasSuffix predicate on the "terms" field.
+func TermsHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldTerms, v))
+}
+
+// TermsIsNil applies the IsNil predicate on the "terms" field.
+func TermsIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldTerms))
+}
+
+// TermsNotNil applies the NotNil predicate on the "terms" field.
+func TermsNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldTerms))
+}
+
+// TermsEqualFold applies the EqualFold predicate on the "terms" field.
+func TermsEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldTerms, v))
+}
+
+// TermsContainsFold applies the ContainsFold predicate on the "terms" field.
+func TermsContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldTerms, v))
+}
+
+// MobilizationPercentageEQ applies the EQ predicate on the "mobilization_percentage" field.
+func MobilizationPercentageEQ(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldMobilizationPercentage, v))
+}
+
+// MobilizationPercentageNEQ applies the NEQ predicate on the "mobilization_percentage" field.
+func MobilizationPercentageNEQ(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldMobilizationPercentage, v))
+}
+
+// MobilizationPercentageIn applies the In predicate on the "mobilization_percentage" field.
+func MobilizationPercentageIn(vs ...int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldMobilizationPercentage, vs...))
+}
+
+// MobilizationPercentageNotIn applies the NotIn predicate on the "mobilization_percentage" field.
+func MobilizationPercentageNotIn(vs ...int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldMobilizationPercentage, vs...))
+}
+
+// MobilizationPercentageGT applies the GT predicate on the "mobilization_percentage" field.
+func MobilizationPercentageGT(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldMobilizationPercentage, v))
+}
+
+// MobilizationPercentageGTE applies the GTE predicate on the "mobilization_percentage" field.
+func MobilizationPercentageGTE(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldMobilizationPercentage, v))
+}
+
+// MobilizationPercentageLT applies the LT predicate on the "mobilization_percentage" field.
+func MobilizationPercentageLT(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldMobilizationPercentage, v))
+}
+
+// MobilizationPercentageLTE applies the LTE predicate on the "mobilization_percentage" field.
+func MobilizationPercentageLTE(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldMobilizationPercentage, v))
+}
+
+// CancellationFeePercentageEQ applies the EQ predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageEQ(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCancellationFeePercentage, v))
+}
+
+// CancellationFeePercentageNEQ applies the NEQ predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageNEQ(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCancellationFeePercentage, v))
+}
+
+// CancellationFeePercentageIn applies the In predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageIn(vs ...int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCancellationFeePercentage, vs...))
+}
+
+// CancellationFeePercentageNotIn applies the NotIn predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageNotIn(vs ...int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCancellationFeePercentage, vs...))
+}
+
+// CancellationFeePercentageGT applies the GT predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageGT(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCancellationFeePercentage, v))
+}
+
+// CancellationFeePercentageGTE applies the GTE predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageGTE(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCancellationFeePercentage, v))
+}
+
+// CancellationFeePercentageLT applies the LT predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageLT(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCancellationFeePercentage, v))
+}
+
+// CancellationFeePercentageLTE applies the LTE predicate on the "cancellation_fee_percentage" field.
+func CancellationFeePercentageLTE(v int) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCancellationFeePercentage, v))
+}
+
+// PaidAmountEQ applies the EQ predicate on the "paid_amount" field.
+func PaidAmountEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldPaidAmount, v))
+}
+
+// PaidAmountNEQ applies the NEQ predicate on the "paid_amount" field.
+func PaidAmountNEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldPaidAmount, v))
+}
+
+// PaidAmountIn applies the In predicate on the "paid_amount" field.
+func PaidAmountIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldPaidAmount, vs...))
+}
+
+// PaidAmountNotIn applies the NotIn predicate on the "paid_amount" field.
+func PaidAmountNotIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldPaidAmount, vs...))
+}
+
+// PaidAmountGT applies the GT predicate on the "paid_amount" field.
+func PaidAmountGT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldPaidAmount, v))
+}
+
+// PaidAmountGTE applies the GTE predicate on the "paid_amount" field.
+func PaidAmountGTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldPaidAmount, v))
+}
+
+// PaidAmountLT applies the LT predicate on the "paid_amount" field.
+func PaidAmountLT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldPaidAmount, v))
+}
+
+// PaidAmountLTE applies the LTE predicate on the "paid_amount" field.
+func PaidAmountLTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldPaidAmount, v))
+}
+
+// MobilizationAmountEQ applies the EQ predicate on the "mobilization_amount" field.
+func MobilizationAmountEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldMobilizationAmount, v))
+}
+
+// MobilizationAmountNEQ applies the NEQ predicate on the "mobilization_amount" field.
+func MobilizationAmountNEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldMobilizationAmount, v))
+}
+
+// MobilizationAmountIn applies the In predicate on the "mobilization_amount" field.
+func MobilizationAmountIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldMobilizationAmount, vs...))
+}
+
+// MobilizationAmountNotIn applies the NotIn predicate on the "mobilization_amount" field.
+func MobilizationAmountNotIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldMobilizationAmount, vs...))
+}
+
+// MobilizationAmountGT applies the GT predicate on the "mobilization_amount" field.
+func MobilizationAmountGT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldMobilizationAmount, v))
+}
+
+// MobilizationAmountGTE applies the GTE predicate on the "mobilization_amount" field.
+func MobilizationAmountGTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldMobilizationAmount, v))
+}
+
+// MobilizationAmountLT applies the LT predicate on the "mobilization_amount" field.
+func MobilizationAmountLT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldMobilizationAmount, v))
+}
+
+// MobilizationAmountLTE applies the LTE predicate on the "mobilization_amount" field.
+func MobilizationAmountLTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldMobilizationAmount, v))
+}
+
+// HoldingAmountEQ applies the EQ predicate on the "holding_amount" field.
+func HoldingAmountEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldHoldingAmount, v))
+}
+
+// HoldingAmountNEQ applies the NEQ predicate on the "holding_amount" field.
+func HoldingAmountNEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldHoldingAmount, v))
+}
+
+// HoldingAmountIn applies the In predicate on the "holding_amount" field.
+func HoldingAmountIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldHoldingAmount, vs...))
+}
+
+// HoldingAmountNotIn applies the NotIn predicate on the "holding_amount" field.
+func HoldingAmountNotIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldHoldingAmount, vs...))
+}
+
+// HoldingAmountGT applies the GT predicate on the "holding_amount" field.
+func HoldingAmountGT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldHoldingAmount, v))
+}
+
+// HoldingAmountGTE applies the GTE predicate on the "holding_amount" field.
+func HoldingAmountGTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldHoldingAmount, v))
+}
+
+// HoldingAmountLT applies the LT predicate on the "holding_amount" field.
+func HoldingAmountLT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldHoldingAmount, v))
+}
+
+// HoldingAmountLTE applies the LTE predicate on the "holding_amount" field.
+func HoldingAmountLTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldHoldingAmount, v))
+}
+
+// RefundedAmountEQ applies the EQ predicate on the "refunded_amount" field.
+func RefundedAmountEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldRefundedAmount, v))
+}
+
+// RefundedAmountNEQ applies the NEQ predicate on the "refunded_amount" field.
+func RefundedAmountNEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldRefundedAmount, v))
+}
+
+// RefundedAmountIn applies the In predicate on the "refunded_amount" field.
+func RefundedAmountIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldRefundedAmount, vs...))
+}
+
+// RefundedAmountNotIn applies the NotIn predicate on the "refunded_amount" field.
+func RefundedAmountNotIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldRefundedAmount, vs...))
+}
+
+// RefundedAmountGT applies the GT predicate on the "refunded_amount" field.
+func RefundedAmountGT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldRefundedAmount, v))
+}
+
+// RefundedAmountGTE applies the GTE predicate on the "refunded_amount" field.
+func RefundedAmountGTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldRefundedAmount, v))
+}
+
+// RefundedAmountLT applies the LT predicate on the "refunded_amount" field.
+func RefundedAmountLT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldRefundedAmount, v))
+}
+
+// RefundedAmountLTE applies the LTE predicate on the "refunded_amount" field.
+func RefundedAmountLTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldRefundedAmount, v))
+}
+
+// SettledAmountEQ applies the EQ predicate on the "settled_amount" field.
+func SettledAmountEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldSettledAmount, v))
+}
+
+// SettledAmountNEQ applies the NEQ predicate on the "settled_amount" field.
+func SettledAmountNEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldSettledAmount, v))
+}
+
+// SettledAmountIn applies the In predicate on the "settled_amount" field.
+func SettledAmountIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldSettledAmount, vs...))
+}
+
+// SettledAmountNotIn applies the NotIn predicate on the "settled_amount" field.
+func SettledAmountNotIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldSettledAmount, vs...))
+}
+
+// SettledAmountGT applies the GT predicate on the "settled_amount" field.
+func SettledAmountGT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldSettledAmount, v))
+}
+
+// SettledAmountGTE applies the GTE predicate on the "settled_amount" field.
+func SettledAmountGTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldSettledAmount, v))
+}
+
+// SettledAmountLT applies the LT predicate on the "settled_amount" field.
+func SettledAmountLT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldSettledAmount, v))
+}
+
+// SettledAmountLTE applies the LTE predicate on the "settled_amount" field.
+func SettledAmountLTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldSettledAmount, v))
+}
+
+// CancellationFeeAmountEQ applies the EQ predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCancellationFeeAmount, v))
+}
+
+// CancellationFeeAmountNEQ applies the NEQ predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountNEQ(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCancellationFeeAmount, v))
+}
+
+// CancellationFeeAmountIn applies the In predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCancellationFeeAmount, vs...))
+}
+
+// CancellationFeeAmountNotIn applies the NotIn predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountNotIn(vs ...int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCancellationFeeAmount, vs...))
+}
+
+// CancellationFeeAmountGT applies the GT predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountGT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCancellationFeeAmount, v))
+}
+
+// CancellationFeeAmountGTE applies the GTE predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountGTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCancellationFeeAmount, v))
+}
+
+// CancellationFeeAmountLT applies the LT predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountLT(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCancellationFeeAmount, v))
+}
+
+// CancellationFeeAmountLTE applies the LTE predicate on the "cancellation_fee_amount" field.
+func CancellationFeeAmountLTE(v int64) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCancellationFeeAmount, v))
+}
+
+// InvoicerConfirmedEQ applies the EQ predicate on the "invoicer_confirmed" field.
+func InvoicerConfirmedEQ(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldInvoicerConfirmed, v))
+}
+
+// InvoicerConfirmedNEQ applies the NEQ predicate on the "invoicer_confirmed" field.
+func InvoicerConfirmedNEQ(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldInvoicerConfirmed, v))
+}
+
+// InvoicerConfirmedAtEQ applies the EQ predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldInvoicerConfirmedAt, v))
+}
+
+// InvoicerConfirmedAtNEQ applies the NEQ predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldInvoicerConfirmedAt, v))
+}
+
+// InvoicerConfirmedAtIn applies the In predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldInvoicerConfirmedAt, vs...))
+}
+
+// InvoicerConfirmedAtNotIn applies the NotIn predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldInvoicerConfirmedAt, vs...))
+}
+
+// InvoicerConfirmedAtGT applies the GT predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldInvoicerConfirmedAt, v))
+}
+
+// InvoicerConfirmedAtGTE applies the GTE predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldInvoicerConfirmedAt, v))
+}
+
+// InvoicerConfirmedAtLT applies the LT predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldInvoicerConfirmedAt, v))
+}
+
+// InvoicerConfirmedAtLTE applies the LTE predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldInvoicerConfirmedAt, v))
+}
+
+// InvoicerConfirmedAtIsNil applies the IsNil predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldInvoicerConfirmedAt))
+}
+
+// InvoicerConfirmedAtNotNil applies the NotNil predicate on the "invoicer_confirmed_at" field.
+func InvoicerConfirmedAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldInvoicerConfirmedAt))
+}
+
+// CustomerConfirmedEQ applies the EQ predicate on the "customer_confirmed" field.
+func CustomerConfirmedEQ(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerConfirmed, v))
+}
+
+// CustomerConfirmedNEQ applies the NEQ predicate on the "customer_confirmed" field.
+func CustomerConfirmedNEQ(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCustomerConfirmed, v))
+}
+
+// CustomerConfirmedAtEQ applies the EQ predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerConfirmedAtNEQ applies the NEQ predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerConfirmedAtIn applies the In predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCustomerConfirmedAt, vs...))
+}
+
+// CustomerConfirmedAtNotIn applies the NotIn predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCustomerConfirmedAt, vs...))
+}
+
+// CustomerConfirmedAtGT applies the GT predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerConfirmedAtGTE applies the GTE predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerConfirmedAtLT applies the LT predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerConfirmedAtLTE applies the LTE predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCustomerConfirmedAt, v))
+}
+
+// CustomerConfirmedAtIsNil applies the IsNil predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldCustomerConfirmedAt))
+}
+
+// CustomerConfirmedAtNotNil applies the NotNil predicate on the "customer_confirmed_at" field.
+func CustomerConfirmedAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldCustomerConfirmedAt))
+}
+
+// CustomerDisputedEQ applies the EQ predicate on the "customer_disputed" field.
+func CustomerDisputedEQ(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerDisputed, v))
+}
+
+// CustomerDisputedNEQ applies the NEQ predicate on the "customer_disputed" field.
+func CustomerDisputedNEQ(v bool) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCustomerDisputed, v))
+}
+
+// CustomerDisputeReasonEQ applies the EQ predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonNEQ applies the NEQ predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonIn applies the In predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCustomerDisputeReason, vs...))
+}
+
+// CustomerDisputeReasonNotIn applies the NotIn predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCustomerDisputeReason, vs...))
+}
+
+// CustomerDisputeReasonGT applies the GT predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonGTE applies the GTE predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonLT applies the LT predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonLTE applies the LTE predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonContains applies the Contains predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonHasPrefix applies the HasPrefix predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonHasSuffix applies the HasSuffix predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonIsNil applies the IsNil predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldCustomerDisputeReason))
+}
+
+// CustomerDisputeReasonNotNil applies the NotNil predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldCustomerDisputeReason))
+}
+
+// CustomerDisputeReasonEqualFold applies the EqualFold predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputeReasonContainsFold applies the ContainsFold predicate on the "customer_dispute_reason" field.
+func CustomerDisputeReasonContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldCustomerDisputeReason, v))
+}
+
+// CustomerDisputedAtEQ applies the EQ predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCustomerDisputedAt, v))
+}
+
+// CustomerDisputedAtNEQ applies the NEQ predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCustomerDisputedAt, v))
+}
+
+// CustomerDisputedAtIn applies the In predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCustomerDisputedAt, vs...))
+}
+
+// CustomerDisputedAtNotIn applies the NotIn predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCustomerDisputedAt, vs...))
+}
+
+// CustomerDisputedAtGT applies the GT predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCustomerDisputedAt, v))
+}
+
+// CustomerDisputedAtGTE applies the GTE predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCustomerDisputedAt, v))
+}
+
+// CustomerDisputedAtLT applies the LT predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCustomerDisputedAt, v))
+}
+
+// CustomerDisputedAtLTE applies the LTE predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCustomerDisputedAt, v))
+}
+
+// CustomerDisputedAtIsNil applies the IsNil predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldCustomerDisputedAt))
+}
+
+// CustomerDisputedAtNotNil applies the NotNil predicate on the "customer_disputed_at" field.
+func CustomerDisputedAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldCustomerDisputedAt))
+}
+
+// GracePeriodExpiresAtEQ applies the EQ predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldGracePeriodExpiresAt, v))
+}
+
+// GracePeriodExpiresAtNEQ applies the NEQ predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldGracePeriodExpiresAt, v))
+}
+
+// GracePeriodExpiresAtIn applies the In predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldGracePeriodExpiresAt, vs...))
+}
+
+// GracePeriodExpiresAtNotIn applies the NotIn predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldGracePeriodExpiresAt, vs...))
+}
+
+// GracePeriodExpiresAtGT applies the GT predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldGracePeriodExpiresAt, v))
+}
+
+// GracePeriodExpiresAtGTE applies the GTE predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldGracePeriodExpiresAt, v))
+}
+
+// GracePeriodExpiresAtLT applies the LT predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldGracePeriodExpiresAt, v))
+}
+
+// GracePeriodExpiresAtLTE applies the LTE predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldGracePeriodExpiresAt, v))
+}
+
+// GracePeriodExpiresAtIsNil applies the IsNil predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldGracePeriodExpiresAt))
+}
+
+// GracePeriodExpiresAtNotNil applies the NotNil predicate on the "grace_period_expires_at" field.
+func GracePeriodExpiresAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldGracePeriodExpiresAt))
+}
+
+// DisputePeriodExpiresAtEQ applies the EQ predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldDisputePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAtNEQ applies the NEQ predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldDisputePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAtIn applies the In predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldDisputePeriodExpiresAt, vs...))
+}
+
+// DisputePeriodExpiresAtNotIn applies the NotIn predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldDisputePeriodExpiresAt, vs...))
+}
+
+// DisputePeriodExpiresAtGT applies the GT predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldDisputePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAtGTE applies the GTE predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldDisputePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAtLT applies the LT predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldDisputePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAtLTE applies the LTE predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldDisputePeriodExpiresAt, v))
+}
+
+// DisputePeriodExpiresAtIsNil applies the IsNil predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldDisputePeriodExpiresAt))
+}
+
+// DisputePeriodExpiresAtNotNil applies the NotNil predicate on the "dispute_period_expires_at" field.
+func DisputePeriodExpiresAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldDisputePeriodExpiresAt))
+}
+
+// AdminResolutionEQ applies the EQ predicate on the "admin_resolution" field.
+func AdminResolutionEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldAdminResolution, v))
+}
+
+// AdminResolutionNEQ applies the NEQ predicate on the "admin_resolution" field.
+func AdminResolutionNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldAdminResolution, v))
+}
+
+// AdminResolutionIn applies the In predicate on the "admin_resolution" field.
+func AdminResolutionIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldAdminResolution, vs...))
+}
+
+// AdminResolutionNotIn applies the NotIn predicate on the "admin_resolution" field.
+func AdminResolutionNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldAdminResolution, vs...))
+}
+
+// AdminResolutionGT applies the GT predicate on the "admin_resolution" field.
+func AdminResolutionGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldAdminResolution, v))
+}
+
+// AdminResolutionGTE applies the GTE predicate on the "admin_resolution" field.
+func AdminResolutionGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldAdminResolution, v))
+}
+
+// AdminResolutionLT applies the LT predicate on the "admin_resolution" field.
+func AdminResolutionLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldAdminResolution, v))
+}
+
+// AdminResolutionLTE applies the LTE predicate on the "admin_resolution" field.
+func AdminResolutionLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldAdminResolution, v))
+}
+
+// AdminResolutionContains applies the Contains predicate on the "admin_resolution" field.
+func AdminResolutionContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldAdminResolution, v))
+}
+
+// AdminResolutionHasPrefix applies the HasPrefix predicate on the "admin_resolution" field.
+func AdminResolutionHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldAdminResolution, v))
+}
+
+// AdminResolutionHasSuffix applies the HasSuffix predicate on the "admin_resolution" field.
+func AdminResolutionHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldAdminResolution, v))
+}
+
+// AdminResolutionIsNil applies the IsNil predicate on the "admin_resolution" field.
+func AdminResolutionIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldAdminResolution))
+}
+
+// AdminResolutionNotNil applies the NotNil predicate on the "admin_resolution" field.
+func AdminResolutionNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldAdminResolution))
+}
+
+// AdminResolutionEqualFold applies the EqualFold predicate on the "admin_resolution" field.
+func AdminResolutionEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldAdminResolution, v))
+}
+
+// AdminResolutionContainsFold applies the ContainsFold predicate on the "admin_resolution" field.
+func AdminResolutionContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldAdminResolution, v))
+}
+
+// WorkflowIDEQ applies the EQ predicate on the "workflow_id" field.
+func WorkflowIDEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldWorkflowID, v))
+}
+
+// WorkflowIDNEQ applies the NEQ predicate on the "workflow_id" field.
+func WorkflowIDNEQ(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldWorkflowID, v))
+}
+
+// WorkflowIDIn applies the In predicate on the "workflow_id" field.
+func WorkflowIDIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldWorkflowID, vs...))
+}
+
+// WorkflowIDNotIn applies the NotIn predicate on the "workflow_id" field.
+func WorkflowIDNotIn(vs ...string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldWorkflowID, vs...))
+}
+
+// WorkflowIDGT applies the GT predicate on the "workflow_id" field.
+func WorkflowIDGT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldWorkflowID, v))
+}
+
+// WorkflowIDGTE applies the GTE predicate on the "workflow_id" field.
+func WorkflowIDGTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldWorkflowID, v))
+}
+
+// WorkflowIDLT applies the LT predicate on the "workflow_id" field.
+func WorkflowIDLT(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldWorkflowID, v))
+}
+
+// WorkflowIDLTE applies the LTE predicate on the "workflow_id" field.
+func WorkflowIDLTE(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldWorkflowID, v))
+}
+
+// WorkflowIDContains applies the Contains predicate on the "workflow_id" field.
+func WorkflowIDContains(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContains(FieldWorkflowID, v))
+}
+
+// WorkflowIDHasPrefix applies the HasPrefix predicate on the "workflow_id" field.
+func WorkflowIDHasPrefix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasPrefix(FieldWorkflowID, v))
+}
+
+// WorkflowIDHasSuffix applies the HasSuffix predicate on the "workflow_id" field.
+func WorkflowIDHasSuffix(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldHasSuffix(FieldWorkflowID, v))
+}
+
+// WorkflowIDIsNil applies the IsNil predicate on the "workflow_id" field.
+func WorkflowIDIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldWorkflowID))
+}
+
+// WorkflowIDNotNil applies the NotNil predicate on the "workflow_id" field.
+func WorkflowIDNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldWorkflowID))
+}
+
+// WorkflowIDEqualFold applies the EqualFold predicate on the "workflow_id" field.
+func WorkflowIDEqualFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEqualFold(FieldWorkflowID, v))
+}
+
+// WorkflowIDContainsFold applies the ContainsFold predicate on the "workflow_id" field.
+func WorkflowIDContainsFold(v string) predicate.Invoice {
+	return predicate.Invoice(sql.FieldContainsFold(FieldWorkflowID, v))
+}
+
+// ItemsIsNil applies the IsNil predicate on the "items" field.
+func ItemsIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldItems))
+}
+
+// ItemsNotNil applies the NotNil predicate on the "items" field.
+func ItemsNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldItems))
+}
+
 // PeriodStartEQ applies the EQ predicate on the "period_start" field.
 func PeriodStartEQ(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldEQ(FieldPeriodStart, v))
@@ -473,6 +1983,16 @@ func PeriodStartLT(v time.Time) predicate.Invoice {
 // PeriodStartLTE applies the LTE predicate on the "period_start" field.
 func PeriodStartLTE(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldLTE(FieldPeriodStart, v))
+}
+
+// PeriodStartIsNil applies the IsNil predicate on the "period_start" field.
+func PeriodStartIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldPeriodStart))
+}
+
+// PeriodStartNotNil applies the NotNil predicate on the "period_start" field.
+func PeriodStartNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldPeriodStart))
 }
 
 // PeriodEndEQ applies the EQ predicate on the "period_end" field.
@@ -515,6 +2035,16 @@ func PeriodEndLTE(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldLTE(FieldPeriodEnd, v))
 }
 
+// PeriodEndIsNil applies the IsNil predicate on the "period_end" field.
+func PeriodEndIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldPeriodEnd))
+}
+
+// PeriodEndNotNil applies the NotNil predicate on the "period_end" field.
+func PeriodEndNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldPeriodEnd))
+}
+
 // DueAtEQ applies the EQ predicate on the "due_at" field.
 func DueAtEQ(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldEQ(FieldDueAt, v))
@@ -553,6 +2083,16 @@ func DueAtLT(v time.Time) predicate.Invoice {
 // DueAtLTE applies the LTE predicate on the "due_at" field.
 func DueAtLTE(v time.Time) predicate.Invoice {
 	return predicate.Invoice(sql.FieldLTE(FieldDueAt, v))
+}
+
+// DueAtIsNil applies the IsNil predicate on the "due_at" field.
+func DueAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldDueAt))
+}
+
+// DueAtNotNil applies the NotNil predicate on the "due_at" field.
+func DueAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldDueAt))
 }
 
 // PaidAtEQ applies the EQ predicate on the "paid_at" field.
@@ -603,6 +2143,106 @@ func PaidAtIsNil() predicate.Invoice {
 // PaidAtNotNil applies the NotNil predicate on the "paid_at" field.
 func PaidAtNotNil() predicate.Invoice {
 	return predicate.Invoice(sql.FieldNotNull(FieldPaidAt))
+}
+
+// CompletedAtEQ applies the EQ predicate on the "completed_at" field.
+func CompletedAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCompletedAt, v))
+}
+
+// CompletedAtNEQ applies the NEQ predicate on the "completed_at" field.
+func CompletedAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCompletedAt, v))
+}
+
+// CompletedAtIn applies the In predicate on the "completed_at" field.
+func CompletedAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCompletedAt, vs...))
+}
+
+// CompletedAtNotIn applies the NotIn predicate on the "completed_at" field.
+func CompletedAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCompletedAt, vs...))
+}
+
+// CompletedAtGT applies the GT predicate on the "completed_at" field.
+func CompletedAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCompletedAt, v))
+}
+
+// CompletedAtGTE applies the GTE predicate on the "completed_at" field.
+func CompletedAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCompletedAt, v))
+}
+
+// CompletedAtLT applies the LT predicate on the "completed_at" field.
+func CompletedAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCompletedAt, v))
+}
+
+// CompletedAtLTE applies the LTE predicate on the "completed_at" field.
+func CompletedAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCompletedAt, v))
+}
+
+// CompletedAtIsNil applies the IsNil predicate on the "completed_at" field.
+func CompletedAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldCompletedAt))
+}
+
+// CompletedAtNotNil applies the NotNil predicate on the "completed_at" field.
+func CompletedAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldCompletedAt))
+}
+
+// CancelledAtEQ applies the EQ predicate on the "cancelled_at" field.
+func CancelledAtEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldEQ(FieldCancelledAt, v))
+}
+
+// CancelledAtNEQ applies the NEQ predicate on the "cancelled_at" field.
+func CancelledAtNEQ(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNEQ(FieldCancelledAt, v))
+}
+
+// CancelledAtIn applies the In predicate on the "cancelled_at" field.
+func CancelledAtIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldIn(FieldCancelledAt, vs...))
+}
+
+// CancelledAtNotIn applies the NotIn predicate on the "cancelled_at" field.
+func CancelledAtNotIn(vs ...time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotIn(FieldCancelledAt, vs...))
+}
+
+// CancelledAtGT applies the GT predicate on the "cancelled_at" field.
+func CancelledAtGT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGT(FieldCancelledAt, v))
+}
+
+// CancelledAtGTE applies the GTE predicate on the "cancelled_at" field.
+func CancelledAtGTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldGTE(FieldCancelledAt, v))
+}
+
+// CancelledAtLT applies the LT predicate on the "cancelled_at" field.
+func CancelledAtLT(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLT(FieldCancelledAt, v))
+}
+
+// CancelledAtLTE applies the LTE predicate on the "cancelled_at" field.
+func CancelledAtLTE(v time.Time) predicate.Invoice {
+	return predicate.Invoice(sql.FieldLTE(FieldCancelledAt, v))
+}
+
+// CancelledAtIsNil applies the IsNil predicate on the "cancelled_at" field.
+func CancelledAtIsNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldIsNull(FieldCancelledAt))
+}
+
+// CancelledAtNotNil applies the NotNil predicate on the "cancelled_at" field.
+func CancelledAtNotNil() predicate.Invoice {
+	return predicate.Invoice(sql.FieldNotNull(FieldCancelledAt))
 }
 
 // HasSubscription applies the HasEdge predicate on the "subscription" edge.

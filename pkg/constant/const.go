@@ -14,6 +14,7 @@ const (
 	TaskUserVerification         string = "user:verification"
 	TaskKYBDocument              string = "kyb:document"
 	TaskDafaultWallet            string = "wallet:default"
+	TaskTypeInvoiceEmail         string = "email:invoice"
 )
 
 // Verification Types

@@ -1,0 +1,158 @@
+enum InvoiceStatus {
+  PENDING
+  PAID
+  FAILED
+  VOID
+  REFUNDED
+  PARTIALLY_REFUNDED
+  CANCELLED
+}
+
+enum InvoicePaymentStatus {
+  UNPAID
+  PAID
+  PARTIALLY_REFUNDED
+  REFUNDED
+  CANCELLED
+}
+
+enum InvoiceFulfillmentStatus {
+  PENDING_PAYMENT
+  IN_PROGRESS
+  COMPLETED
+  DISPUTED
+  RESOLVED
+  CANCELLED
+}
+
+type InvoiceItem {
+  id: String!
+  description: String!
+  quantity: Int!
+  unit_price: Float!
+  total_amount: Float!
+  status: String!
+}
+
+type InvoiceDetail {
+  id: String!
+  reference: String!
+  status: InvoiceStatus!
+  payment_status: InvoicePaymentStatus!
+  fulfillment_status: InvoiceFulfillmentStatus!
+  amount: Float!
+  currency: String!
+  invoicer_owner_id: String!
+  recipient_owner_id: String
+  recipient_email: String!
+  recipient_name: String!
+  title: String
+  description: String
+  terms: String
+  mobilization_percentage: Int!
+  cancellation_fee_percentage: Int!
+  paid_amount: Float!
+  mobilization_amount: Float!
+  holding_amount: Float!
+  refunded_amount: Float!
+  settled_amount: Float!
+  cancellation_fee_amount: Float!
+  invoicer_confirmed: Boolean!
+  invoicer_confirmed_at: String
+  customer_confirmed: Boolean!
+  customer_confirmed_at: String
+  customer_disputed: Boolean!
+  customer_dispute_reason: String
+  customer_disputed_at: String
+  grace_period_expires_at: String
+  dispute_period_expires_at: String
+  admin_resolution: String
+  items: [InvoiceItem!]!
+  due_at: String
+  paid_at: String
+  completed_at: String
+  cancelled_at: String
+  created_at: String!
+}
+
+input CreateInvoiceItemInput {
+  description: String!
+  quantity: Int!
+  unit_price: Float!
+}
+
+input CreateInvoiceInput {
+  invoicer_owner_id: String!
+  recipient_owner_id: String
+  recipient_email: String!
+  recipient_name: String!
+  title: String!
+  description: String
+  terms: String
+  currency: String!
+  mobilization_percentage: Int = 0
+  cancellation_fee_percentage: Int = 5
+  due_at: String
+  items: [CreateInvoiceItemInput!]!
+}
+
+input PayInvoiceInput {
+  invoice_id: String!
+  payer_owner_id: String!
+  wallet_type: String
+}
+
+input ConfirmInvoiceFulfillmentInput {
+  invoice_id: String!
+  confirmer_owner_id: String!
+}
+
+input CancelInvoiceByBusinessInput {
+  invoice_id: String!
+  invoicer_owner_id: String!
+  reason: String!
+}
+
+input CancelInvoiceByCustomerInput {
+  invoice_id: String!
+  customer_owner_id: String!
+  reason: String!
+}
+
+input PartialInvoiceCompletionInput {
+  invoice_id: String!
+  caller_owner_id: String!
+  completed_item_ids: [String!]!
+  undone_item_ids: [String!]!
+}
+
+input RaiseInvoiceConcernInput {
+  invoice_id: String!
+  customer_owner_id: String!
+  reason: String!
+}
+
+input InvoiceFilterInput {
+  invoicer_owner_id: String
+  recipient_owner_id: String
+  payment_status: InvoicePaymentStatus
+  fulfillment_status: InvoiceFulfillmentStatus
+  currency: String
+}
+
+extend type Query {
+  get_invoice(id: String!, caller_owner_id: String): InvoiceDetail
+  get_outstanding_invoices(recipient_owner_id: String!, currency: String): [InvoiceDetail!]!
+  get_invoices(filter: InvoiceFilterInput): [InvoiceDetail!]!
+}
+
+extend type Mutation {
+  generate_invoice(input: CreateInvoiceInput!): InvoiceDetail!
+  send_invoice_email(invoice_id: String!): Boolean!
+  pay_invoice(input: PayInvoiceInput!): InvoiceDetail!
+  confirm_invoice_fulfillment(input: ConfirmInvoiceFulfillmentInput!): InvoiceDetail!
+  cancel_invoice_by_business(input: CancelInvoiceByBusinessInput!): InvoiceDetail!
+  cancel_invoice_by_customer(input: CancelInvoiceByCustomerInput!): InvoiceDetail!
+  settle_partial_invoice_completion(input: PartialInvoiceCompletionInput!): InvoiceDetail!
+  raise_invoice_concern(input: RaiseInvoiceConcernInput!): InvoiceDetail!
+}

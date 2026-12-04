@@ -24,6 +24,10 @@ start-server:
 
 gqlgen:
 	go run github.com/99designs/gqlgen generate
+	go run github.com/99designs/gqlgen generate --config gqlgen.admin.yml
+
+gqlgen-admin:
+	go run github.com/99designs/gqlgen generate --config gqlgen.admin.yml
 
 create-ent-schema:
 	@if [ -z "$(name)" ]; then \

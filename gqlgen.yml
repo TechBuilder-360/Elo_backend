@@ -1,7 +1,8 @@
 # Where are all the schema files located? globs are supported eg  src/**/*.graphqls
 schema:
   - graph/schema/*.graphqls
-  - graph/schema/**/*.graphqls
+  - graph/schema/auth/*.graphqls
+  - graph/schema/business/*.graphqls
 
 # Where should the generated server code go?
 exec:

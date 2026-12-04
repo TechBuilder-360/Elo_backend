@@ -10,9 +10,11 @@ import (
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
+	"entgo.io/ent/dialect/sql/sqljson"
 	"entgo.io/ent/schema/field"
 	"github.com/Toflex/directory_v2/ent/invoice"
 	"github.com/Toflex/directory_v2/ent/predicate"
+	"github.com/Toflex/directory_v2/ent/schema"
 	"github.com/Toflex/directory_v2/ent/subscription"
 	"github.com/Toflex/directory_v2/ent/transaction"
 )
@@ -84,6 +86,34 @@ func (iu *InvoiceUpdate) SetNillableStatus(i *invoice.Status) *InvoiceUpdate {
 	return iu
 }
 
+// SetPaymentStatus sets the "payment_status" field.
+func (iu *InvoiceUpdate) SetPaymentStatus(is invoice.PaymentStatus) *InvoiceUpdate {
+	iu.mutation.SetPaymentStatus(is)
+	return iu
+}
+
+// SetNillablePaymentStatus sets the "payment_status" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillablePaymentStatus(is *invoice.PaymentStatus) *InvoiceUpdate {
+	if is != nil {
+		iu.SetPaymentStatus(*is)
+	}
+	return iu
+}
+
+// SetFulfillmentStatus sets the "fulfillment_status" field.
+func (iu *InvoiceUpdate) SetFulfillmentStatus(is invoice.FulfillmentStatus) *InvoiceUpdate {
+	iu.mutation.SetFulfillmentStatus(is)
+	return iu
+}
+
+// SetNillableFulfillmentStatus sets the "fulfillment_status" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableFulfillmentStatus(is *invoice.FulfillmentStatus) *InvoiceUpdate {
+	if is != nil {
+		iu.SetFulfillmentStatus(*is)
+	}
+	return iu
+}
+
 // SetAmount sets the "amount" field.
 func (iu *InvoiceUpdate) SetAmount(i int64) *InvoiceUpdate {
 	iu.mutation.ResetAmount()
@@ -119,6 +149,516 @@ func (iu *InvoiceUpdate) SetNillableCurrency(s *string) *InvoiceUpdate {
 	return iu
 }
 
+// SetInvoicerOwnerID sets the "invoicer_owner_id" field.
+func (iu *InvoiceUpdate) SetInvoicerOwnerID(s string) *InvoiceUpdate {
+	iu.mutation.SetInvoicerOwnerID(s)
+	return iu
+}
+
+// SetNillableInvoicerOwnerID sets the "invoicer_owner_id" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableInvoicerOwnerID(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetInvoicerOwnerID(*s)
+	}
+	return iu
+}
+
+// SetRecipientOwnerID sets the "recipient_owner_id" field.
+func (iu *InvoiceUpdate) SetRecipientOwnerID(s string) *InvoiceUpdate {
+	iu.mutation.SetRecipientOwnerID(s)
+	return iu
+}
+
+// SetNillableRecipientOwnerID sets the "recipient_owner_id" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableRecipientOwnerID(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetRecipientOwnerID(*s)
+	}
+	return iu
+}
+
+// ClearRecipientOwnerID clears the value of the "recipient_owner_id" field.
+func (iu *InvoiceUpdate) ClearRecipientOwnerID() *InvoiceUpdate {
+	iu.mutation.ClearRecipientOwnerID()
+	return iu
+}
+
+// SetRecipientEmail sets the "recipient_email" field.
+func (iu *InvoiceUpdate) SetRecipientEmail(s string) *InvoiceUpdate {
+	iu.mutation.SetRecipientEmail(s)
+	return iu
+}
+
+// SetNillableRecipientEmail sets the "recipient_email" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableRecipientEmail(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetRecipientEmail(*s)
+	}
+	return iu
+}
+
+// SetRecipientName sets the "recipient_name" field.
+func (iu *InvoiceUpdate) SetRecipientName(s string) *InvoiceUpdate {
+	iu.mutation.SetRecipientName(s)
+	return iu
+}
+
+// SetNillableRecipientName sets the "recipient_name" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableRecipientName(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetRecipientName(*s)
+	}
+	return iu
+}
+
+// SetTitle sets the "title" field.
+func (iu *InvoiceUpdate) SetTitle(s string) *InvoiceUpdate {
+	iu.mutation.SetTitle(s)
+	return iu
+}
+
+// SetNillableTitle sets the "title" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableTitle(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetTitle(*s)
+	}
+	return iu
+}
+
+// ClearTitle clears the value of the "title" field.
+func (iu *InvoiceUpdate) ClearTitle() *InvoiceUpdate {
+	iu.mutation.ClearTitle()
+	return iu
+}
+
+// SetDescription sets the "description" field.
+func (iu *InvoiceUpdate) SetDescription(s string) *InvoiceUpdate {
+	iu.mutation.SetDescription(s)
+	return iu
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableDescription(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetDescription(*s)
+	}
+	return iu
+}
+
+// ClearDescription clears the value of the "description" field.
+func (iu *InvoiceUpdate) ClearDescription() *InvoiceUpdate {
+	iu.mutation.ClearDescription()
+	return iu
+}
+
+// SetTerms sets the "terms" field.
+func (iu *InvoiceUpdate) SetTerms(s string) *InvoiceUpdate {
+	iu.mutation.SetTerms(s)
+	return iu
+}
+
+// SetNillableTerms sets the "terms" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableTerms(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetTerms(*s)
+	}
+	return iu
+}
+
+// ClearTerms clears the value of the "terms" field.
+func (iu *InvoiceUpdate) ClearTerms() *InvoiceUpdate {
+	iu.mutation.ClearTerms()
+	return iu
+}
+
+// SetMobilizationPercentage sets the "mobilization_percentage" field.
+func (iu *InvoiceUpdate) SetMobilizationPercentage(i int) *InvoiceUpdate {
+	iu.mutation.ResetMobilizationPercentage()
+	iu.mutation.SetMobilizationPercentage(i)
+	return iu
+}
+
+// SetNillableMobilizationPercentage sets the "mobilization_percentage" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableMobilizationPercentage(i *int) *InvoiceUpdate {
+	if i != nil {
+		iu.SetMobilizationPercentage(*i)
+	}
+	return iu
+}
+
+// AddMobilizationPercentage adds i to the "mobilization_percentage" field.
+func (iu *InvoiceUpdate) AddMobilizationPercentage(i int) *InvoiceUpdate {
+	iu.mutation.AddMobilizationPercentage(i)
+	return iu
+}
+
+// SetCancellationFeePercentage sets the "cancellation_fee_percentage" field.
+func (iu *InvoiceUpdate) SetCancellationFeePercentage(i int) *InvoiceUpdate {
+	iu.mutation.ResetCancellationFeePercentage()
+	iu.mutation.SetCancellationFeePercentage(i)
+	return iu
+}
+
+// SetNillableCancellationFeePercentage sets the "cancellation_fee_percentage" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCancellationFeePercentage(i *int) *InvoiceUpdate {
+	if i != nil {
+		iu.SetCancellationFeePercentage(*i)
+	}
+	return iu
+}
+
+// AddCancellationFeePercentage adds i to the "cancellation_fee_percentage" field.
+func (iu *InvoiceUpdate) AddCancellationFeePercentage(i int) *InvoiceUpdate {
+	iu.mutation.AddCancellationFeePercentage(i)
+	return iu
+}
+
+// SetPaidAmount sets the "paid_amount" field.
+func (iu *InvoiceUpdate) SetPaidAmount(i int64) *InvoiceUpdate {
+	iu.mutation.ResetPaidAmount()
+	iu.mutation.SetPaidAmount(i)
+	return iu
+}
+
+// SetNillablePaidAmount sets the "paid_amount" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillablePaidAmount(i *int64) *InvoiceUpdate {
+	if i != nil {
+		iu.SetPaidAmount(*i)
+	}
+	return iu
+}
+
+// AddPaidAmount adds i to the "paid_amount" field.
+func (iu *InvoiceUpdate) AddPaidAmount(i int64) *InvoiceUpdate {
+	iu.mutation.AddPaidAmount(i)
+	return iu
+}
+
+// SetMobilizationAmount sets the "mobilization_amount" field.
+func (iu *InvoiceUpdate) SetMobilizationAmount(i int64) *InvoiceUpdate {
+	iu.mutation.ResetMobilizationAmount()
+	iu.mutation.SetMobilizationAmount(i)
+	return iu
+}
+
+// SetNillableMobilizationAmount sets the "mobilization_amount" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableMobilizationAmount(i *int64) *InvoiceUpdate {
+	if i != nil {
+		iu.SetMobilizationAmount(*i)
+	}
+	return iu
+}
+
+// AddMobilizationAmount adds i to the "mobilization_amount" field.
+func (iu *InvoiceUpdate) AddMobilizationAmount(i int64) *InvoiceUpdate {
+	iu.mutation.AddMobilizationAmount(i)
+	return iu
+}
+
+// SetHoldingAmount sets the "holding_amount" field.
+func (iu *InvoiceUpdate) SetHoldingAmount(i int64) *InvoiceUpdate {
+	iu.mutation.ResetHoldingAmount()
+	iu.mutation.SetHoldingAmount(i)
+	return iu
+}
+
+// SetNillableHoldingAmount sets the "holding_amount" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableHoldingAmount(i *int64) *InvoiceUpdate {
+	if i != nil {
+		iu.SetHoldingAmount(*i)
+	}
+	return iu
+}
+
+// AddHoldingAmount adds i to the "holding_amount" field.
+func (iu *InvoiceUpdate) AddHoldingAmount(i int64) *InvoiceUpdate {
+	iu.mutation.AddHoldingAmount(i)
+	return iu
+}
+
+// SetRefundedAmount sets the "refunded_amount" field.
+func (iu *InvoiceUpdate) SetRefundedAmount(i int64) *InvoiceUpdate {
+	iu.mutation.ResetRefundedAmount()
+	iu.mutation.SetRefundedAmount(i)
+	return iu
+}
+
+// SetNillableRefundedAmount sets the "refunded_amount" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableRefundedAmount(i *int64) *InvoiceUpdate {
+	if i != nil {
+		iu.SetRefundedAmount(*i)
+	}
+	return iu
+}
+
+// AddRefundedAmount adds i to the "refunded_amount" field.
+func (iu *InvoiceUpdate) AddRefundedAmount(i int64) *InvoiceUpdate {
+	iu.mutation.AddRefundedAmount(i)
+	return iu
+}
+
+// SetSettledAmount sets the "settled_amount" field.
+func (iu *InvoiceUpdate) SetSettledAmount(i int64) *InvoiceUpdate {
+	iu.mutation.ResetSettledAmount()
+	iu.mutation.SetSettledAmount(i)
+	return iu
+}
+
+// SetNillableSettledAmount sets the "settled_amount" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableSettledAmount(i *int64) *InvoiceUpdate {
+	if i != nil {
+		iu.SetSettledAmount(*i)
+	}
+	return iu
+}
+
+// AddSettledAmount adds i to the "settled_amount" field.
+func (iu *InvoiceUpdate) AddSettledAmount(i int64) *InvoiceUpdate {
+	iu.mutation.AddSettledAmount(i)
+	return iu
+}
+
+// SetCancellationFeeAmount sets the "cancellation_fee_amount" field.
+func (iu *InvoiceUpdate) SetCancellationFeeAmount(i int64) *InvoiceUpdate {
+	iu.mutation.ResetCancellationFeeAmount()
+	iu.mutation.SetCancellationFeeAmount(i)
+	return iu
+}
+
+// SetNillableCancellationFeeAmount sets the "cancellation_fee_amount" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCancellationFeeAmount(i *int64) *InvoiceUpdate {
+	if i != nil {
+		iu.SetCancellationFeeAmount(*i)
+	}
+	return iu
+}
+
+// AddCancellationFeeAmount adds i to the "cancellation_fee_amount" field.
+func (iu *InvoiceUpdate) AddCancellationFeeAmount(i int64) *InvoiceUpdate {
+	iu.mutation.AddCancellationFeeAmount(i)
+	return iu
+}
+
+// SetInvoicerConfirmed sets the "invoicer_confirmed" field.
+func (iu *InvoiceUpdate) SetInvoicerConfirmed(b bool) *InvoiceUpdate {
+	iu.mutation.SetInvoicerConfirmed(b)
+	return iu
+}
+
+// SetNillableInvoicerConfirmed sets the "invoicer_confirmed" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableInvoicerConfirmed(b *bool) *InvoiceUpdate {
+	if b != nil {
+		iu.SetInvoicerConfirmed(*b)
+	}
+	return iu
+}
+
+// SetInvoicerConfirmedAt sets the "invoicer_confirmed_at" field.
+func (iu *InvoiceUpdate) SetInvoicerConfirmedAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetInvoicerConfirmedAt(t)
+	return iu
+}
+
+// SetNillableInvoicerConfirmedAt sets the "invoicer_confirmed_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableInvoicerConfirmedAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetInvoicerConfirmedAt(*t)
+	}
+	return iu
+}
+
+// ClearInvoicerConfirmedAt clears the value of the "invoicer_confirmed_at" field.
+func (iu *InvoiceUpdate) ClearInvoicerConfirmedAt() *InvoiceUpdate {
+	iu.mutation.ClearInvoicerConfirmedAt()
+	return iu
+}
+
+// SetCustomerConfirmed sets the "customer_confirmed" field.
+func (iu *InvoiceUpdate) SetCustomerConfirmed(b bool) *InvoiceUpdate {
+	iu.mutation.SetCustomerConfirmed(b)
+	return iu
+}
+
+// SetNillableCustomerConfirmed sets the "customer_confirmed" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCustomerConfirmed(b *bool) *InvoiceUpdate {
+	if b != nil {
+		iu.SetCustomerConfirmed(*b)
+	}
+	return iu
+}
+
+// SetCustomerConfirmedAt sets the "customer_confirmed_at" field.
+func (iu *InvoiceUpdate) SetCustomerConfirmedAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetCustomerConfirmedAt(t)
+	return iu
+}
+
+// SetNillableCustomerConfirmedAt sets the "customer_confirmed_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCustomerConfirmedAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetCustomerConfirmedAt(*t)
+	}
+	return iu
+}
+
+// ClearCustomerConfirmedAt clears the value of the "customer_confirmed_at" field.
+func (iu *InvoiceUpdate) ClearCustomerConfirmedAt() *InvoiceUpdate {
+	iu.mutation.ClearCustomerConfirmedAt()
+	return iu
+}
+
+// SetCustomerDisputed sets the "customer_disputed" field.
+func (iu *InvoiceUpdate) SetCustomerDisputed(b bool) *InvoiceUpdate {
+	iu.mutation.SetCustomerDisputed(b)
+	return iu
+}
+
+// SetNillableCustomerDisputed sets the "customer_disputed" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCustomerDisputed(b *bool) *InvoiceUpdate {
+	if b != nil {
+		iu.SetCustomerDisputed(*b)
+	}
+	return iu
+}
+
+// SetCustomerDisputeReason sets the "customer_dispute_reason" field.
+func (iu *InvoiceUpdate) SetCustomerDisputeReason(s string) *InvoiceUpdate {
+	iu.mutation.SetCustomerDisputeReason(s)
+	return iu
+}
+
+// SetNillableCustomerDisputeReason sets the "customer_dispute_reason" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCustomerDisputeReason(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetCustomerDisputeReason(*s)
+	}
+	return iu
+}
+
+// ClearCustomerDisputeReason clears the value of the "customer_dispute_reason" field.
+func (iu *InvoiceUpdate) ClearCustomerDisputeReason() *InvoiceUpdate {
+	iu.mutation.ClearCustomerDisputeReason()
+	return iu
+}
+
+// SetCustomerDisputedAt sets the "customer_disputed_at" field.
+func (iu *InvoiceUpdate) SetCustomerDisputedAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetCustomerDisputedAt(t)
+	return iu
+}
+
+// SetNillableCustomerDisputedAt sets the "customer_disputed_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCustomerDisputedAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetCustomerDisputedAt(*t)
+	}
+	return iu
+}
+
+// ClearCustomerDisputedAt clears the value of the "customer_disputed_at" field.
+func (iu *InvoiceUpdate) ClearCustomerDisputedAt() *InvoiceUpdate {
+	iu.mutation.ClearCustomerDisputedAt()
+	return iu
+}
+
+// SetGracePeriodExpiresAt sets the "grace_period_expires_at" field.
+func (iu *InvoiceUpdate) SetGracePeriodExpiresAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetGracePeriodExpiresAt(t)
+	return iu
+}
+
+// SetNillableGracePeriodExpiresAt sets the "grace_period_expires_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableGracePeriodExpiresAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetGracePeriodExpiresAt(*t)
+	}
+	return iu
+}
+
+// ClearGracePeriodExpiresAt clears the value of the "grace_period_expires_at" field.
+func (iu *InvoiceUpdate) ClearGracePeriodExpiresAt() *InvoiceUpdate {
+	iu.mutation.ClearGracePeriodExpiresAt()
+	return iu
+}
+
+// SetDisputePeriodExpiresAt sets the "dispute_period_expires_at" field.
+func (iu *InvoiceUpdate) SetDisputePeriodExpiresAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetDisputePeriodExpiresAt(t)
+	return iu
+}
+
+// SetNillableDisputePeriodExpiresAt sets the "dispute_period_expires_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableDisputePeriodExpiresAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetDisputePeriodExpiresAt(*t)
+	}
+	return iu
+}
+
+// ClearDisputePeriodExpiresAt clears the value of the "dispute_period_expires_at" field.
+func (iu *InvoiceUpdate) ClearDisputePeriodExpiresAt() *InvoiceUpdate {
+	iu.mutation.ClearDisputePeriodExpiresAt()
+	return iu
+}
+
+// SetAdminResolution sets the "admin_resolution" field.
+func (iu *InvoiceUpdate) SetAdminResolution(s string) *InvoiceUpdate {
+	iu.mutation.SetAdminResolution(s)
+	return iu
+}
+
+// SetNillableAdminResolution sets the "admin_resolution" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableAdminResolution(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetAdminResolution(*s)
+	}
+	return iu
+}
+
+// ClearAdminResolution clears the value of the "admin_resolution" field.
+func (iu *InvoiceUpdate) ClearAdminResolution() *InvoiceUpdate {
+	iu.mutation.ClearAdminResolution()
+	return iu
+}
+
+// SetWorkflowID sets the "workflow_id" field.
+func (iu *InvoiceUpdate) SetWorkflowID(s string) *InvoiceUpdate {
+	iu.mutation.SetWorkflowID(s)
+	return iu
+}
+
+// SetNillableWorkflowID sets the "workflow_id" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableWorkflowID(s *string) *InvoiceUpdate {
+	if s != nil {
+		iu.SetWorkflowID(*s)
+	}
+	return iu
+}
+
+// ClearWorkflowID clears the value of the "workflow_id" field.
+func (iu *InvoiceUpdate) ClearWorkflowID() *InvoiceUpdate {
+	iu.mutation.ClearWorkflowID()
+	return iu
+}
+
+// SetItems sets the "items" field.
+func (iu *InvoiceUpdate) SetItems(si []schema.InvoiceItem) *InvoiceUpdate {
+	iu.mutation.SetItems(si)
+	return iu
+}
+
+// AppendItems appends si to the "items" field.
+func (iu *InvoiceUpdate) AppendItems(si []schema.InvoiceItem) *InvoiceUpdate {
+	iu.mutation.AppendItems(si)
+	return iu
+}
+
+// ClearItems clears the value of the "items" field.
+func (iu *InvoiceUpdate) ClearItems() *InvoiceUpdate {
+	iu.mutation.ClearItems()
+	return iu
+}
+
 // SetPeriodStart sets the "period_start" field.
 func (iu *InvoiceUpdate) SetPeriodStart(t time.Time) *InvoiceUpdate {
 	iu.mutation.SetPeriodStart(t)
@@ -130,6 +670,12 @@ func (iu *InvoiceUpdate) SetNillablePeriodStart(t *time.Time) *InvoiceUpdate {
 	if t != nil {
 		iu.SetPeriodStart(*t)
 	}
+	return iu
+}
+
+// ClearPeriodStart clears the value of the "period_start" field.
+func (iu *InvoiceUpdate) ClearPeriodStart() *InvoiceUpdate {
+	iu.mutation.ClearPeriodStart()
 	return iu
 }
 
@@ -147,6 +693,12 @@ func (iu *InvoiceUpdate) SetNillablePeriodEnd(t *time.Time) *InvoiceUpdate {
 	return iu
 }
 
+// ClearPeriodEnd clears the value of the "period_end" field.
+func (iu *InvoiceUpdate) ClearPeriodEnd() *InvoiceUpdate {
+	iu.mutation.ClearPeriodEnd()
+	return iu
+}
+
 // SetDueAt sets the "due_at" field.
 func (iu *InvoiceUpdate) SetDueAt(t time.Time) *InvoiceUpdate {
 	iu.mutation.SetDueAt(t)
@@ -158,6 +710,12 @@ func (iu *InvoiceUpdate) SetNillableDueAt(t *time.Time) *InvoiceUpdate {
 	if t != nil {
 		iu.SetDueAt(*t)
 	}
+	return iu
+}
+
+// ClearDueAt clears the value of the "due_at" field.
+func (iu *InvoiceUpdate) ClearDueAt() *InvoiceUpdate {
+	iu.mutation.ClearDueAt()
 	return iu
 }
 
@@ -181,9 +739,57 @@ func (iu *InvoiceUpdate) ClearPaidAt() *InvoiceUpdate {
 	return iu
 }
 
+// SetCompletedAt sets the "completed_at" field.
+func (iu *InvoiceUpdate) SetCompletedAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetCompletedAt(t)
+	return iu
+}
+
+// SetNillableCompletedAt sets the "completed_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCompletedAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetCompletedAt(*t)
+	}
+	return iu
+}
+
+// ClearCompletedAt clears the value of the "completed_at" field.
+func (iu *InvoiceUpdate) ClearCompletedAt() *InvoiceUpdate {
+	iu.mutation.ClearCompletedAt()
+	return iu
+}
+
+// SetCancelledAt sets the "cancelled_at" field.
+func (iu *InvoiceUpdate) SetCancelledAt(t time.Time) *InvoiceUpdate {
+	iu.mutation.SetCancelledAt(t)
+	return iu
+}
+
+// SetNillableCancelledAt sets the "cancelled_at" field if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableCancelledAt(t *time.Time) *InvoiceUpdate {
+	if t != nil {
+		iu.SetCancelledAt(*t)
+	}
+	return iu
+}
+
+// ClearCancelledAt clears the value of the "cancelled_at" field.
+func (iu *InvoiceUpdate) ClearCancelledAt() *InvoiceUpdate {
+	iu.mutation.ClearCancelledAt()
+	return iu
+}
+
 // SetSubscriptionID sets the "subscription" edge to the Subscription entity by ID.
 func (iu *InvoiceUpdate) SetSubscriptionID(id string) *InvoiceUpdate {
 	iu.mutation.SetSubscriptionID(id)
+	return iu
+}
+
+// SetNillableSubscriptionID sets the "subscription" edge to the Subscription entity by ID if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableSubscriptionID(id *string) *InvoiceUpdate {
+	if id != nil {
+		iu = iu.SetSubscriptionID(*id)
+	}
 	return iu
 }
 
@@ -195,6 +801,14 @@ func (iu *InvoiceUpdate) SetSubscription(s *Subscription) *InvoiceUpdate {
 // SetTransactionID sets the "transaction" edge to the Transaction entity by ID.
 func (iu *InvoiceUpdate) SetTransactionID(id string) *InvoiceUpdate {
 	iu.mutation.SetTransactionID(id)
+	return iu
+}
+
+// SetNillableTransactionID sets the "transaction" edge to the Transaction entity by ID if the given value is not nil.
+func (iu *InvoiceUpdate) SetNillableTransactionID(id *string) *InvoiceUpdate {
+	if id != nil {
+		iu = iu.SetTransactionID(*id)
+	}
 	return iu
 }
 
@@ -263,16 +877,35 @@ func (iu *InvoiceUpdate) check() error {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Invoice.status": %w`, err)}
 		}
 	}
+	if v, ok := iu.mutation.PaymentStatus(); ok {
+		if err := invoice.PaymentStatusValidator(v); err != nil {
+			return &ValidationError{Name: "payment_status", err: fmt.Errorf(`ent: validator failed for field "Invoice.payment_status": %w`, err)}
+		}
+	}
+	if v, ok := iu.mutation.FulfillmentStatus(); ok {
+		if err := invoice.FulfillmentStatusValidator(v); err != nil {
+			return &ValidationError{Name: "fulfillment_status", err: fmt.Errorf(`ent: validator failed for field "Invoice.fulfillment_status": %w`, err)}
+		}
+	}
 	if v, ok := iu.mutation.Currency(); ok {
 		if err := invoice.CurrencyValidator(v); err != nil {
 			return &ValidationError{Name: "currency", err: fmt.Errorf(`ent: validator failed for field "Invoice.currency": %w`, err)}
 		}
 	}
-	if iu.mutation.SubscriptionCleared() && len(iu.mutation.SubscriptionIDs()) > 0 {
-		return errors.New(`ent: clearing a required unique edge "Invoice.subscription"`)
+	if v, ok := iu.mutation.InvoicerOwnerID(); ok {
+		if err := invoice.InvoicerOwnerIDValidator(v); err != nil {
+			return &ValidationError{Name: "invoicer_owner_id", err: fmt.Errorf(`ent: validator failed for field "Invoice.invoicer_owner_id": %w`, err)}
+		}
 	}
-	if iu.mutation.TransactionCleared() && len(iu.mutation.TransactionIDs()) > 0 {
-		return errors.New(`ent: clearing a required unique edge "Invoice.transaction"`)
+	if v, ok := iu.mutation.RecipientEmail(); ok {
+		if err := invoice.RecipientEmailValidator(v); err != nil {
+			return &ValidationError{Name: "recipient_email", err: fmt.Errorf(`ent: validator failed for field "Invoice.recipient_email": %w`, err)}
+		}
+	}
+	if v, ok := iu.mutation.RecipientName(); ok {
+		if err := invoice.RecipientNameValidator(v); err != nil {
+			return &ValidationError{Name: "recipient_name", err: fmt.Errorf(`ent: validator failed for field "Invoice.recipient_name": %w`, err)}
+		}
 	}
 	return nil
 }
@@ -304,6 +937,12 @@ func (iu *InvoiceUpdate) sqlSave(ctx context.Context) (n int, err error) {
 	if value, ok := iu.mutation.Status(); ok {
 		_spec.SetField(invoice.FieldStatus, field.TypeEnum, value)
 	}
+	if value, ok := iu.mutation.PaymentStatus(); ok {
+		_spec.SetField(invoice.FieldPaymentStatus, field.TypeEnum, value)
+	}
+	if value, ok := iu.mutation.FulfillmentStatus(); ok {
+		_spec.SetField(invoice.FieldFulfillmentStatus, field.TypeEnum, value)
+	}
 	if value, ok := iu.mutation.Amount(); ok {
 		_spec.SetField(invoice.FieldAmount, field.TypeInt64, value)
 	}
@@ -313,20 +952,190 @@ func (iu *InvoiceUpdate) sqlSave(ctx context.Context) (n int, err error) {
 	if value, ok := iu.mutation.Currency(); ok {
 		_spec.SetField(invoice.FieldCurrency, field.TypeString, value)
 	}
+	if value, ok := iu.mutation.InvoicerOwnerID(); ok {
+		_spec.SetField(invoice.FieldInvoicerOwnerID, field.TypeString, value)
+	}
+	if value, ok := iu.mutation.RecipientOwnerID(); ok {
+		_spec.SetField(invoice.FieldRecipientOwnerID, field.TypeString, value)
+	}
+	if iu.mutation.RecipientOwnerIDCleared() {
+		_spec.ClearField(invoice.FieldRecipientOwnerID, field.TypeString)
+	}
+	if value, ok := iu.mutation.RecipientEmail(); ok {
+		_spec.SetField(invoice.FieldRecipientEmail, field.TypeString, value)
+	}
+	if value, ok := iu.mutation.RecipientName(); ok {
+		_spec.SetField(invoice.FieldRecipientName, field.TypeString, value)
+	}
+	if value, ok := iu.mutation.Title(); ok {
+		_spec.SetField(invoice.FieldTitle, field.TypeString, value)
+	}
+	if iu.mutation.TitleCleared() {
+		_spec.ClearField(invoice.FieldTitle, field.TypeString)
+	}
+	if value, ok := iu.mutation.Description(); ok {
+		_spec.SetField(invoice.FieldDescription, field.TypeString, value)
+	}
+	if iu.mutation.DescriptionCleared() {
+		_spec.ClearField(invoice.FieldDescription, field.TypeString)
+	}
+	if value, ok := iu.mutation.Terms(); ok {
+		_spec.SetField(invoice.FieldTerms, field.TypeString, value)
+	}
+	if iu.mutation.TermsCleared() {
+		_spec.ClearField(invoice.FieldTerms, field.TypeString)
+	}
+	if value, ok := iu.mutation.MobilizationPercentage(); ok {
+		_spec.SetField(invoice.FieldMobilizationPercentage, field.TypeInt, value)
+	}
+	if value, ok := iu.mutation.AddedMobilizationPercentage(); ok {
+		_spec.AddField(invoice.FieldMobilizationPercentage, field.TypeInt, value)
+	}
+	if value, ok := iu.mutation.CancellationFeePercentage(); ok {
+		_spec.SetField(invoice.FieldCancellationFeePercentage, field.TypeInt, value)
+	}
+	if value, ok := iu.mutation.AddedCancellationFeePercentage(); ok {
+		_spec.AddField(invoice.FieldCancellationFeePercentage, field.TypeInt, value)
+	}
+	if value, ok := iu.mutation.PaidAmount(); ok {
+		_spec.SetField(invoice.FieldPaidAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.AddedPaidAmount(); ok {
+		_spec.AddField(invoice.FieldPaidAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.MobilizationAmount(); ok {
+		_spec.SetField(invoice.FieldMobilizationAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.AddedMobilizationAmount(); ok {
+		_spec.AddField(invoice.FieldMobilizationAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.HoldingAmount(); ok {
+		_spec.SetField(invoice.FieldHoldingAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.AddedHoldingAmount(); ok {
+		_spec.AddField(invoice.FieldHoldingAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.RefundedAmount(); ok {
+		_spec.SetField(invoice.FieldRefundedAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.AddedRefundedAmount(); ok {
+		_spec.AddField(invoice.FieldRefundedAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.SettledAmount(); ok {
+		_spec.SetField(invoice.FieldSettledAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.AddedSettledAmount(); ok {
+		_spec.AddField(invoice.FieldSettledAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.CancellationFeeAmount(); ok {
+		_spec.SetField(invoice.FieldCancellationFeeAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.AddedCancellationFeeAmount(); ok {
+		_spec.AddField(invoice.FieldCancellationFeeAmount, field.TypeInt64, value)
+	}
+	if value, ok := iu.mutation.InvoicerConfirmed(); ok {
+		_spec.SetField(invoice.FieldInvoicerConfirmed, field.TypeBool, value)
+	}
+	if value, ok := iu.mutation.InvoicerConfirmedAt(); ok {
+		_spec.SetField(invoice.FieldInvoicerConfirmedAt, field.TypeTime, value)
+	}
+	if iu.mutation.InvoicerConfirmedAtCleared() {
+		_spec.ClearField(invoice.FieldInvoicerConfirmedAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.CustomerConfirmed(); ok {
+		_spec.SetField(invoice.FieldCustomerConfirmed, field.TypeBool, value)
+	}
+	if value, ok := iu.mutation.CustomerConfirmedAt(); ok {
+		_spec.SetField(invoice.FieldCustomerConfirmedAt, field.TypeTime, value)
+	}
+	if iu.mutation.CustomerConfirmedAtCleared() {
+		_spec.ClearField(invoice.FieldCustomerConfirmedAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.CustomerDisputed(); ok {
+		_spec.SetField(invoice.FieldCustomerDisputed, field.TypeBool, value)
+	}
+	if value, ok := iu.mutation.CustomerDisputeReason(); ok {
+		_spec.SetField(invoice.FieldCustomerDisputeReason, field.TypeString, value)
+	}
+	if iu.mutation.CustomerDisputeReasonCleared() {
+		_spec.ClearField(invoice.FieldCustomerDisputeReason, field.TypeString)
+	}
+	if value, ok := iu.mutation.CustomerDisputedAt(); ok {
+		_spec.SetField(invoice.FieldCustomerDisputedAt, field.TypeTime, value)
+	}
+	if iu.mutation.CustomerDisputedAtCleared() {
+		_spec.ClearField(invoice.FieldCustomerDisputedAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.GracePeriodExpiresAt(); ok {
+		_spec.SetField(invoice.FieldGracePeriodExpiresAt, field.TypeTime, value)
+	}
+	if iu.mutation.GracePeriodExpiresAtCleared() {
+		_spec.ClearField(invoice.FieldGracePeriodExpiresAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.DisputePeriodExpiresAt(); ok {
+		_spec.SetField(invoice.FieldDisputePeriodExpiresAt, field.TypeTime, value)
+	}
+	if iu.mutation.DisputePeriodExpiresAtCleared() {
+		_spec.ClearField(invoice.FieldDisputePeriodExpiresAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.AdminResolution(); ok {
+		_spec.SetField(invoice.FieldAdminResolution, field.TypeString, value)
+	}
+	if iu.mutation.AdminResolutionCleared() {
+		_spec.ClearField(invoice.FieldAdminResolution, field.TypeString)
+	}
+	if value, ok := iu.mutation.WorkflowID(); ok {
+		_spec.SetField(invoice.FieldWorkflowID, field.TypeString, value)
+	}
+	if iu.mutation.WorkflowIDCleared() {
+		_spec.ClearField(invoice.FieldWorkflowID, field.TypeString)
+	}
+	if value, ok := iu.mutation.Items(); ok {
+		_spec.SetField(invoice.FieldItems, field.TypeJSON, value)
+	}
+	if value, ok := iu.mutation.AppendedItems(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, invoice.FieldItems, value)
+		})
+	}
+	if iu.mutation.ItemsCleared() {
+		_spec.ClearField(invoice.FieldItems, field.TypeJSON)
+	}
 	if value, ok := iu.mutation.PeriodStart(); ok {
 		_spec.SetField(invoice.FieldPeriodStart, field.TypeTime, value)
+	}
+	if iu.mutation.PeriodStartCleared() {
+		_spec.ClearField(invoice.FieldPeriodStart, field.TypeTime)
 	}
 	if value, ok := iu.mutation.PeriodEnd(); ok {
 		_spec.SetField(invoice.FieldPeriodEnd, field.TypeTime, value)
 	}
+	if iu.mutation.PeriodEndCleared() {
+		_spec.ClearField(invoice.FieldPeriodEnd, field.TypeTime)
+	}
 	if value, ok := iu.mutation.DueAt(); ok {
 		_spec.SetField(invoice.FieldDueAt, field.TypeTime, value)
+	}
+	if iu.mutation.DueAtCleared() {
+		_spec.ClearField(invoice.FieldDueAt, field.TypeTime)
 	}
 	if value, ok := iu.mutation.PaidAt(); ok {
 		_spec.SetField(invoice.FieldPaidAt, field.TypeTime, value)
 	}
 	if iu.mutation.PaidAtCleared() {
 		_spec.ClearField(invoice.FieldPaidAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.CompletedAt(); ok {
+		_spec.SetField(invoice.FieldCompletedAt, field.TypeTime, value)
+	}
+	if iu.mutation.CompletedAtCleared() {
+		_spec.ClearField(invoice.FieldCompletedAt, field.TypeTime)
+	}
+	if value, ok := iu.mutation.CancelledAt(); ok {
+		_spec.SetField(invoice.FieldCancelledAt, field.TypeTime, value)
+	}
+	if iu.mutation.CancelledAtCleared() {
+		_spec.ClearField(invoice.FieldCancelledAt, field.TypeTime)
 	}
 	if iu.mutation.SubscriptionCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -460,6 +1269,34 @@ func (iuo *InvoiceUpdateOne) SetNillableStatus(i *invoice.Status) *InvoiceUpdate
 	return iuo
 }
 
+// SetPaymentStatus sets the "payment_status" field.
+func (iuo *InvoiceUpdateOne) SetPaymentStatus(is invoice.PaymentStatus) *InvoiceUpdateOne {
+	iuo.mutation.SetPaymentStatus(is)
+	return iuo
+}
+
+// SetNillablePaymentStatus sets the "payment_status" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillablePaymentStatus(is *invoice.PaymentStatus) *InvoiceUpdateOne {
+	if is != nil {
+		iuo.SetPaymentStatus(*is)
+	}
+	return iuo
+}
+
+// SetFulfillmentStatus sets the "fulfillment_status" field.
+func (iuo *InvoiceUpdateOne) SetFulfillmentStatus(is invoice.FulfillmentStatus) *InvoiceUpdateOne {
+	iuo.mutation.SetFulfillmentStatus(is)
+	return iuo
+}
+
+// SetNillableFulfillmentStatus sets the "fulfillment_status" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableFulfillmentStatus(is *invoice.FulfillmentStatus) *InvoiceUpdateOne {
+	if is != nil {
+		iuo.SetFulfillmentStatus(*is)
+	}
+	return iuo
+}
+
 // SetAmount sets the "amount" field.
 func (iuo *InvoiceUpdateOne) SetAmount(i int64) *InvoiceUpdateOne {
 	iuo.mutation.ResetAmount()
@@ -495,6 +1332,516 @@ func (iuo *InvoiceUpdateOne) SetNillableCurrency(s *string) *InvoiceUpdateOne {
 	return iuo
 }
 
+// SetInvoicerOwnerID sets the "invoicer_owner_id" field.
+func (iuo *InvoiceUpdateOne) SetInvoicerOwnerID(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetInvoicerOwnerID(s)
+	return iuo
+}
+
+// SetNillableInvoicerOwnerID sets the "invoicer_owner_id" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableInvoicerOwnerID(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetInvoicerOwnerID(*s)
+	}
+	return iuo
+}
+
+// SetRecipientOwnerID sets the "recipient_owner_id" field.
+func (iuo *InvoiceUpdateOne) SetRecipientOwnerID(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetRecipientOwnerID(s)
+	return iuo
+}
+
+// SetNillableRecipientOwnerID sets the "recipient_owner_id" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableRecipientOwnerID(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetRecipientOwnerID(*s)
+	}
+	return iuo
+}
+
+// ClearRecipientOwnerID clears the value of the "recipient_owner_id" field.
+func (iuo *InvoiceUpdateOne) ClearRecipientOwnerID() *InvoiceUpdateOne {
+	iuo.mutation.ClearRecipientOwnerID()
+	return iuo
+}
+
+// SetRecipientEmail sets the "recipient_email" field.
+func (iuo *InvoiceUpdateOne) SetRecipientEmail(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetRecipientEmail(s)
+	return iuo
+}
+
+// SetNillableRecipientEmail sets the "recipient_email" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableRecipientEmail(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetRecipientEmail(*s)
+	}
+	return iuo
+}
+
+// SetRecipientName sets the "recipient_name" field.
+func (iuo *InvoiceUpdateOne) SetRecipientName(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetRecipientName(s)
+	return iuo
+}
+
+// SetNillableRecipientName sets the "recipient_name" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableRecipientName(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetRecipientName(*s)
+	}
+	return iuo
+}
+
+// SetTitle sets the "title" field.
+func (iuo *InvoiceUpdateOne) SetTitle(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetTitle(s)
+	return iuo
+}
+
+// SetNillableTitle sets the "title" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableTitle(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetTitle(*s)
+	}
+	return iuo
+}
+
+// ClearTitle clears the value of the "title" field.
+func (iuo *InvoiceUpdateOne) ClearTitle() *InvoiceUpdateOne {
+	iuo.mutation.ClearTitle()
+	return iuo
+}
+
+// SetDescription sets the "description" field.
+func (iuo *InvoiceUpdateOne) SetDescription(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetDescription(s)
+	return iuo
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableDescription(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetDescription(*s)
+	}
+	return iuo
+}
+
+// ClearDescription clears the value of the "description" field.
+func (iuo *InvoiceUpdateOne) ClearDescription() *InvoiceUpdateOne {
+	iuo.mutation.ClearDescription()
+	return iuo
+}
+
+// SetTerms sets the "terms" field.
+func (iuo *InvoiceUpdateOne) SetTerms(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetTerms(s)
+	return iuo
+}
+
+// SetNillableTerms sets the "terms" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableTerms(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetTerms(*s)
+	}
+	return iuo
+}
+
+// ClearTerms clears the value of the "terms" field.
+func (iuo *InvoiceUpdateOne) ClearTerms() *InvoiceUpdateOne {
+	iuo.mutation.ClearTerms()
+	return iuo
+}
+
+// SetMobilizationPercentage sets the "mobilization_percentage" field.
+func (iuo *InvoiceUpdateOne) SetMobilizationPercentage(i int) *InvoiceUpdateOne {
+	iuo.mutation.ResetMobilizationPercentage()
+	iuo.mutation.SetMobilizationPercentage(i)
+	return iuo
+}
+
+// SetNillableMobilizationPercentage sets the "mobilization_percentage" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableMobilizationPercentage(i *int) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetMobilizationPercentage(*i)
+	}
+	return iuo
+}
+
+// AddMobilizationPercentage adds i to the "mobilization_percentage" field.
+func (iuo *InvoiceUpdateOne) AddMobilizationPercentage(i int) *InvoiceUpdateOne {
+	iuo.mutation.AddMobilizationPercentage(i)
+	return iuo
+}
+
+// SetCancellationFeePercentage sets the "cancellation_fee_percentage" field.
+func (iuo *InvoiceUpdateOne) SetCancellationFeePercentage(i int) *InvoiceUpdateOne {
+	iuo.mutation.ResetCancellationFeePercentage()
+	iuo.mutation.SetCancellationFeePercentage(i)
+	return iuo
+}
+
+// SetNillableCancellationFeePercentage sets the "cancellation_fee_percentage" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCancellationFeePercentage(i *int) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetCancellationFeePercentage(*i)
+	}
+	return iuo
+}
+
+// AddCancellationFeePercentage adds i to the "cancellation_fee_percentage" field.
+func (iuo *InvoiceUpdateOne) AddCancellationFeePercentage(i int) *InvoiceUpdateOne {
+	iuo.mutation.AddCancellationFeePercentage(i)
+	return iuo
+}
+
+// SetPaidAmount sets the "paid_amount" field.
+func (iuo *InvoiceUpdateOne) SetPaidAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.ResetPaidAmount()
+	iuo.mutation.SetPaidAmount(i)
+	return iuo
+}
+
+// SetNillablePaidAmount sets the "paid_amount" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillablePaidAmount(i *int64) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetPaidAmount(*i)
+	}
+	return iuo
+}
+
+// AddPaidAmount adds i to the "paid_amount" field.
+func (iuo *InvoiceUpdateOne) AddPaidAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.AddPaidAmount(i)
+	return iuo
+}
+
+// SetMobilizationAmount sets the "mobilization_amount" field.
+func (iuo *InvoiceUpdateOne) SetMobilizationAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.ResetMobilizationAmount()
+	iuo.mutation.SetMobilizationAmount(i)
+	return iuo
+}
+
+// SetNillableMobilizationAmount sets the "mobilization_amount" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableMobilizationAmount(i *int64) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetMobilizationAmount(*i)
+	}
+	return iuo
+}
+
+// AddMobilizationAmount adds i to the "mobilization_amount" field.
+func (iuo *InvoiceUpdateOne) AddMobilizationAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.AddMobilizationAmount(i)
+	return iuo
+}
+
+// SetHoldingAmount sets the "holding_amount" field.
+func (iuo *InvoiceUpdateOne) SetHoldingAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.ResetHoldingAmount()
+	iuo.mutation.SetHoldingAmount(i)
+	return iuo
+}
+
+// SetNillableHoldingAmount sets the "holding_amount" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableHoldingAmount(i *int64) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetHoldingAmount(*i)
+	}
+	return iuo
+}
+
+// AddHoldingAmount adds i to the "holding_amount" field.
+func (iuo *InvoiceUpdateOne) AddHoldingAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.AddHoldingAmount(i)
+	return iuo
+}
+
+// SetRefundedAmount sets the "refunded_amount" field.
+func (iuo *InvoiceUpdateOne) SetRefundedAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.ResetRefundedAmount()
+	iuo.mutation.SetRefundedAmount(i)
+	return iuo
+}
+
+// SetNillableRefundedAmount sets the "refunded_amount" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableRefundedAmount(i *int64) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetRefundedAmount(*i)
+	}
+	return iuo
+}
+
+// AddRefundedAmount adds i to the "refunded_amount" field.
+func (iuo *InvoiceUpdateOne) AddRefundedAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.AddRefundedAmount(i)
+	return iuo
+}
+
+// SetSettledAmount sets the "settled_amount" field.
+func (iuo *InvoiceUpdateOne) SetSettledAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.ResetSettledAmount()
+	iuo.mutation.SetSettledAmount(i)
+	return iuo
+}
+
+// SetNillableSettledAmount sets the "settled_amount" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableSettledAmount(i *int64) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetSettledAmount(*i)
+	}
+	return iuo
+}
+
+// AddSettledAmount adds i to the "settled_amount" field.
+func (iuo *InvoiceUpdateOne) AddSettledAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.AddSettledAmount(i)
+	return iuo
+}
+
+// SetCancellationFeeAmount sets the "cancellation_fee_amount" field.
+func (iuo *InvoiceUpdateOne) SetCancellationFeeAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.ResetCancellationFeeAmount()
+	iuo.mutation.SetCancellationFeeAmount(i)
+	return iuo
+}
+
+// SetNillableCancellationFeeAmount sets the "cancellation_fee_amount" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCancellationFeeAmount(i *int64) *InvoiceUpdateOne {
+	if i != nil {
+		iuo.SetCancellationFeeAmount(*i)
+	}
+	return iuo
+}
+
+// AddCancellationFeeAmount adds i to the "cancellation_fee_amount" field.
+func (iuo *InvoiceUpdateOne) AddCancellationFeeAmount(i int64) *InvoiceUpdateOne {
+	iuo.mutation.AddCancellationFeeAmount(i)
+	return iuo
+}
+
+// SetInvoicerConfirmed sets the "invoicer_confirmed" field.
+func (iuo *InvoiceUpdateOne) SetInvoicerConfirmed(b bool) *InvoiceUpdateOne {
+	iuo.mutation.SetInvoicerConfirmed(b)
+	return iuo
+}
+
+// SetNillableInvoicerConfirmed sets the "invoicer_confirmed" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableInvoicerConfirmed(b *bool) *InvoiceUpdateOne {
+	if b != nil {
+		iuo.SetInvoicerConfirmed(*b)
+	}
+	return iuo
+}
+
+// SetInvoicerConfirmedAt sets the "invoicer_confirmed_at" field.
+func (iuo *InvoiceUpdateOne) SetInvoicerConfirmedAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetInvoicerConfirmedAt(t)
+	return iuo
+}
+
+// SetNillableInvoicerConfirmedAt sets the "invoicer_confirmed_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableInvoicerConfirmedAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetInvoicerConfirmedAt(*t)
+	}
+	return iuo
+}
+
+// ClearInvoicerConfirmedAt clears the value of the "invoicer_confirmed_at" field.
+func (iuo *InvoiceUpdateOne) ClearInvoicerConfirmedAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearInvoicerConfirmedAt()
+	return iuo
+}
+
+// SetCustomerConfirmed sets the "customer_confirmed" field.
+func (iuo *InvoiceUpdateOne) SetCustomerConfirmed(b bool) *InvoiceUpdateOne {
+	iuo.mutation.SetCustomerConfirmed(b)
+	return iuo
+}
+
+// SetNillableCustomerConfirmed sets the "customer_confirmed" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCustomerConfirmed(b *bool) *InvoiceUpdateOne {
+	if b != nil {
+		iuo.SetCustomerConfirmed(*b)
+	}
+	return iuo
+}
+
+// SetCustomerConfirmedAt sets the "customer_confirmed_at" field.
+func (iuo *InvoiceUpdateOne) SetCustomerConfirmedAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetCustomerConfirmedAt(t)
+	return iuo
+}
+
+// SetNillableCustomerConfirmedAt sets the "customer_confirmed_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCustomerConfirmedAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetCustomerConfirmedAt(*t)
+	}
+	return iuo
+}
+
+// ClearCustomerConfirmedAt clears the value of the "customer_confirmed_at" field.
+func (iuo *InvoiceUpdateOne) ClearCustomerConfirmedAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearCustomerConfirmedAt()
+	return iuo
+}
+
+// SetCustomerDisputed sets the "customer_disputed" field.
+func (iuo *InvoiceUpdateOne) SetCustomerDisputed(b bool) *InvoiceUpdateOne {
+	iuo.mutation.SetCustomerDisputed(b)
+	return iuo
+}
+
+// SetNillableCustomerDisputed sets the "customer_disputed" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCustomerDisputed(b *bool) *InvoiceUpdateOne {
+	if b != nil {
+		iuo.SetCustomerDisputed(*b)
+	}
+	return iuo
+}
+
+// SetCustomerDisputeReason sets the "customer_dispute_reason" field.
+func (iuo *InvoiceUpdateOne) SetCustomerDisputeReason(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetCustomerDisputeReason(s)
+	return iuo
+}
+
+// SetNillableCustomerDisputeReason sets the "customer_dispute_reason" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCustomerDisputeReason(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetCustomerDisputeReason(*s)
+	}
+	return iuo
+}
+
+// ClearCustomerDisputeReason clears the value of the "customer_dispute_reason" field.
+func (iuo *InvoiceUpdateOne) ClearCustomerDisputeReason() *InvoiceUpdateOne {
+	iuo.mutation.ClearCustomerDisputeReason()
+	return iuo
+}
+
+// SetCustomerDisputedAt sets the "customer_disputed_at" field.
+func (iuo *InvoiceUpdateOne) SetCustomerDisputedAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetCustomerDisputedAt(t)
+	return iuo
+}
+
+// SetNillableCustomerDisputedAt sets the "customer_disputed_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCustomerDisputedAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetCustomerDisputedAt(*t)
+	}
+	return iuo
+}
+
+// ClearCustomerDisputedAt clears the value of the "customer_disputed_at" field.
+func (iuo *InvoiceUpdateOne) ClearCustomerDisputedAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearCustomerDisputedAt()
+	return iuo
+}
+
+// SetGracePeriodExpiresAt sets the "grace_period_expires_at" field.
+func (iuo *InvoiceUpdateOne) SetGracePeriodExpiresAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetGracePeriodExpiresAt(t)
+	return iuo
+}
+
+// SetNillableGracePeriodExpiresAt sets the "grace_period_expires_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableGracePeriodExpiresAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetGracePeriodExpiresAt(*t)
+	}
+	return iuo
+}
+
+// ClearGracePeriodExpiresAt clears the value of the "grace_period_expires_at" field.
+func (iuo *InvoiceUpdateOne) ClearGracePeriodExpiresAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearGracePeriodExpiresAt()
+	return iuo
+}
+
+// SetDisputePeriodExpiresAt sets the "dispute_period_expires_at" field.
+func (iuo *InvoiceUpdateOne) SetDisputePeriodExpiresAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetDisputePeriodExpiresAt(t)
+	return iuo
+}
+
+// SetNillableDisputePeriodExpiresAt sets the "dispute_period_expires_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableDisputePeriodExpiresAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetDisputePeriodExpiresAt(*t)
+	}
+	return iuo
+}
+
+// ClearDisputePeriodExpiresAt clears the value of the "dispute_period_expires_at" field.
+func (iuo *InvoiceUpdateOne) ClearDisputePeriodExpiresAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearDisputePeriodExpiresAt()
+	return iuo
+}
+
+// SetAdminResolution sets the "admin_resolution" field.
+func (iuo *InvoiceUpdateOne) SetAdminResolution(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetAdminResolution(s)
+	return iuo
+}
+
+// SetNillableAdminResolution sets the "admin_resolution" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableAdminResolution(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetAdminResolution(*s)
+	}
+	return iuo
+}
+
+// ClearAdminResolution clears the value of the "admin_resolution" field.
+func (iuo *InvoiceUpdateOne) ClearAdminResolution() *InvoiceUpdateOne {
+	iuo.mutation.ClearAdminResolution()
+	return iuo
+}
+
+// SetWorkflowID sets the "workflow_id" field.
+func (iuo *InvoiceUpdateOne) SetWorkflowID(s string) *InvoiceUpdateOne {
+	iuo.mutation.SetWorkflowID(s)
+	return iuo
+}
+
+// SetNillableWorkflowID sets the "workflow_id" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableWorkflowID(s *string) *InvoiceUpdateOne {
+	if s != nil {
+		iuo.SetWorkflowID(*s)
+	}
+	return iuo
+}
+
+// ClearWorkflowID clears the value of the "workflow_id" field.
+func (iuo *InvoiceUpdateOne) ClearWorkflowID() *InvoiceUpdateOne {
+	iuo.mutation.ClearWorkflowID()
+	return iuo
+}
+
+// SetItems sets the "items" field.
+func (iuo *InvoiceUpdateOne) SetItems(si []schema.InvoiceItem) *InvoiceUpdateOne {
+	iuo.mutation.SetItems(si)
+	return iuo
+}
+
+// AppendItems appends si to the "items" field.
+func (iuo *InvoiceUpdateOne) AppendItems(si []schema.InvoiceItem) *InvoiceUpdateOne {
+	iuo.mutation.AppendItems(si)
+	return iuo
+}
+
+// ClearItems clears the value of the "items" field.
+func (iuo *InvoiceUpdateOne) ClearItems() *InvoiceUpdateOne {
+	iuo.mutation.ClearItems()
+	return iuo
+}
+
 // SetPeriodStart sets the "period_start" field.
 func (iuo *InvoiceUpdateOne) SetPeriodStart(t time.Time) *InvoiceUpdateOne {
 	iuo.mutation.SetPeriodStart(t)
@@ -506,6 +1853,12 @@ func (iuo *InvoiceUpdateOne) SetNillablePeriodStart(t *time.Time) *InvoiceUpdate
 	if t != nil {
 		iuo.SetPeriodStart(*t)
 	}
+	return iuo
+}
+
+// ClearPeriodStart clears the value of the "period_start" field.
+func (iuo *InvoiceUpdateOne) ClearPeriodStart() *InvoiceUpdateOne {
+	iuo.mutation.ClearPeriodStart()
 	return iuo
 }
 
@@ -523,6 +1876,12 @@ func (iuo *InvoiceUpdateOne) SetNillablePeriodEnd(t *time.Time) *InvoiceUpdateOn
 	return iuo
 }
 
+// ClearPeriodEnd clears the value of the "period_end" field.
+func (iuo *InvoiceUpdateOne) ClearPeriodEnd() *InvoiceUpdateOne {
+	iuo.mutation.ClearPeriodEnd()
+	return iuo
+}
+
 // SetDueAt sets the "due_at" field.
 func (iuo *InvoiceUpdateOne) SetDueAt(t time.Time) *InvoiceUpdateOne {
 	iuo.mutation.SetDueAt(t)
@@ -534,6 +1893,12 @@ func (iuo *InvoiceUpdateOne) SetNillableDueAt(t *time.Time) *InvoiceUpdateOne {
 	if t != nil {
 		iuo.SetDueAt(*t)
 	}
+	return iuo
+}
+
+// ClearDueAt clears the value of the "due_at" field.
+func (iuo *InvoiceUpdateOne) ClearDueAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearDueAt()
 	return iuo
 }
 
@@ -557,9 +1922,57 @@ func (iuo *InvoiceUpdateOne) ClearPaidAt() *InvoiceUpdateOne {
 	return iuo
 }
 
+// SetCompletedAt sets the "completed_at" field.
+func (iuo *InvoiceUpdateOne) SetCompletedAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetCompletedAt(t)
+	return iuo
+}
+
+// SetNillableCompletedAt sets the "completed_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCompletedAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetCompletedAt(*t)
+	}
+	return iuo
+}
+
+// ClearCompletedAt clears the value of the "completed_at" field.
+func (iuo *InvoiceUpdateOne) ClearCompletedAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearCompletedAt()
+	return iuo
+}
+
+// SetCancelledAt sets the "cancelled_at" field.
+func (iuo *InvoiceUpdateOne) SetCancelledAt(t time.Time) *InvoiceUpdateOne {
+	iuo.mutation.SetCancelledAt(t)
+	return iuo
+}
+
+// SetNillableCancelledAt sets the "cancelled_at" field if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableCancelledAt(t *time.Time) *InvoiceUpdateOne {
+	if t != nil {
+		iuo.SetCancelledAt(*t)
+	}
+	return iuo
+}
+
+// ClearCancelledAt clears the value of the "cancelled_at" field.
+func (iuo *InvoiceUpdateOne) ClearCancelledAt() *InvoiceUpdateOne {
+	iuo.mutation.ClearCancelledAt()
+	return iuo
+}
+
 // SetSubscriptionID sets the "subscription" edge to the Subscription entity by ID.
 func (iuo *InvoiceUpdateOne) SetSubscriptionID(id string) *InvoiceUpdateOne {
 	iuo.mutation.SetSubscriptionID(id)
+	return iuo
+}
+
+// SetNillableSubscriptionID sets the "subscription" edge to the Subscription entity by ID if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableSubscriptionID(id *string) *InvoiceUpdateOne {
+	if id != nil {
+		iuo = iuo.SetSubscriptionID(*id)
+	}
 	return iuo
 }
 
@@ -571,6 +1984,14 @@ func (iuo *InvoiceUpdateOne) SetSubscription(s *Subscription) *InvoiceUpdateOne 
 // SetTransactionID sets the "transaction" edge to the Transaction entity by ID.
 func (iuo *InvoiceUpdateOne) SetTransactionID(id string) *InvoiceUpdateOne {
 	iuo.mutation.SetTransactionID(id)
+	return iuo
+}
+
+// SetNillableTransactionID sets the "transaction" edge to the Transaction entity by ID if the given value is not nil.
+func (iuo *InvoiceUpdateOne) SetNillableTransactionID(id *string) *InvoiceUpdateOne {
+	if id != nil {
+		iuo = iuo.SetTransactionID(*id)
+	}
 	return iuo
 }
 
@@ -652,16 +2073,35 @@ func (iuo *InvoiceUpdateOne) check() error {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Invoice.status": %w`, err)}
 		}
 	}
+	if v, ok := iuo.mutation.PaymentStatus(); ok {
+		if err := invoice.PaymentStatusValidator(v); err != nil {
+			return &ValidationError{Name: "payment_status", err: fmt.Errorf(`ent: validator failed for field "Invoice.payment_status": %w`, err)}
+		}
+	}
+	if v, ok := iuo.mutation.FulfillmentStatus(); ok {
+		if err := invoice.FulfillmentStatusValidator(v); err != nil {
+			return &ValidationError{Name: "fulfillment_status", err: fmt.Errorf(`ent: validator failed for field "Invoice.fulfillment_status": %w`, err)}
+		}
+	}
 	if v, ok := iuo.mutation.Currency(); ok {
 		if err := invoice.CurrencyValidator(v); err != nil {
 			return &ValidationError{Name: "currency", err: fmt.Errorf(`ent: validator failed for field "Invoice.currency": %w`, err)}
 		}
 	}
-	if iuo.mutation.SubscriptionCleared() && len(iuo.mutation.SubscriptionIDs()) > 0 {
-		return errors.New(`ent: clearing a required unique edge "Invoice.subscription"`)
+	if v, ok := iuo.mutation.InvoicerOwnerID(); ok {
+		if err := invoice.InvoicerOwnerIDValidator(v); err != nil {
+			return &ValidationError{Name: "invoicer_owner_id", err: fmt.Errorf(`ent: validator failed for field "Invoice.invoicer_owner_id": %w`, err)}
+		}
 	}
-	if iuo.mutation.TransactionCleared() && len(iuo.mutation.TransactionIDs()) > 0 {
-		return errors.New(`ent: clearing a required unique edge "Invoice.transaction"`)
+	if v, ok := iuo.mutation.RecipientEmail(); ok {
+		if err := invoice.RecipientEmailValidator(v); err != nil {
+			return &ValidationError{Name: "recipient_email", err: fmt.Errorf(`ent: validator failed for field "Invoice.recipient_email": %w`, err)}
+		}
+	}
+	if v, ok := iuo.mutation.RecipientName(); ok {
+		if err := invoice.RecipientNameValidator(v); err != nil {
+			return &ValidationError{Name: "recipient_name", err: fmt.Errorf(`ent: validator failed for field "Invoice.recipient_name": %w`, err)}
+		}
 	}
 	return nil
 }
@@ -710,6 +2150,12 @@ func (iuo *InvoiceUpdateOne) sqlSave(ctx context.Context) (_node *Invoice, err e
 	if value, ok := iuo.mutation.Status(); ok {
 		_spec.SetField(invoice.FieldStatus, field.TypeEnum, value)
 	}
+	if value, ok := iuo.mutation.PaymentStatus(); ok {
+		_spec.SetField(invoice.FieldPaymentStatus, field.TypeEnum, value)
+	}
+	if value, ok := iuo.mutation.FulfillmentStatus(); ok {
+		_spec.SetField(invoice.FieldFulfillmentStatus, field.TypeEnum, value)
+	}
 	if value, ok := iuo.mutation.Amount(); ok {
 		_spec.SetField(invoice.FieldAmount, field.TypeInt64, value)
 	}
@@ -719,20 +2165,190 @@ func (iuo *InvoiceUpdateOne) sqlSave(ctx context.Context) (_node *Invoice, err e
 	if value, ok := iuo.mutation.Currency(); ok {
 		_spec.SetField(invoice.FieldCurrency, field.TypeString, value)
 	}
+	if value, ok := iuo.mutation.InvoicerOwnerID(); ok {
+		_spec.SetField(invoice.FieldInvoicerOwnerID, field.TypeString, value)
+	}
+	if value, ok := iuo.mutation.RecipientOwnerID(); ok {
+		_spec.SetField(invoice.FieldRecipientOwnerID, field.TypeString, value)
+	}
+	if iuo.mutation.RecipientOwnerIDCleared() {
+		_spec.ClearField(invoice.FieldRecipientOwnerID, field.TypeString)
+	}
+	if value, ok := iuo.mutation.RecipientEmail(); ok {
+		_spec.SetField(invoice.FieldRecipientEmail, field.TypeString, value)
+	}
+	if value, ok := iuo.mutation.RecipientName(); ok {
+		_spec.SetField(invoice.FieldRecipientName, field.TypeString, value)
+	}
+	if value, ok := iuo.mutation.Title(); ok {
+		_spec.SetField(invoice.FieldTitle, field.TypeString, value)
+	}
+	if iuo.mutation.TitleCleared() {
+		_spec.ClearField(invoice.FieldTitle, field.TypeString)
+	}
+	if value, ok := iuo.mutation.Description(); ok {
+		_spec.SetField(invoice.FieldDescription, field.TypeString, value)
+	}
+	if iuo.mutation.DescriptionCleared() {
+		_spec.ClearField(invoice.FieldDescription, field.TypeString)
+	}
+	if value, ok := iuo.mutation.Terms(); ok {
+		_spec.SetField(invoice.FieldTerms, field.TypeString, value)
+	}
+	if iuo.mutation.TermsCleared() {
+		_spec.ClearField(invoice.FieldTerms, field.TypeString)
+	}
+	if value, ok := iuo.mutation.MobilizationPercentage(); ok {
+		_spec.SetField(invoice.FieldMobilizationPercentage, field.TypeInt, value)
+	}
+	if value, ok := iuo.mutation.AddedMobilizationPercentage(); ok {
+		_spec.AddField(invoice.FieldMobilizationPercentage, field.TypeInt, value)
+	}
+	if value, ok := iuo.mutation.CancellationFeePercentage(); ok {
+		_spec.SetField(invoice.FieldCancellationFeePercentage, field.TypeInt, value)
+	}
+	if value, ok := iuo.mutation.AddedCancellationFeePercentage(); ok {
+		_spec.AddField(invoice.FieldCancellationFeePercentage, field.TypeInt, value)
+	}
+	if value, ok := iuo.mutation.PaidAmount(); ok {
+		_spec.SetField(invoice.FieldPaidAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.AddedPaidAmount(); ok {
+		_spec.AddField(invoice.FieldPaidAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.MobilizationAmount(); ok {
+		_spec.SetField(invoice.FieldMobilizationAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.AddedMobilizationAmount(); ok {
+		_spec.AddField(invoice.FieldMobilizationAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.HoldingAmount(); ok {
+		_spec.SetField(invoice.FieldHoldingAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.AddedHoldingAmount(); ok {
+		_spec.AddField(invoice.FieldHoldingAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.RefundedAmount(); ok {
+		_spec.SetField(invoice.FieldRefundedAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.AddedRefundedAmount(); ok {
+		_spec.AddField(invoice.FieldRefundedAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.SettledAmount(); ok {
+		_spec.SetField(invoice.FieldSettledAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.AddedSettledAmount(); ok {
+		_spec.AddField(invoice.FieldSettledAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.CancellationFeeAmount(); ok {
+		_spec.SetField(invoice.FieldCancellationFeeAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.AddedCancellationFeeAmount(); ok {
+		_spec.AddField(invoice.FieldCancellationFeeAmount, field.TypeInt64, value)
+	}
+	if value, ok := iuo.mutation.InvoicerConfirmed(); ok {
+		_spec.SetField(invoice.FieldInvoicerConfirmed, field.TypeBool, value)
+	}
+	if value, ok := iuo.mutation.InvoicerConfirmedAt(); ok {
+		_spec.SetField(invoice.FieldInvoicerConfirmedAt, field.TypeTime, value)
+	}
+	if iuo.mutation.InvoicerConfirmedAtCleared() {
+		_spec.ClearField(invoice.FieldInvoicerConfirmedAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.CustomerConfirmed(); ok {
+		_spec.SetField(invoice.FieldCustomerConfirmed, field.TypeBool, value)
+	}
+	if value, ok := iuo.mutation.CustomerConfirmedAt(); ok {
+		_spec.SetField(invoice.FieldCustomerConfirmedAt, field.TypeTime, value)
+	}
+	if iuo.mutation.CustomerConfirmedAtCleared() {
+		_spec.ClearField(invoice.FieldCustomerConfirmedAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.CustomerDisputed(); ok {
+		_spec.SetField(invoice.FieldCustomerDisputed, field.TypeBool, value)
+	}
+	if value, ok := iuo.mutation.CustomerDisputeReason(); ok {
+		_spec.SetField(invoice.FieldCustomerDisputeReason, field.TypeString, value)
+	}
+	if iuo.mutation.CustomerDisputeReasonCleared() {
+		_spec.ClearField(invoice.FieldCustomerDisputeReason, field.TypeString)
+	}
+	if value, ok := iuo.mutation.CustomerDisputedAt(); ok {
+		_spec.SetField(invoice.FieldCustomerDisputedAt, field.TypeTime, value)
+	}
+	if iuo.mutation.CustomerDisputedAtCleared() {
+		_spec.ClearField(invoice.FieldCustomerDisputedAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.GracePeriodExpiresAt(); ok {
+		_spec.SetField(invoice.FieldGracePeriodExpiresAt, field.TypeTime, value)
+	}
+	if iuo.mutation.GracePeriodExpiresAtCleared() {
+		_spec.ClearField(invoice.FieldGracePeriodExpiresAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.DisputePeriodExpiresAt(); ok {
+		_spec.SetField(invoice.FieldDisputePeriodExpiresAt, field.TypeTime, value)
+	}
+	if iuo.mutation.DisputePeriodExpiresAtCleared() {
+		_spec.ClearField(invoice.FieldDisputePeriodExpiresAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.AdminResolution(); ok {
+		_spec.SetField(invoice.FieldAdminResolution, field.TypeString, value)
+	}
+	if iuo.mutation.AdminResolutionCleared() {
+		_spec.ClearField(invoice.FieldAdminResolution, field.TypeString)
+	}
+	if value, ok := iuo.mutation.WorkflowID(); ok {
+		_spec.SetField(invoice.FieldWorkflowID, field.TypeString, value)
+	}
+	if iuo.mutation.WorkflowIDCleared() {
+		_spec.ClearField(invoice.FieldWorkflowID, field.TypeString)
+	}
+	if value, ok := iuo.mutation.Items(); ok {
+		_spec.SetField(invoice.FieldItems, field.TypeJSON, value)
+	}
+	if value, ok := iuo.mutation.AppendedItems(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, invoice.FieldItems, value)
+		})
+	}
+	if iuo.mutation.ItemsCleared() {
+		_spec.ClearField(invoice.FieldItems, field.TypeJSON)
+	}
 	if value, ok := iuo.mutation.PeriodStart(); ok {
 		_spec.SetField(invoice.FieldPeriodStart, field.TypeTime, value)
+	}
+	if iuo.mutation.PeriodStartCleared() {
+		_spec.ClearField(invoice.FieldPeriodStart, field.TypeTime)
 	}
 	if value, ok := iuo.mutation.PeriodEnd(); ok {
 		_spec.SetField(invoice.FieldPeriodEnd, field.TypeTime, value)
 	}
+	if iuo.mutation.PeriodEndCleared() {
+		_spec.ClearField(invoice.FieldPeriodEnd, field.TypeTime)
+	}
 	if value, ok := iuo.mutation.DueAt(); ok {
 		_spec.SetField(invoice.FieldDueAt, field.TypeTime, value)
+	}
+	if iuo.mutation.DueAtCleared() {
+		_spec.ClearField(invoice.FieldDueAt, field.TypeTime)
 	}
 	if value, ok := iuo.mutation.PaidAt(); ok {
 		_spec.SetField(invoice.FieldPaidAt, field.TypeTime, value)
 	}
 	if iuo.mutation.PaidAtCleared() {
 		_spec.ClearField(invoice.FieldPaidAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.CompletedAt(); ok {
+		_spec.SetField(invoice.FieldCompletedAt, field.TypeTime, value)
+	}
+	if iuo.mutation.CompletedAtCleared() {
+		_spec.ClearField(invoice.FieldCompletedAt, field.TypeTime)
+	}
+	if value, ok := iuo.mutation.CancelledAt(); ok {
+		_spec.SetField(invoice.FieldCancelledAt, field.TypeTime, value)
+	}
+	if iuo.mutation.CancelledAtCleared() {
+		_spec.ClearField(invoice.FieldCancelledAt, field.TypeTime)
 	}
 	if iuo.mutation.SubscriptionCleared() {
 		edge := &sqlgraph.EdgeSpec{

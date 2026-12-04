@@ -58,6 +58,44 @@ type BusinessRegistrationDetail struct {
 	TaxIdentificationNumber string `json:"tax_identification_number"`
 }
 
+type CancelInvoiceByBusinessInput struct {
+	InvoiceID       string `json:"invoice_id"`
+	InvoicerOwnerID string `json:"invoicer_owner_id"`
+	Reason          string `json:"reason"`
+}
+
+type CancelInvoiceByCustomerInput struct {
+	InvoiceID       string `json:"invoice_id"`
+	CustomerOwnerID string `json:"customer_owner_id"`
+	Reason          string `json:"reason"`
+}
+
+type ConfirmInvoiceFulfillmentInput struct {
+	InvoiceID        string `json:"invoice_id"`
+	ConfirmerOwnerID string `json:"confirmer_owner_id"`
+}
+
+type CreateInvoiceInput struct {
+	InvoicerOwnerID           string                    `json:"invoicer_owner_id"`
+	RecipientOwnerID          *string                   `json:"recipient_owner_id,omitempty"`
+	RecipientEmail            string                    `json:"recipient_email"`
+	RecipientName             string                    `json:"recipient_name"`
+	Title                     string                    `json:"title"`
+	Description               *string                   `json:"description,omitempty"`
+	Terms                     *string                   `json:"terms,omitempty"`
+	Currency                  string                    `json:"currency"`
+	MobilizationPercentage    *int32                    `json:"mobilization_percentage,omitempty"`
+	CancellationFeePercentage *int32                    `json:"cancellation_fee_percentage,omitempty"`
+	DueAt                     *string                   `json:"due_at,omitempty"`
+	Items                     []*CreateInvoiceItemInput `json:"items"`
+}
+
+type CreateInvoiceItemInput struct {
+	Description string  `json:"description"`
+	Quantity    int32   `json:"quantity"`
+	UnitPrice   float64 `json:"unit_price"`
+}
+
 type Currency struct {
 	ID     string `json:"id"`
 	Code   string `json:"code"`
@@ -84,6 +122,64 @@ type DynamicNubanAccountDetail struct {
 	Currency       string  `json:"currency"`
 	ExpirationDate string  `json:"expiration_date"`
 	ID             string  `json:"id"`
+}
+
+type InvoiceDetail struct {
+	ID                        string                   `json:"id"`
+	Reference                 string                   `json:"reference"`
+	Status                    InvoiceStatus            `json:"status"`
+	PaymentStatus             InvoicePaymentStatus     `json:"payment_status"`
+	FulfillmentStatus         InvoiceFulfillmentStatus `json:"fulfillment_status"`
+	Amount                    float64                  `json:"amount"`
+	Currency                  string                   `json:"currency"`
+	InvoicerOwnerID           string                   `json:"invoicer_owner_id"`
+	RecipientOwnerID          *string                  `json:"recipient_owner_id,omitempty"`
+	RecipientEmail            string                   `json:"recipient_email"`
+	RecipientName             string                   `json:"recipient_name"`
+	Title                     *string                  `json:"title,omitempty"`
+	Description               *string                  `json:"description,omitempty"`
+	Terms                     *string                  `json:"terms,omitempty"`
+	MobilizationPercentage    int32                    `json:"mobilization_percentage"`
+	CancellationFeePercentage int32                    `json:"cancellation_fee_percentage"`
+	PaidAmount                float64                  `json:"paid_amount"`
+	MobilizationAmount        float64                  `json:"mobilization_amount"`
+	HoldingAmount             float64                  `json:"holding_amount"`
+	RefundedAmount            float64                  `json:"refunded_amount"`
+	SettledAmount             float64                  `json:"settled_amount"`
+	CancellationFeeAmount     float64                  `json:"cancellation_fee_amount"`
+	InvoicerConfirmed         bool                     `json:"invoicer_confirmed"`
+	InvoicerConfirmedAt       *string                  `json:"invoicer_confirmed_at,omitempty"`
+	CustomerConfirmed         bool                     `json:"customer_confirmed"`
+	CustomerConfirmedAt       *string                  `json:"customer_confirmed_at,omitempty"`
+	CustomerDisputed          bool                     `json:"customer_disputed"`
+	CustomerDisputeReason     *string                  `json:"customer_dispute_reason,omitempty"`
+	CustomerDisputedAt        *string                  `json:"customer_disputed_at,omitempty"`
+	GracePeriodExpiresAt      *string                  `json:"grace_period_expires_at,omitempty"`
+	DisputePeriodExpiresAt    *string                  `json:"dispute_period_expires_at,omitempty"`
+	AdminResolution           *string                  `json:"admin_resolution,omitempty"`
+	Items                     []*InvoiceItem           `json:"items"`
+	DueAt                     *string                  `json:"due_at,omitempty"`
+	PaidAt                    *string                  `json:"paid_at,omitempty"`
+	CompletedAt               *string                  `json:"completed_at,omitempty"`
+	CancelledAt               *string                  `json:"cancelled_at,omitempty"`
+	CreatedAt                 string                   `json:"created_at"`
+}
+
+type InvoiceFilterInput struct {
+	InvoicerOwnerID   *string                   `json:"invoicer_owner_id,omitempty"`
+	RecipientOwnerID  *string                   `json:"recipient_owner_id,omitempty"`
+	PaymentStatus     *InvoicePaymentStatus     `json:"payment_status,omitempty"`
+	FulfillmentStatus *InvoiceFulfillmentStatus `json:"fulfillment_status,omitempty"`
+	Currency          *string                   `json:"currency,omitempty"`
+}
+
+type InvoiceItem struct {
+	ID          string  `json:"id"`
+	Description string  `json:"description"`
+	Quantity    int32   `json:"quantity"`
+	UnitPrice   float64 `json:"unit_price"`
+	TotalAmount float64 `json:"total_amount"`
+	Status      string  `json:"status"`
 }
 
 type Login struct {
@@ -117,7 +213,26 @@ type OTPResponse struct {
 	Identifier string `json:"Identifier"`
 }
 
+type PartialInvoiceCompletionInput struct {
+	InvoiceID        string   `json:"invoice_id"`
+	CallerOwnerID    string   `json:"caller_owner_id"`
+	CompletedItemIds []string `json:"completed_item_ids"`
+	UndoneItemIds    []string `json:"undone_item_ids"`
+}
+
+type PayInvoiceInput struct {
+	InvoiceID    string  `json:"invoice_id"`
+	PayerOwnerID string  `json:"payer_owner_id"`
+	WalletType   *string `json:"wallet_type,omitempty"`
+}
+
 type Query struct {
+}
+
+type RaiseInvoiceConcernInput struct {
+	InvoiceID       string `json:"invoice_id"`
+	CustomerOwnerID string `json:"customer_owner_id"`
+	Reason          string `json:"reason"`
 }
 
 type RegisterBusinessInput struct {
@@ -367,6 +482,195 @@ func (e *Entity) UnmarshalJSON(b []byte) error {
 }
 
 func (e Entity) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type InvoiceFulfillmentStatus string
+
+const (
+	InvoiceFulfillmentStatusPendingPayment InvoiceFulfillmentStatus = "PENDING_PAYMENT"
+	InvoiceFulfillmentStatusInProgress     InvoiceFulfillmentStatus = "IN_PROGRESS"
+	InvoiceFulfillmentStatusCompleted      InvoiceFulfillmentStatus = "COMPLETED"
+	InvoiceFulfillmentStatusDisputed       InvoiceFulfillmentStatus = "DISPUTED"
+	InvoiceFulfillmentStatusResolved       InvoiceFulfillmentStatus = "RESOLVED"
+	InvoiceFulfillmentStatusCancelled      InvoiceFulfillmentStatus = "CANCELLED"
+)
+
+var AllInvoiceFulfillmentStatus = []InvoiceFulfillmentStatus{
+	InvoiceFulfillmentStatusPendingPayment,
+	InvoiceFulfillmentStatusInProgress,
+	InvoiceFulfillmentStatusCompleted,
+	InvoiceFulfillmentStatusDisputed,
+	InvoiceFulfillmentStatusResolved,
+	InvoiceFulfillmentStatusCancelled,
+}
+
+func (e InvoiceFulfillmentStatus) IsValid() bool {
+	switch e {
+	case InvoiceFulfillmentStatusPendingPayment, InvoiceFulfillmentStatusInProgress, InvoiceFulfillmentStatusCompleted, InvoiceFulfillmentStatusDisputed, InvoiceFulfillmentStatusResolved, InvoiceFulfillmentStatusCancelled:
+		return true
+	}
+	return false
+}
+
+func (e InvoiceFulfillmentStatus) String() string {
+	return string(e)
+}
+
+func (e *InvoiceFulfillmentStatus) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = InvoiceFulfillmentStatus(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid InvoiceFulfillmentStatus", str)
+	}
+	return nil
+}
+
+func (e InvoiceFulfillmentStatus) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *InvoiceFulfillmentStatus) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e InvoiceFulfillmentStatus) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type InvoicePaymentStatus string
+
+const (
+	InvoicePaymentStatusUnpaid            InvoicePaymentStatus = "UNPAID"
+	InvoicePaymentStatusPaid              InvoicePaymentStatus = "PAID"
+	InvoicePaymentStatusPartiallyRefunded InvoicePaymentStatus = "PARTIALLY_REFUNDED"
+	InvoicePaymentStatusRefunded          InvoicePaymentStatus = "REFUNDED"
+	InvoicePaymentStatusCancelled         InvoicePaymentStatus = "CANCELLED"
+)
+
+var AllInvoicePaymentStatus = []InvoicePaymentStatus{
+	InvoicePaymentStatusUnpaid,
+	InvoicePaymentStatusPaid,
+	InvoicePaymentStatusPartiallyRefunded,
+	InvoicePaymentStatusRefunded,
+	InvoicePaymentStatusCancelled,
+}
+
+func (e InvoicePaymentStatus) IsValid() bool {
+	switch e {
+	case InvoicePaymentStatusUnpaid, InvoicePaymentStatusPaid, InvoicePaymentStatusPartiallyRefunded, InvoicePaymentStatusRefunded, InvoicePaymentStatusCancelled:
+		return true
+	}
+	return false
+}
+
+func (e InvoicePaymentStatus) String() string {
+	return string(e)
+}
+
+func (e *InvoicePaymentStatus) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = InvoicePaymentStatus(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid InvoicePaymentStatus", str)
+	}
+	return nil
+}
+
+func (e InvoicePaymentStatus) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *InvoicePaymentStatus) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e InvoicePaymentStatus) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type InvoiceStatus string
+
+const (
+	InvoiceStatusPending           InvoiceStatus = "PENDING"
+	InvoiceStatusPaid              InvoiceStatus = "PAID"
+	InvoiceStatusFailed            InvoiceStatus = "FAILED"
+	InvoiceStatusVoid              InvoiceStatus = "VOID"
+	InvoiceStatusRefunded          InvoiceStatus = "REFUNDED"
+	InvoiceStatusPartiallyRefunded InvoiceStatus = "PARTIALLY_REFUNDED"
+	InvoiceStatusCancelled         InvoiceStatus = "CANCELLED"
+)
+
+var AllInvoiceStatus = []InvoiceStatus{
+	InvoiceStatusPending,
+	InvoiceStatusPaid,
+	InvoiceStatusFailed,
+	InvoiceStatusVoid,
+	InvoiceStatusRefunded,
+	InvoiceStatusPartiallyRefunded,
+	InvoiceStatusCancelled,
+}
+
+func (e InvoiceStatus) IsValid() bool {
+	switch e {
+	case InvoiceStatusPending, InvoiceStatusPaid, InvoiceStatusFailed, InvoiceStatusVoid, InvoiceStatusRefunded, InvoiceStatusPartiallyRefunded, InvoiceStatusCancelled:
+		return true
+	}
+	return false
+}
+
+func (e InvoiceStatus) String() string {
+	return string(e)
+}
+
+func (e *InvoiceStatus) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = InvoiceStatus(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid InvoiceStatus", str)
+	}
+	return nil
+}
+
+func (e InvoiceStatus) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *InvoiceStatus) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e InvoiceStatus) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

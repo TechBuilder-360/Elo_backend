@@ -38,6 +38,7 @@ import (
 	"github.com/Toflex/directory_v2/ent/requestverification"
 	"github.com/Toflex/directory_v2/ent/role"
 	"github.com/Toflex/directory_v2/ent/rolepermission"
+	"github.com/Toflex/directory_v2/ent/schema"
 	"github.com/Toflex/directory_v2/ent/service"
 	"github.com/Toflex/directory_v2/ent/social"
 	"github.com/Toflex/directory_v2/ent/stablecoindeposit"
@@ -9268,29 +9269,69 @@ func (m *FeeTierMutation) ResetEdge(name string) error {
 // InvoiceMutation represents an operation that mutates the Invoice nodes in the graph.
 type InvoiceMutation struct {
 	config
-	op                  Op
-	typ                 string
-	id                  *string
-	created_at          *time.Time
-	updated_at          *time.Time
-	deleted_at          *time.Time
-	reference           *string
-	status              *invoice.Status
-	amount              *int64
-	addamount           *int64
-	currency            *string
-	period_start        *time.Time
-	period_end          *time.Time
-	due_at              *time.Time
-	paid_at             *time.Time
-	clearedFields       map[string]struct{}
-	subscription        *string
-	clearedsubscription bool
-	transaction         *string
-	clearedtransaction  bool
-	done                bool
-	oldValue            func(context.Context) (*Invoice, error)
-	predicates          []predicate.Invoice
+	op                             Op
+	typ                            string
+	id                             *string
+	created_at                     *time.Time
+	updated_at                     *time.Time
+	deleted_at                     *time.Time
+	reference                      *string
+	status                         *invoice.Status
+	payment_status                 *invoice.PaymentStatus
+	fulfillment_status             *invoice.FulfillmentStatus
+	amount                         *int64
+	addamount                      *int64
+	currency                       *string
+	invoicer_owner_id              *string
+	recipient_owner_id             *string
+	recipient_email                *string
+	recipient_name                 *string
+	title                          *string
+	description                    *string
+	terms                          *string
+	mobilization_percentage        *int
+	addmobilization_percentage     *int
+	cancellation_fee_percentage    *int
+	addcancellation_fee_percentage *int
+	paid_amount                    *int64
+	addpaid_amount                 *int64
+	mobilization_amount            *int64
+	addmobilization_amount         *int64
+	holding_amount                 *int64
+	addholding_amount              *int64
+	refunded_amount                *int64
+	addrefunded_amount             *int64
+	settled_amount                 *int64
+	addsettled_amount              *int64
+	cancellation_fee_amount        *int64
+	addcancellation_fee_amount     *int64
+	invoicer_confirmed             *bool
+	invoicer_confirmed_at          *time.Time
+	customer_confirmed             *bool
+	customer_confirmed_at          *time.Time
+	customer_disputed              *bool
+	customer_dispute_reason        *string
+	customer_disputed_at           *time.Time
+	grace_period_expires_at        *time.Time
+	dispute_period_expires_at      *time.Time
+	admin_resolution               *string
+	workflow_id                    *string
+	items                          *[]schema.InvoiceItem
+	appenditems                    []schema.InvoiceItem
+	period_start                   *time.Time
+	period_end                     *time.Time
+	due_at                         *time.Time
+	paid_at                        *time.Time
+	completed_at                   *time.Time
+	cancelled_at                   *time.Time
+	clearedFields                  map[string]struct{}
+	subscription                   *string
+	clearedsubscription            bool
+	transaction                    *string
+	clearedtransaction             bool
+	done                           bool
+	oldValue                       func(context.Context) (*Invoice, error)
+	predicates                     []predicate.Invoice
 }
 
 var _ ent.Mutation = (*InvoiceMutation)(nil)
@@ -9590,6 +9631,78 @@ func (m *InvoiceMutation) ResetStatus() {
 	m.status = nil
 }
 
+// SetPaymentStatus sets the "payment_status" field.
+func (m *InvoiceMutation) SetPaymentStatus(is invoice.PaymentStatus) {
+	m.payment_status = &is
+}
+
+// PaymentStatus returns the value of the "payment_status" field in the mutation.
+func (m *InvoiceMutation) PaymentStatus() (r invoice.PaymentStatus, exists bool) {
+	v := m.payment_status
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldPaymentStatus returns the old "payment_status" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldPaymentStatus(ctx context.Context) (v invoice.PaymentStatus, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldPaymentStatus is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldPaymentStatus requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldPaymentStatus: %w", err)
+	}
+	return oldValue.PaymentStatus, nil
+}
+
+// ResetPaymentStatus resets all changes to the "payment_status" field.
+func (m *InvoiceMutation) ResetPaymentStatus() {
+	m.payment_status = nil
+}
+
+// SetFulfillmentStatus sets the "fulfillment_status" field.
+func (m *InvoiceMutation) SetFulfillmentStatus(is invoice.FulfillmentStatus) {
+	m.fulfillment_status = &is
+}
+
+// FulfillmentStatus returns the value of the "fulfillment_status" field in the mutation.
+func (m *InvoiceMutation) FulfillmentStatus() (r invoice.FulfillmentStatus, exists bool) {
+	v := m.fulfillment_status
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldFulfillmentStatus returns the old "fulfillment_status" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldFulfillmentStatus(ctx context.Context) (v invoice.FulfillmentStatus, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldFulfillmentStatus is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldFulfillmentStatus requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldFulfillmentStatus: %w", err)
+	}
+	return oldValue.FulfillmentStatus, nil
+}
+
+// ResetFulfillmentStatus resets all changes to the "fulfillment_status" field.
+func (m *InvoiceMutation) ResetFulfillmentStatus() {
+	m.fulfillment_status = nil
+}
+
 // SetAmount sets the "amount" field.
 func (m *InvoiceMutation) SetAmount(i int64) {
 	m.amount = &i
@@ -9682,6 +9795,1323 @@ func (m *InvoiceMutation) ResetCurrency() {
 	m.currency = nil
 }
 
+// SetInvoicerOwnerID sets the "invoicer_owner_id" field.
+func (m *InvoiceMutation) SetInvoicerOwnerID(s string) {
+	m.invoicer_owner_id = &s
+}
+
+// InvoicerOwnerID returns the value of the "invoicer_owner_id" field in the mutation.
+func (m *InvoiceMutation) InvoicerOwnerID() (r string, exists bool) {
+	v := m.invoicer_owner_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldInvoicerOwnerID returns the old "invoicer_owner_id" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldInvoicerOwnerID(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldInvoicerOwnerID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldInvoicerOwnerID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldInvoicerOwnerID: %w", err)
+	}
+	return oldValue.InvoicerOwnerID, nil
+}
+
+// ResetInvoicerOwnerID resets all changes to the "invoicer_owner_id" field.
+func (m *InvoiceMutation) ResetInvoicerOwnerID() {
+	m.invoicer_owner_id = nil
+}
+
+// SetRecipientOwnerID sets the "recipient_owner_id" field.
+func (m *InvoiceMutation) SetRecipientOwnerID(s string) {
+	m.recipient_owner_id = &s
+}
+
+// RecipientOwnerID returns the value of the "recipient_owner_id" field in the mutation.
+func (m *InvoiceMutation) RecipientOwnerID() (r string, exists bool) {
+	v := m.recipient_owner_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldRecipientOwnerID returns the old "recipient_owner_id" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldRecipientOwnerID(ctx context.Context) (v *string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldRecipientOwnerID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldRecipientOwnerID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldRecipientOwnerID: %w", err)
+	}
+	return oldValue.RecipientOwnerID, nil
+}
+
+// ClearRecipientOwnerID clears the value of the "recipient_owner_id" field.
+func (m *InvoiceMutation) ClearRecipientOwnerID() {
+	m.recipient_owner_id = nil
+	m.clearedFields[invoice.FieldRecipientOwnerID] = struct{}{}
+}
+
+// RecipientOwnerIDCleared returns if the "recipient_owner_id" field was cleared in this mutation.
+func (m *InvoiceMutation) RecipientOwnerIDCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldRecipientOwnerID]
+	return ok
+}
+
+// ResetRecipientOwnerID resets all changes to the "recipient_owner_id" field.
+func (m *InvoiceMutation) ResetRecipientOwnerID() {
+	m.recipient_owner_id = nil
+	delete(m.clearedFields, invoice.FieldRecipientOwnerID)
+}
+
+// SetRecipientEmail sets the "recipient_email" field.
+func (m *InvoiceMutation) SetRecipientEmail(s string) {
+	m.recipient_email = &s
+}
+
+// RecipientEmail returns the value of the "recipient_email" field in the mutation.
+func (m *InvoiceMutation) RecipientEmail() (r string, exists bool) {
+	v := m.recipient_email
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldRecipientEmail returns the old "recipient_email" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldRecipientEmail(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldRecipientEmail is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldRecipientEmail requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldRecipientEmail: %w", err)
+	}
+	return oldValue.RecipientEmail, nil
+}
+
+// ResetRecipientEmail resets all changes to the "recipient_email" field.
+func (m *InvoiceMutation) ResetRecipientEmail() {
+	m.recipient_email = nil
+}
+
+// SetRecipientName sets the "recipient_name" field.
+func (m *InvoiceMutation) SetRecipientName(s string) {
+	m.recipient_name = &s
+}
+
+// RecipientName returns the value of the "recipient_name" field in the mutation.
+func (m *InvoiceMutation) RecipientName() (r string, exists bool) {
+	v := m.recipient_name
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldRecipientName returns the old "recipient_name" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldRecipientName(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldRecipientName is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldRecipientName requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldRecipientName: %w", err)
+	}
+	return oldValue.RecipientName, nil
+}
+
+// ResetRecipientName resets all changes to the "recipient_name" field.
+func (m *InvoiceMutation) ResetRecipientName() {
+	m.recipient_name = nil
+}
+
+// SetTitle sets the "title" field.
+func (m *InvoiceMutation) SetTitle(s string) {
+	m.title = &s
+}
+
+// Title returns the value of the "title" field in the mutation.
+func (m *InvoiceMutation) Title() (r string, exists bool) {
+	v := m.title
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldTitle returns the old "title" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldTitle(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldTitle is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldTitle requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldTitle: %w", err)
+	}
+	return oldValue.Title, nil
+}
+
+// ClearTitle clears the value of the "title" field.
+func (m *InvoiceMutation) ClearTitle() {
+	m.title = nil
+	m.clearedFields[invoice.FieldTitle] = struct{}{}
+}
+
+// TitleCleared returns if the "title" field was cleared in this mutation.
+func (m *InvoiceMutation) TitleCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldTitle]
+	return ok
+}
+
+// ResetTitle resets all changes to the "title" field.
+func (m *InvoiceMutation) ResetTitle() {
+	m.title = nil
+	delete(m.clearedFields, invoice.FieldTitle)
+}
+
+// SetDescription sets the "description" field.
+func (m *InvoiceMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *InvoiceMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *InvoiceMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[invoice.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *InvoiceMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *InvoiceMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, invoice.FieldDescription)
+}
+
+// SetTerms sets the "terms" field.
+func (m *InvoiceMutation) SetTerms(s string) {
+	m.terms = &s
+}
+
+// Terms returns the value of the "terms" field in the mutation.
+func (m *InvoiceMutation) Terms() (r string, exists bool) {
+	v := m.terms
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldTerms returns the old "terms" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldTerms(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldTerms is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldTerms requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldTerms: %w", err)
+	}
+	return oldValue.Terms, nil
+}
+
+// ClearTerms clears the value of the "terms" field.
+func (m *InvoiceMutation) ClearTerms() {
+	m.terms = nil
+	m.clearedFields[invoice.FieldTerms] = struct{}{}
+}
+
+// TermsCleared returns if the "terms" field was cleared in this mutation.
+func (m *InvoiceMutation) TermsCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldTerms]
+	return ok
+}
+
+// ResetTerms resets all changes to the "terms" field.
+func (m *InvoiceMutation) ResetTerms() {
+	m.terms = nil
+	delete(m.clearedFields, invoice.FieldTerms)
+}
+
+// SetMobilizationPercentage sets the "mobilization_percentage" field.
+func (m *InvoiceMutation) SetMobilizationPercentage(i int) {
+	m.mobilization_percentage = &i
+	m.addmobilization_percentage = nil
+}
+
+// MobilizationPercentage returns the value of the "mobilization_percentage" field in the mutation.
+func (m *InvoiceMutation) MobilizationPercentage() (r int, exists bool) {
+	v := m.mobilization_percentage
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldMobilizationPercentage returns the old "mobilization_percentage" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldMobilizationPercentage(ctx context.Context) (v int, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldMobilizationPercentage is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldMobilizationPercentage requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldMobilizationPercentage: %w", err)
+	}
+	return oldValue.MobilizationPercentage, nil
+}
+
+// AddMobilizationPercentage adds i to the "mobilization_percentage" field.
+func (m *InvoiceMutation) AddMobilizationPercentage(i int) {
+	if m.addmobilization_percentage != nil {
+		*m.addmobilization_percentage += i
+	} else {
+		m.addmobilization_percentage = &i
+	}
+}
+
+// AddedMobilizationPercentage returns the value that was added to the "mobilization_percentage" field in this mutation.
+func (m *InvoiceMutation) AddedMobilizationPercentage() (r int, exists bool) {
+	v := m.addmobilization_percentage
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetMobilizationPercentage resets all changes to the "mobilization_percentage" field.
+func (m *InvoiceMutation) ResetMobilizationPercentage() {
+	m.mobilization_percentage = nil
+	m.addmobilization_percentage = nil
+}
+
+// SetCancellationFeePercentage sets the "cancellation_fee_percentage" field.
+func (m *InvoiceMutation) SetCancellationFeePercentage(i int) {
+	m.cancellation_fee_percentage = &i
+	m.addcancellation_fee_percentage = nil
+}
+
+// CancellationFeePercentage returns the value of the "cancellation_fee_percentage" field in the mutation.
+func (m *InvoiceMutation) CancellationFeePercentage() (r int, exists bool) {
+	v := m.cancellation_fee_percentage
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCancellationFeePercentage returns the old "cancellation_fee_percentage" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCancellationFeePercentage(ctx context.Context) (v int, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCancellationFeePercentage is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCancellationFeePercentage requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCancellationFeePercentage: %w", err)
+	}
+	return oldValue.CancellationFeePercentage, nil
+}
+
+// AddCancellationFeePercentage adds i to the "cancellation_fee_percentage" field.
+func (m *InvoiceMutation) AddCancellationFeePercentage(i int) {
+	if m.addcancellation_fee_percentage != nil {
+		*m.addcancellation_fee_percentage += i
+	} else {
+		m.addcancellation_fee_percentage = &i
+	}
+}
+
+// AddedCancellationFeePercentage returns the value that was added to the "cancellation_fee_percentage" field in this mutation.
+func (m *InvoiceMutation) AddedCancellationFeePercentage() (r int, exists bool) {
+	v := m.addcancellation_fee_percentage
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetCancellationFeePercentage resets all changes to the "cancellation_fee_percentage" field.
+func (m *InvoiceMutation) ResetCancellationFeePercentage() {
+	m.cancellation_fee_percentage = nil
+	m.addcancellation_fee_percentage = nil
+}
+
+// SetPaidAmount sets the "paid_amount" field.
+func (m *InvoiceMutation) SetPaidAmount(i int64) {
+	m.paid_amount = &i
+	m.addpaid_amount = nil
+}
+
+// PaidAmount returns the value of the "paid_amount" field in the mutation.
+func (m *InvoiceMutation) PaidAmount() (r int64, exists bool) {
+	v := m.paid_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldPaidAmount returns the old "paid_amount" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldPaidAmount(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldPaidAmount is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldPaidAmount requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldPaidAmount: %w", err)
+	}
+	return oldValue.PaidAmount, nil
+}
+
+// AddPaidAmount adds i to the "paid_amount" field.
+func (m *InvoiceMutation) AddPaidAmount(i int64) {
+	if m.addpaid_amount != nil {
+		*m.addpaid_amount += i
+	} else {
+		m.addpaid_amount = &i
+	}
+}
+
+// AddedPaidAmount returns the value that was added to the "paid_amount" field in this mutation.
+func (m *InvoiceMutation) AddedPaidAmount() (r int64, exists bool) {
+	v := m.addpaid_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetPaidAmount resets all changes to the "paid_amount" field.
+func (m *InvoiceMutation) ResetPaidAmount() {
+	m.paid_amount = nil
+	m.addpaid_amount = nil
+}
+
+// SetMobilizationAmount sets the "mobilization_amount" field.
+func (m *InvoiceMutation) SetMobilizationAmount(i int64) {
+	m.mobilization_amount = &i
+	m.addmobilization_amount = nil
+}
+
+// MobilizationAmount returns the value of the "mobilization_amount" field in the mutation.
+func (m *InvoiceMutation) MobilizationAmount() (r int64, exists bool) {
+	v := m.mobilization_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldMobilizationAmount returns the old "mobilization_amount" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldMobilizationAmount(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldMobilizationAmount is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldMobilizationAmount requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldMobilizationAmount: %w", err)
+	}
+	return oldValue.MobilizationAmount, nil
+}
+
+// AddMobilizationAmount adds i to the "mobilization_amount" field.
+func (m *InvoiceMutation) AddMobilizationAmount(i int64) {
+	if m.addmobilization_amount != nil {
+		*m.addmobilization_amount += i
+	} else {
+		m.addmobilization_amount = &i
+	}
+}
+
+// AddedMobilizationAmount returns the value that was added to the "mobilization_amount" field in this mutation.
+func (m *InvoiceMutation) AddedMobilizationAmount() (r int64, exists bool) {
+	v := m.addmobilization_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetMobilizationAmount resets all changes to the "mobilization_amount" field.
+func (m *InvoiceMutation) ResetMobilizationAmount() {
+	m.mobilization_amount = nil
+	m.addmobilization_amount = nil
+}
+
+// SetHoldingAmount sets the "holding_amount" field.
+func (m *InvoiceMutation) SetHoldingAmount(i int64) {
+	m.holding_amount = &i
+	m.addholding_amount = nil
+}
+
+// HoldingAmount returns the value of the "holding_amount" field in the mutation.
+func (m *InvoiceMutation) HoldingAmount() (r int64, exists bool) {
+	v := m.holding_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldHoldingAmount returns the old "holding_amount" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldHoldingAmount(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldHoldingAmount is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldHoldingAmount requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldHoldingAmount: %w", err)
+	}
+	return oldValue.HoldingAmount, nil
+}
+
+// AddHoldingAmount adds i to the "holding_amount" field.
+func (m *InvoiceMutation) AddHoldingAmount(i int64) {
+	if m.addholding_amount != nil {
+		*m.addholding_amount += i
+	} else {
+		m.addholding_amount = &i
+	}
+}
+
+// AddedHoldingAmount returns the value that was added to the "holding_amount" field in this mutation.
+func (m *InvoiceMutation) AddedHoldingAmount() (r int64, exists bool) {
+	v := m.addholding_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetHoldingAmount resets all changes to the "holding_amount" field.
+func (m *InvoiceMutation) ResetHoldingAmount() {
+	m.holding_amount = nil
+	m.addholding_amount = nil
+}
+
+// SetRefundedAmount sets the "refunded_amount" field.
+func (m *InvoiceMutation) SetRefundedAmount(i int64) {
+	m.refunded_amount = &i
+	m.addrefunded_amount = nil
+}
+
+// RefundedAmount returns the value of the "refunded_amount" field in the mutation.
+func (m *InvoiceMutation) RefundedAmount() (r int64, exists bool) {
+	v := m.refunded_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldRefundedAmount returns the old "refunded_amount" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldRefundedAmount(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldRefundedAmount is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldRefundedAmount requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldRefundedAmount: %w", err)
+	}
+	return oldValue.RefundedAmount, nil
+}
+
+// AddRefundedAmount adds i to the "refunded_amount" field.
+func (m *InvoiceMutation) AddRefundedAmount(i int64) {
+	if m.addrefunded_amount != nil {
+		*m.addrefunded_amount += i
+	} else {
+		m.addrefunded_amount = &i
+	}
+}
+
+// AddedRefundedAmount returns the value that was added to the "refunded_amount" field in this mutation.
+func (m *InvoiceMutation) AddedRefundedAmount() (r int64, exists bool) {
+	v := m.addrefunded_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetRefundedAmount resets all changes to the "refunded_amount" field.
+func (m *InvoiceMutation) ResetRefundedAmount() {
+	m.refunded_amount = nil
+	m.addrefunded_amount = nil
+}
+
+// SetSettledAmount sets the "settled_amount" field.
+func (m *InvoiceMutation) SetSettledAmount(i int64) {
+	m.settled_amount = &i
+	m.addsettled_amount = nil
+}
+
+// SettledAmount returns the value of the "settled_amount" field in the mutation.
+func (m *InvoiceMutation) SettledAmount() (r int64, exists bool) {
+	v := m.settled_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSettledAmount returns the old "settled_amount" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldSettledAmount(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSettledAmount is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSettledAmount requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSettledAmount: %w", err)
+	}
+	return oldValue.SettledAmount, nil
+}
+
+// AddSettledAmount adds i to the "settled_amount" field.
+func (m *InvoiceMutation) AddSettledAmount(i int64) {
+	if m.addsettled_amount != nil {
+		*m.addsettled_amount += i
+	} else {
+		m.addsettled_amount = &i
+	}
+}
+
+// AddedSettledAmount returns the value that was added to the "settled_amount" field in this mutation.
+func (m *InvoiceMutation) AddedSettledAmount() (r int64, exists bool) {
+	v := m.addsettled_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetSettledAmount resets all changes to the "settled_amount" field.
+func (m *InvoiceMutation) ResetSettledAmount() {
+	m.settled_amount = nil
+	m.addsettled_amount = nil
+}
+
+// SetCancellationFeeAmount sets the "cancellation_fee_amount" field.
+func (m *InvoiceMutation) SetCancellationFeeAmount(i int64) {
+	m.cancellation_fee_amount = &i
+	m.addcancellation_fee_amount = nil
+}
+
+// CancellationFeeAmount returns the value of the "cancellation_fee_amount" field in the mutation.
+func (m *InvoiceMutation) CancellationFeeAmount() (r int64, exists bool) {
+	v := m.cancellation_fee_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCancellationFeeAmount returns the old "cancellation_fee_amount" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCancellationFeeAmount(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCancellationFeeAmount is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCancellationFeeAmount requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCancellationFeeAmount: %w", err)
+	}
+	return oldValue.CancellationFeeAmount, nil
+}
+
+// AddCancellationFeeAmount adds i to the "cancellation_fee_amount" field.
+func (m *InvoiceMutation) AddCancellationFeeAmount(i int64) {
+	if m.addcancellation_fee_amount != nil {
+		*m.addcancellation_fee_amount += i
+	} else {
+		m.addcancellation_fee_amount = &i
+	}
+}
+
+// AddedCancellationFeeAmount returns the value that was added to the "cancellation_fee_amount" field in this mutation.
+func (m *InvoiceMutation) AddedCancellationFeeAmount() (r int64, exists bool) {
+	v := m.addcancellation_fee_amount
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetCancellationFeeAmount resets all changes to the "cancellation_fee_amount" field.
+func (m *InvoiceMutation) ResetCancellationFeeAmount() {
+	m.cancellation_fee_amount = nil
+	m.addcancellation_fee_amount = nil
+}
+
+// SetInvoicerConfirmed sets the "invoicer_confirmed" field.
+func (m *InvoiceMutation) SetInvoicerConfirmed(b bool) {
+	m.invoicer_confirmed = &b
+}
+
+// InvoicerConfirmed returns the value of the "invoicer_confirmed" field in the mutation.
+func (m *InvoiceMutation) InvoicerConfirmed() (r bool, exists bool) {
+	v := m.invoicer_confirmed
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldInvoicerConfirmed returns the old "invoicer_confirmed" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldInvoicerConfirmed(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldInvoicerConfirmed is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldInvoicerConfirmed requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldInvoicerConfirmed: %w", err)
+	}
+	return oldValue.InvoicerConfirmed, nil
+}
+
+// ResetInvoicerConfirmed resets all changes to the "invoicer_confirmed" field.
+func (m *InvoiceMutation) ResetInvoicerConfirmed() {
+	m.invoicer_confirmed = nil
+}
+
+// SetInvoicerConfirmedAt sets the "invoicer_confirmed_at" field.
+func (m *InvoiceMutation) SetInvoicerConfirmedAt(t time.Time) {
+	m.invoicer_confirmed_at = &t
+}
+
+// InvoicerConfirmedAt returns the value of the "invoicer_confirmed_at" field in the mutation.
+func (m *InvoiceMutation) InvoicerConfirmedAt() (r time.Time, exists bool) {
+	v := m.invoicer_confirmed_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldInvoicerConfirmedAt returns the old "invoicer_confirmed_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldInvoicerConfirmedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldInvoicerConfirmedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldInvoicerConfirmedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldInvoicerConfirmedAt: %w", err)
+	}
+	return oldValue.InvoicerConfirmedAt, nil
+}
+
+// ClearInvoicerConfirmedAt clears the value of the "invoicer_confirmed_at" field.
+func (m *InvoiceMutation) ClearInvoicerConfirmedAt() {
+	m.invoicer_confirmed_at = nil
+	m.clearedFields[invoice.FieldInvoicerConfirmedAt] = struct{}{}
+}
+
+// InvoicerConfirmedAtCleared returns if the "invoicer_confirmed_at" field was cleared in this mutation.
+func (m *InvoiceMutation) InvoicerConfirmedAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldInvoicerConfirmedAt]
+	return ok
+}
+
+// ResetInvoicerConfirmedAt resets all changes to the "invoicer_confirmed_at" field.
+func (m *InvoiceMutation) ResetInvoicerConfirmedAt() {
+	m.invoicer_confirmed_at = nil
+	delete(m.clearedFields, invoice.FieldInvoicerConfirmedAt)
+}
+
+// SetCustomerConfirmed sets the "customer_confirmed" field.
+func (m *InvoiceMutation) SetCustomerConfirmed(b bool) {
+	m.customer_confirmed = &b
+}
+
+// CustomerConfirmed returns the value of the "customer_confirmed" field in the mutation.
+func (m *InvoiceMutation) CustomerConfirmed() (r bool, exists bool) {
+	v := m.customer_confirmed
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCustomerConfirmed returns the old "customer_confirmed" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCustomerConfirmed(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCustomerConfirmed is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCustomerConfirmed requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCustomerConfirmed: %w", err)
+	}
+	return oldValue.CustomerConfirmed, nil
+}
+
+// ResetCustomerConfirmed resets all changes to the "customer_confirmed" field.
+func (m *InvoiceMutation) ResetCustomerConfirmed() {
+	m.customer_confirmed = nil
+}
+
+// SetCustomerConfirmedAt sets the "customer_confirmed_at" field.
+func (m *InvoiceMutation) SetCustomerConfirmedAt(t time.Time) {
+	m.customer_confirmed_at = &t
+}
+
+// CustomerConfirmedAt returns the value of the "customer_confirmed_at" field in the mutation.
+func (m *InvoiceMutation) CustomerConfirmedAt() (r time.Time, exists bool) {
+	v := m.customer_confirmed_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCustomerConfirmedAt returns the old "customer_confirmed_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCustomerConfirmedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCustomerConfirmedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCustomerConfirmedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCustomerConfirmedAt: %w", err)
+	}
+	return oldValue.CustomerConfirmedAt, nil
+}
+
+// ClearCustomerConfirmedAt clears the value of the "customer_confirmed_at" field.
+func (m *InvoiceMutation) ClearCustomerConfirmedAt() {
+	m.customer_confirmed_at = nil
+	m.clearedFields[invoice.FieldCustomerConfirmedAt] = struct{}{}
+}
+
+// CustomerConfirmedAtCleared returns if the "customer_confirmed_at" field was cleared in this mutation.
+func (m *InvoiceMutation) CustomerConfirmedAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldCustomerConfirmedAt]
+	return ok
+}
+
+// ResetCustomerConfirmedAt resets all changes to the "customer_confirmed_at" field.
+func (m *InvoiceMutation) ResetCustomerConfirmedAt() {
+	m.customer_confirmed_at = nil
+	delete(m.clearedFields, invoice.FieldCustomerConfirmedAt)
+}
+
+// SetCustomerDisputed sets the "customer_disputed" field.
+func (m *InvoiceMutation) SetCustomerDisputed(b bool) {
+	m.customer_disputed = &b
+}
+
+// CustomerDisputed returns the value of the "customer_disputed" field in the mutation.
+func (m *InvoiceMutation) CustomerDisputed() (r bool, exists bool) {
+	v := m.customer_disputed
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCustomerDisputed returns the old "customer_disputed" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCustomerDisputed(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCustomerDisputed is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCustomerDisputed requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCustomerDisputed: %w", err)
+	}
+	return oldValue.CustomerDisputed, nil
+}
+
+// ResetCustomerDisputed resets all changes to the "customer_disputed" field.
+func (m *InvoiceMutation) ResetCustomerDisputed() {
+	m.customer_disputed = nil
+}
+
+// SetCustomerDisputeReason sets the "customer_dispute_reason" field.
+func (m *InvoiceMutation) SetCustomerDisputeReason(s string) {
+	m.customer_dispute_reason = &s
+}
+
+// CustomerDisputeReason returns the value of the "customer_dispute_reason" field in the mutation.
+func (m *InvoiceMutation) CustomerDisputeReason() (r string, exists bool) {
+	v := m.customer_dispute_reason
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCustomerDisputeReason returns the old "customer_dispute_reason" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCustomerDisputeReason(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCustomerDisputeReason is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCustomerDisputeReason requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCustomerDisputeReason: %w", err)
+	}
+	return oldValue.CustomerDisputeReason, nil
+}
+
+// ClearCustomerDisputeReason clears the value of the "customer_dispute_reason" field.
+func (m *InvoiceMutation) ClearCustomerDisputeReason() {
+	m.customer_dispute_reason = nil
+	m.clearedFields[invoice.FieldCustomerDisputeReason] = struct{}{}
+}
+
+// CustomerDisputeReasonCleared returns if the "customer_dispute_reason" field was cleared in this mutation.
+func (m *InvoiceMutation) CustomerDisputeReasonCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldCustomerDisputeReason]
+	return ok
+}
+
+// ResetCustomerDisputeReason resets all changes to the "customer_dispute_reason" field.
+func (m *InvoiceMutation) ResetCustomerDisputeReason() {
+	m.customer_dispute_reason = nil
+	delete(m.clearedFields, invoice.FieldCustomerDisputeReason)
+}
+
+// SetCustomerDisputedAt sets the "customer_disputed_at" field.
+func (m *InvoiceMutation) SetCustomerDisputedAt(t time.Time) {
+	m.customer_disputed_at = &t
+}
+
+// CustomerDisputedAt returns the value of the "customer_disputed_at" field in the mutation.
+func (m *InvoiceMutation) CustomerDisputedAt() (r time.Time, exists bool) {
+	v := m.customer_disputed_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCustomerDisputedAt returns the old "customer_disputed_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCustomerDisputedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCustomerDisputedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCustomerDisputedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCustomerDisputedAt: %w", err)
+	}
+	return oldValue.CustomerDisputedAt, nil
+}
+
+// ClearCustomerDisputedAt clears the value of the "customer_disputed_at" field.
+func (m *InvoiceMutation) ClearCustomerDisputedAt() {
+	m.customer_disputed_at = nil
+	m.clearedFields[invoice.FieldCustomerDisputedAt] = struct{}{}
+}
+
+// CustomerDisputedAtCleared returns if the "customer_disputed_at" field was cleared in this mutation.
+func (m *InvoiceMutation) CustomerDisputedAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldCustomerDisputedAt]
+	return ok
+}
+
+// ResetCustomerDisputedAt resets all changes to the "customer_disputed_at" field.
+func (m *InvoiceMutation) ResetCustomerDisputedAt() {
+	m.customer_disputed_at = nil
+	delete(m.clearedFields, invoice.FieldCustomerDisputedAt)
+}
+
+// SetGracePeriodExpiresAt sets the "grace_period_expires_at" field.
+func (m *InvoiceMutation) SetGracePeriodExpiresAt(t time.Time) {
+	m.grace_period_expires_at = &t
+}
+
+// GracePeriodExpiresAt returns the value of the "grace_period_expires_at" field in the mutation.
+func (m *InvoiceMutation) GracePeriodExpiresAt() (r time.Time, exists bool) {
+	v := m.grace_period_expires_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldGracePeriodExpiresAt returns the old "grace_period_expires_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldGracePeriodExpiresAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldGracePeriodExpiresAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldGracePeriodExpiresAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldGracePeriodExpiresAt: %w", err)
+	}
+	return oldValue.GracePeriodExpiresAt, nil
+}
+
+// ClearGracePeriodExpiresAt clears the value of the "grace_period_expires_at" field.
+func (m *InvoiceMutation) ClearGracePeriodExpiresAt() {
+	m.grace_period_expires_at = nil
+	m.clearedFields[invoice.FieldGracePeriodExpiresAt] = struct{}{}
+}
+
+// GracePeriodExpiresAtCleared returns if the "grace_period_expires_at" field was cleared in this mutation.
+func (m *InvoiceMutation) GracePeriodExpiresAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldGracePeriodExpiresAt]
+	return ok
+}
+
+// ResetGracePeriodExpiresAt resets all changes to the "grace_period_expires_at" field.
+func (m *InvoiceMutation) ResetGracePeriodExpiresAt() {
+	m.grace_period_expires_at = nil
+	delete(m.clearedFields, invoice.FieldGracePeriodExpiresAt)
+}
+
+// SetDisputePeriodExpiresAt sets the "dispute_period_expires_at" field.
+func (m *InvoiceMutation) SetDisputePeriodExpiresAt(t time.Time) {
+	m.dispute_period_expires_at = &t
+}
+
+// DisputePeriodExpiresAt returns the value of the "dispute_period_expires_at" field in the mutation.
+func (m *InvoiceMutation) DisputePeriodExpiresAt() (r time.Time, exists bool) {
+	v := m.dispute_period_expires_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDisputePeriodExpiresAt returns the old "dispute_period_expires_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldDisputePeriodExpiresAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDisputePeriodExpiresAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDisputePeriodExpiresAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDisputePeriodExpiresAt: %w", err)
+	}
+	return oldValue.DisputePeriodExpiresAt, nil
+}
+
+// ClearDisputePeriodExpiresAt clears the value of the "dispute_period_expires_at" field.
+func (m *InvoiceMutation) ClearDisputePeriodExpiresAt() {
+	m.dispute_period_expires_at = nil
+	m.clearedFields[invoice.FieldDisputePeriodExpiresAt] = struct{}{}
+}
+
+// DisputePeriodExpiresAtCleared returns if the "dispute_period_expires_at" field was cleared in this mutation.
+func (m *InvoiceMutation) DisputePeriodExpiresAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldDisputePeriodExpiresAt]
+	return ok
+}
+
+// ResetDisputePeriodExpiresAt resets all changes to the "dispute_period_expires_at" field.
+func (m *InvoiceMutation) ResetDisputePeriodExpiresAt() {
+	m.dispute_period_expires_at = nil
+	delete(m.clearedFields, invoice.FieldDisputePeriodExpiresAt)
+}
+
+// SetAdminResolution sets the "admin_resolution" field.
+func (m *InvoiceMutation) SetAdminResolution(s string) {
+	m.admin_resolution = &s
+}
+
+// AdminResolution returns the value of the "admin_resolution" field in the mutation.
+func (m *InvoiceMutation) AdminResolution() (r string, exists bool) {
+	v := m.admin_resolution
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldAdminResolution returns the old "admin_resolution" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldAdminResolution(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldAdminResolution is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldAdminResolution requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldAdminResolution: %w", err)
+	}
+	return oldValue.AdminResolution, nil
+}
+
+// ClearAdminResolution clears the value of the "admin_resolution" field.
+func (m *InvoiceMutation) ClearAdminResolution() {
+	m.admin_resolution = nil
+	m.clearedFields[invoice.FieldAdminResolution] = struct{}{}
+}
+
+// AdminResolutionCleared returns if the "admin_resolution" field was cleared in this mutation.
+func (m *InvoiceMutation) AdminResolutionCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldAdminResolution]
+	return ok
+}
+
+// ResetAdminResolution resets all changes to the "admin_resolution" field.
+func (m *InvoiceMutation) ResetAdminResolution() {
+	m.admin_resolution = nil
+	delete(m.clearedFields, invoice.FieldAdminResolution)
+}
+
+// SetWorkflowID sets the "workflow_id" field.
+func (m *InvoiceMutation) SetWorkflowID(s string) {
+	m.workflow_id = &s
+}
+
+// WorkflowID returns the value of the "workflow_id" field in the mutation.
+func (m *InvoiceMutation) WorkflowID() (r string, exists bool) {
+	v := m.workflow_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldWorkflowID returns the old "workflow_id" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldWorkflowID(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldWorkflowID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldWorkflowID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldWorkflowID: %w", err)
+	}
+	return oldValue.WorkflowID, nil
+}
+
+// ClearWorkflowID clears the value of the "workflow_id" field.
+func (m *InvoiceMutation) ClearWorkflowID() {
+	m.workflow_id = nil
+	m.clearedFields[invoice.FieldWorkflowID] = struct{}{}
+}
+
+// WorkflowIDCleared returns if the "workflow_id" field was cleared in this mutation.
+func (m *InvoiceMutation) WorkflowIDCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldWorkflowID]
+	return ok
+}
+
+// ResetWorkflowID resets all changes to the "workflow_id" field.
+func (m *InvoiceMutation) ResetWorkflowID() {
+	m.workflow_id = nil
+	delete(m.clearedFields, invoice.FieldWorkflowID)
+}
+
+// SetItems sets the "items" field.
+func (m *InvoiceMutation) SetItems(si []schema.InvoiceItem) {
+	m.items = &si
+	m.appenditems = nil
+}
+
+// Items returns the value of the "items" field in the mutation.
+func (m *InvoiceMutation) Items() (r []schema.InvoiceItem, exists bool) {
+	v := m.items
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldItems returns the old "items" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldItems(ctx context.Context) (v []schema.InvoiceItem, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldItems is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldItems requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldItems: %w", err)
+	}
+	return oldValue.Items, nil
+}
+
+// AppendItems adds si to the "items" field.
+func (m *InvoiceMutation) AppendItems(si []schema.InvoiceItem) {
+	m.appenditems = append(m.appenditems, si...)
+}
+
+// AppendedItems returns the list of values that were appended to the "items" field in this mutation.
+func (m *InvoiceMutation) AppendedItems() ([]schema.InvoiceItem, bool) {
+	if len(m.appenditems) == 0 {
+		return nil, false
+	}
+	return m.appenditems, true
+}
+
+// ClearItems clears the value of the "items" field.
+func (m *InvoiceMutation) ClearItems() {
+	m.items = nil
+	m.appenditems = nil
+	m.clearedFields[invoice.FieldItems] = struct{}{}
+}
+
+// ItemsCleared returns if the "items" field was cleared in this mutation.
+func (m *InvoiceMutation) ItemsCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldItems]
+	return ok
+}
+
+// ResetItems resets all changes to the "items" field.
+func (m *InvoiceMutation) ResetItems() {
+	m.items = nil
+	m.appenditems = nil
+	delete(m.clearedFields, invoice.FieldItems)
+}
+
 // SetPeriodStart sets the "period_start" field.
 func (m *InvoiceMutation) SetPeriodStart(t time.Time) {
 	m.period_start = &t
@@ -9699,7 +11129,7 @@ func (m *InvoiceMutation) PeriodStart() (r time.Time, exists bool) {
 // OldPeriodStart returns the old "period_start" field's value of the Invoice entity.
 // If the Invoice object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InvoiceMutation) OldPeriodStart(ctx context.Context) (v time.Time, err error) {
+func (m *InvoiceMutation) OldPeriodStart(ctx context.Context) (v *time.Time, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldPeriodStart is only allowed on UpdateOne operations")
 	}
@@ -9713,9 +11143,22 @@ func (m *InvoiceMutation) OldPeriodStart(ctx context.Context) (v time.Time, err 
 	return oldValue.PeriodStart, nil
 }
 
+// ClearPeriodStart clears the value of the "period_start" field.
+func (m *InvoiceMutation) ClearPeriodStart() {
+	m.period_start = nil
+	m.clearedFields[invoice.FieldPeriodStart] = struct{}{}
+}
+
+// PeriodStartCleared returns if the "period_start" field was cleared in this mutation.
+func (m *InvoiceMutation) PeriodStartCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldPeriodStart]
+	return ok
+}
+
 // ResetPeriodStart resets all changes to the "period_start" field.
 func (m *InvoiceMutation) ResetPeriodStart() {
 	m.period_start = nil
+	delete(m.clearedFields, invoice.FieldPeriodStart)
 }
 
 // SetPeriodEnd sets the "period_end" field.
@@ -9735,7 +11178,7 @@ func (m *InvoiceMutation) PeriodEnd() (r time.Time, exists bool) {
 // OldPeriodEnd returns the old "period_end" field's value of the Invoice entity.
 // If the Invoice object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InvoiceMutation) OldPeriodEnd(ctx context.Context) (v time.Time, err error) {
+func (m *InvoiceMutation) OldPeriodEnd(ctx context.Context) (v *time.Time, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldPeriodEnd is only allowed on UpdateOne operations")
 	}
@@ -9749,9 +11192,22 @@ func (m *InvoiceMutation) OldPeriodEnd(ctx context.Context) (v time.Time, err er
 	return oldValue.PeriodEnd, nil
 }
 
+// ClearPeriodEnd clears the value of the "period_end" field.
+func (m *InvoiceMutation) ClearPeriodEnd() {
+	m.period_end = nil
+	m.clearedFields[invoice.FieldPeriodEnd] = struct{}{}
+}
+
+// PeriodEndCleared returns if the "period_end" field was cleared in this mutation.
+func (m *InvoiceMutation) PeriodEndCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldPeriodEnd]
+	return ok
+}
+
 // ResetPeriodEnd resets all changes to the "period_end" field.
 func (m *InvoiceMutation) ResetPeriodEnd() {
 	m.period_end = nil
+	delete(m.clearedFields, invoice.FieldPeriodEnd)
 }
 
 // SetDueAt sets the "due_at" field.
@@ -9771,7 +11227,7 @@ func (m *InvoiceMutation) DueAt() (r time.Time, exists bool) {
 // OldDueAt returns the old "due_at" field's value of the Invoice entity.
 // If the Invoice object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InvoiceMutation) OldDueAt(ctx context.Context) (v time.Time, err error) {
+func (m *InvoiceMutation) OldDueAt(ctx context.Context) (v *time.Time, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldDueAt is only allowed on UpdateOne operations")
 	}
@@ -9785,9 +11241,22 @@ func (m *InvoiceMutation) OldDueAt(ctx context.Context) (v time.Time, err error)
 	return oldValue.DueAt, nil
 }
 
+// ClearDueAt clears the value of the "due_at" field.
+func (m *InvoiceMutation) ClearDueAt() {
+	m.due_at = nil
+	m.clearedFields[invoice.FieldDueAt] = struct{}{}
+}
+
+// DueAtCleared returns if the "due_at" field was cleared in this mutation.
+func (m *InvoiceMutation) DueAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldDueAt]
+	return ok
+}
+
 // ResetDueAt resets all changes to the "due_at" field.
 func (m *InvoiceMutation) ResetDueAt() {
 	m.due_at = nil
+	delete(m.clearedFields, invoice.FieldDueAt)
 }
 
 // SetPaidAt sets the "paid_at" field.
@@ -9837,6 +11306,104 @@ func (m *InvoiceMutation) PaidAtCleared() bool {
 func (m *InvoiceMutation) ResetPaidAt() {
 	m.paid_at = nil
 	delete(m.clearedFields, invoice.FieldPaidAt)
+}
+
+// SetCompletedAt sets the "completed_at" field.
+func (m *InvoiceMutation) SetCompletedAt(t time.Time) {
+	m.completed_at = &t
+}
+
+// CompletedAt returns the value of the "completed_at" field in the mutation.
+func (m *InvoiceMutation) CompletedAt() (r time.Time, exists bool) {
+	v := m.completed_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCompletedAt returns the old "completed_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCompletedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCompletedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCompletedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCompletedAt: %w", err)
+	}
+	return oldValue.CompletedAt, nil
+}
+
+// ClearCompletedAt clears the value of the "completed_at" field.
+func (m *InvoiceMutation) ClearCompletedAt() {
+	m.completed_at = nil
+	m.clearedFields[invoice.FieldCompletedAt] = struct{}{}
+}
+
+// CompletedAtCleared returns if the "completed_at" field was cleared in this mutation.
+func (m *InvoiceMutation) CompletedAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldCompletedAt]
+	return ok
+}
+
+// ResetCompletedAt resets all changes to the "completed_at" field.
+func (m *InvoiceMutation) ResetCompletedAt() {
+	m.completed_at = nil
+	delete(m.clearedFields, invoice.FieldCompletedAt)
+}
+
+// SetCancelledAt sets the "cancelled_at" field.
+func (m *InvoiceMutation) SetCancelledAt(t time.Time) {
+	m.cancelled_at = &t
+}
+
+// CancelledAt returns the value of the "cancelled_at" field in the mutation.
+func (m *InvoiceMutation) CancelledAt() (r time.Time, exists bool) {
+	v := m.cancelled_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCancelledAt returns the old "cancelled_at" field's value of the Invoice entity.
+// If the Invoice object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InvoiceMutation) OldCancelledAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCancelledAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCancelledAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCancelledAt: %w", err)
+	}
+	return oldValue.CancelledAt, nil
+}
+
+// ClearCancelledAt clears the value of the "cancelled_at" field.
+func (m *InvoiceMutation) ClearCancelledAt() {
+	m.cancelled_at = nil
+	m.clearedFields[invoice.FieldCancelledAt] = struct{}{}
+}
+
+// CancelledAtCleared returns if the "cancelled_at" field was cleared in this mutation.
+func (m *InvoiceMutation) CancelledAtCleared() bool {
+	_, ok := m.clearedFields[invoice.FieldCancelledAt]
+	return ok
+}
+
+// ResetCancelledAt resets all changes to the "cancelled_at" field.
+func (m *InvoiceMutation) ResetCancelledAt() {
+	m.cancelled_at = nil
+	delete(m.clearedFields, invoice.FieldCancelledAt)
 }
 
 // SetSubscriptionID sets the "subscription" edge to the Subscription entity by id.
@@ -9951,7 +11518,7 @@ func (m *InvoiceMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *InvoiceMutation) Fields() []string {
-	fields := make([]string, 0, 11)
+	fields := make([]string, 0, 42)
 	if m.created_at != nil {
 		fields = append(fields, invoice.FieldCreatedAt)
 	}
@@ -9967,11 +11534,98 @@ func (m *InvoiceMutation) Fields() []string {
 	if m.status != nil {
 		fields = append(fields, invoice.FieldStatus)
 	}
+	if m.payment_status != nil {
+		fields = append(fields, invoice.FieldPaymentStatus)
+	}
+	if m.fulfillment_status != nil {
+		fields = append(fields, invoice.FieldFulfillmentStatus)
+	}
 	if m.amount != nil {
 		fields = append(fields, invoice.FieldAmount)
 	}
 	if m.currency != nil {
 		fields = append(fields, invoice.FieldCurrency)
+	}
+	if m.invoicer_owner_id != nil {
+		fields = append(fields, invoice.FieldInvoicerOwnerID)
+	}
+	if m.recipient_owner_id != nil {
+		fields = append(fields, invoice.FieldRecipientOwnerID)
+	}
+	if m.recipient_email != nil {
+		fields = append(fields, invoice.FieldRecipientEmail)
+	}
+	if m.recipient_name != nil {
+		fields = append(fields, invoice.FieldRecipientName)
+	}
+	if m.title != nil {
+		fields = append(fields, invoice.FieldTitle)
+	}
+	if m.description != nil {
+		fields = append(fields, invoice.FieldDescription)
+	}
+	if m.terms != nil {
+		fields = append(fields, invoice.FieldTerms)
+	}
+	if m.mobilization_percentage != nil {
+		fields = append(fields, invoice.FieldMobilizationPercentage)
+	}
+	if m.cancellation_fee_percentage != nil {
+		fields = append(fields, invoice.FieldCancellationFeePercentage)
+	}
+	if m.paid_amount != nil {
+		fields = append(fields, invoice.FieldPaidAmount)
+	}
+	if m.mobilization_amount != nil {
+		fields = append(fields, invoice.FieldMobilizationAmount)
+	}
+	if m.holding_amount != nil {
+		fields = append(fields, invoice.FieldHoldingAmount)
+	}
+	if m.refunded_amount != nil {
+		fields = append(fields, invoice.FieldRefundedAmount)
+	}
+	if m.settled_amount != nil {
+		fields = append(fields, invoice.FieldSettledAmount)
+	}
+	if m.cancellation_fee_amount != nil {
+		fields = append(fields, invoice.FieldCancellationFeeAmount)
+	}
+	if m.invoicer_confirmed != nil {
+		fields = append(fields, invoice.FieldInvoicerConfirmed)
+	}
+	if m.invoicer_confirmed_at != nil {
+		fields = append(fields, invoice.FieldInvoicerConfirmedAt)
+	}
+	if m.customer_confirmed != nil {
+		fields = append(fields, invoice.FieldCustomerConfirmed)
+	}
+	if m.customer_confirmed_at != nil {
+		fields = append(fields, invoice.FieldCustomerConfirmedAt)
+	}
+	if m.customer_disputed != nil {
+		fields = append(fields, invoice.FieldCustomerDisputed)
+	}
+	if m.customer_dispute_reason != nil {
+		fields = append(fields, invoice.FieldCustomerDisputeReason)
+	}
+	if m.customer_disputed_at != nil {
+		fields = append(fields, invoice.FieldCustomerDisputedAt)
+	}
+	if m.grace_period_expires_at != nil {
+		fields = append(fields, invoice.FieldGracePeriodExpiresAt)
+	}
+	if m.dispute_period_expires_at != nil {
+		fields = append(fields, invoice.FieldDisputePeriodExpiresAt)
+	}
+	if m.admin_resolution != nil {
+		fields = append(fields, invoice.FieldAdminResolution)
+	}
+	if m.workflow_id != nil {
+		fields = append(fields, invoice.FieldWorkflowID)
+	}
+	if m.items != nil {
+		fields = append(fields, invoice.FieldItems)
 	}
 	if m.period_start != nil {
 		fields = append(fields, invoice.FieldPeriodStart)
@@ -9984,6 +11638,12 @@ func (m *InvoiceMutation) Fields() []string {
 	}
 	if m.paid_at != nil {
 		fields = append(fields, invoice.FieldPaidAt)
+	}
+	if m.completed_at != nil {
+		fields = append(fields, invoice.FieldCompletedAt)
+	}
+	if m.cancelled_at != nil {
+		fields = append(fields, invoice.FieldCancelledAt)
 	}
 	return fields
 }
@@ -10003,10 +11663,68 @@ func (m *InvoiceMutation) Field(name string) (ent.Value, bool) {
 		return m.Reference()
 	case invoice.FieldStatus:
 		return m.Status()
+	case invoice.FieldPaymentStatus:
+		return m.PaymentStatus()
+	case invoice.FieldFulfillmentStatus:
+		return m.FulfillmentStatus()
 	case invoice.FieldAmount:
 		return m.Amount()
 	case invoice.FieldCurrency:
 		return m.Currency()
+	case invoice.FieldInvoicerOwnerID:
+		return m.InvoicerOwnerID()
+	case invoice.FieldRecipientOwnerID:
+		return m.RecipientOwnerID()
+	case invoice.FieldRecipientEmail:
+		return m.RecipientEmail()
+	case invoice.FieldRecipientName:
+		return m.RecipientName()
+	case invoice.FieldTitle:
+		return m.Title()
+	case invoice.FieldDescription:
+		return m.Description()
+	case invoice.FieldTerms:
+		return m.Terms()
+	case invoice.FieldMobilizationPercentage:
+		return m.MobilizationPercentage()
+	case invoice.FieldCancellationFeePercentage:
+		return m.CancellationFeePercentage()
+	case invoice.FieldPaidAmount:
+		return m.PaidAmount()
+	case invoice.FieldMobilizationAmount:
+		return m.MobilizationAmount()
+	case invoice.FieldHoldingAmount:
+		return m.HoldingAmount()
+	case invoice.FieldRefundedAmount:
+		return m.RefundedAmount()
+	case invoice.FieldSettledAmount:
+		return m.SettledAmount()
+	case invoice.FieldCancellationFeeAmount:
+		return m.CancellationFeeAmount()
+	case invoice.FieldInvoicerConfirmed:
+		return m.InvoicerConfirmed()
+	case invoice.FieldInvoicerConfirmedAt:
+		return m.InvoicerConfirmedAt()
+	case invoice.FieldCustomerConfirmed:
+		return m.CustomerConfirmed()
+	case invoice.FieldCustomerConfirmedAt:
+		return m.CustomerConfirmedAt()
+	case invoice.FieldCustomerDisputed:
+		return m.CustomerDisputed()
+	case invoice.FieldCustomerDisputeReason:
+		return m.CustomerDisputeReason()
+	case invoice.FieldCustomerDisputedAt:
+		return m.CustomerDisputedAt()
+	case invoice.FieldGracePeriodExpiresAt:
+		return m.GracePeriodExpiresAt()
+	case invoice.FieldDisputePeriodExpiresAt:
+		return m.DisputePeriodExpiresAt()
+	case invoice.FieldAdminResolution:
+		return m.AdminResolution()
+	case invoice.FieldWorkflowID:
+		return m.WorkflowID()
+	case invoice.FieldItems:
+		return m.Items()
 	case invoice.FieldPeriodStart:
 		return m.PeriodStart()
 	case invoice.FieldPeriodEnd:
@@ -10015,6 +11733,10 @@ func (m *InvoiceMutation) Field(name string) (ent.Value, bool) {
 		return m.DueAt()
 	case invoice.FieldPaidAt:
 		return m.PaidAt()
+	case invoice.FieldCompletedAt:
+		return m.CompletedAt()
+	case invoice.FieldCancelledAt:
+		return m.CancelledAt()
 	}
 	return nil, false
 }
@@ -10034,10 +11756,68 @@ func (m *InvoiceMutation) OldField(ctx context.Context, name string) (ent.Value,
 		return m.OldReference(ctx)
 	case invoice.FieldStatus:
 		return m.OldStatus(ctx)
+	case invoice.FieldPaymentStatus:
+		return m.OldPaymentStatus(ctx)
+	case invoice.FieldFulfillmentStatus:
+		return m.OldFulfillmentStatus(ctx)
 	case invoice.FieldAmount:
 		return m.OldAmount(ctx)
 	case invoice.FieldCurrency:
 		return m.OldCurrency(ctx)
+	case invoice.FieldInvoicerOwnerID:
+		return m.OldInvoicerOwnerID(ctx)
+	case invoice.FieldRecipientOwnerID:
+		return m.OldRecipientOwnerID(ctx)
+	case invoice.FieldRecipientEmail:
+		return m.OldRecipientEmail(ctx)
+	case invoice.FieldRecipientName:
+		return m.OldRecipientName(ctx)
+	case invoice.FieldTitle:
+		return m.OldTitle(ctx)
+	case invoice.FieldDescription:
+		return m.OldDescription(ctx)
+	case invoice.FieldTerms:
+		return m.OldTerms(ctx)
+	case invoice.FieldMobilizationPercentage:
+		return m.OldMobilizationPercentage(ctx)
+	case invoice.FieldCancellationFeePercentage:
+		return m.OldCancellationFeePercentage(ctx)
+	case invoice.FieldPaidAmount:
+		return m.OldPaidAmount(ctx)
+	case invoice.FieldMobilizationAmount:
+		return m.OldMobilizationAmount(ctx)
+	case invoice.FieldHoldingAmount:
+		return m.OldHoldingAmount(ctx)
+	case invoice.FieldRefundedAmount:
+		return m.OldRefundedAmount(ctx)
+	case invoice.FieldSettledAmount:
+		return m.OldSettledAmount(ctx)
+	case invoice.FieldCancellationFeeAmount:
+		return m.OldCancellationFeeAmount(ctx)
+	case invoice.FieldInvoicerConfirmed:
+		return m.OldInvoicerConfirmed(ctx)
+	case invoice.FieldInvoicerConfirmedAt:
+		return m.OldInvoicerConfirmedAt(ctx)
+	case invoice.FieldCustomerConfirmed:
+		return m.OldCustomerConfirmed(ctx)
+	case invoice.FieldCustomerConfirmedAt:
+		return m.OldCustomerConfirmedAt(ctx)
+	case invoice.FieldCustomerDisputed:
+		return m.OldCustomerDisputed(ctx)
+	case invoice.FieldCustomerDisputeReason:
+		return m.OldCustomerDisputeReason(ctx)
+	case invoice.FieldCustomerDisputedAt:
+		return m.OldCustomerDisputedAt(ctx)
+	case invoice.FieldGracePeriodExpiresAt:
+		return m.OldGracePeriodExpiresAt(ctx)
+	case invoice.FieldDisputePeriodExpiresAt:
+		return m.OldDisputePeriodExpiresAt(ctx)
+	case invoice.FieldAdminResolution:
+		return m.OldAdminResolution(ctx)
+	case invoice.FieldWorkflowID:
+		return m.OldWorkflowID(ctx)
+	case invoice.FieldItems:
+		return m.OldItems(ctx)
 	case invoice.FieldPeriodStart:
 		return m.OldPeriodStart(ctx)
 	case invoice.FieldPeriodEnd:
@@ -10046,6 +11826,10 @@ func (m *InvoiceMutation) OldField(ctx context.Context, name string) (ent.Value,
 		return m.OldDueAt(ctx)
 	case invoice.FieldPaidAt:
 		return m.OldPaidAt(ctx)
+	case invoice.FieldCompletedAt:
+		return m.OldCompletedAt(ctx)
+	case invoice.FieldCancelledAt:
+		return m.OldCancelledAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown Invoice field %s", name)
 }
@@ -10090,6 +11874,20 @@ func (m *InvoiceMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetStatus(v)
 		return nil
+	case invoice.FieldPaymentStatus:
+		v, ok := value.(invoice.PaymentStatus)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetPaymentStatus(v)
+		return nil
+	case invoice.FieldFulfillmentStatus:
+		v, ok := value.(invoice.FulfillmentStatus)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetFulfillmentStatus(v)
+		return nil
 	case invoice.FieldAmount:
 		v, ok := value.(int64)
 		if !ok {
@@ -10103,6 +11901,195 @@ func (m *InvoiceMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetCurrency(v)
+		return nil
+	case invoice.FieldInvoicerOwnerID:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetInvoicerOwnerID(v)
+		return nil
+	case invoice.FieldRecipientOwnerID:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetRecipientOwnerID(v)
+		return nil
+	case invoice.FieldRecipientEmail:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetRecipientEmail(v)
+		return nil
+	case invoice.FieldRecipientName:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetRecipientName(v)
+		return nil
+	case invoice.FieldTitle:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetTitle(v)
+		return nil
+	case invoice.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
+		return nil
+	case invoice.FieldTerms:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetTerms(v)
+		return nil
+	case invoice.FieldMobilizationPercentage:
+		v, ok := value.(int)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetMobilizationPercentage(v)
+		return nil
+	case invoice.FieldCancellationFeePercentage:
+		v, ok := value.(int)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCancellationFeePercentage(v)
+		return nil
+	case invoice.FieldPaidAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetPaidAmount(v)
+		return nil
+	case invoice.FieldMobilizationAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetMobilizationAmount(v)
+		return nil
+	case invoice.FieldHoldingAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetHoldingAmount(v)
+		return nil
+	case invoice.FieldRefundedAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetRefundedAmount(v)
+		return nil
+	case invoice.FieldSettledAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSettledAmount(v)
+		return nil
+	case invoice.FieldCancellationFeeAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCancellationFeeAmount(v)
+		return nil
+	case invoice.FieldInvoicerConfirmed:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetInvoicerConfirmed(v)
+		return nil
+	case invoice.FieldInvoicerConfirmedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetInvoicerConfirmedAt(v)
+		return nil
+	case invoice.FieldCustomerConfirmed:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCustomerConfirmed(v)
+		return nil
+	case invoice.FieldCustomerConfirmedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCustomerConfirmedAt(v)
+		return nil
+	case invoice.FieldCustomerDisputed:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCustomerDisputed(v)
+		return nil
+	case invoice.FieldCustomerDisputeReason:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCustomerDisputeReason(v)
+		return nil
+	case invoice.FieldCustomerDisputedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCustomerDisputedAt(v)
+		return nil
+	case invoice.FieldGracePeriodExpiresAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetGracePeriodExpiresAt(v)
+		return nil
+	case invoice.FieldDisputePeriodExpiresAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDisputePeriodExpiresAt(v)
+		return nil
+	case invoice.FieldAdminResolution:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetAdminResolution(v)
+		return nil
+	case invoice.FieldWorkflowID:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetWorkflowID(v)
+		return nil
+	case invoice.FieldItems:
+		v, ok := value.([]schema.InvoiceItem)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetItems(v)
 		return nil
 	case invoice.FieldPeriodStart:
 		v, ok := value.(time.Time)
@@ -10132,6 +12119,20 @@ func (m *InvoiceMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetPaidAt(v)
 		return nil
+	case invoice.FieldCompletedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCompletedAt(v)
+		return nil
+	case invoice.FieldCancelledAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCancelledAt(v)
+		return nil
 	}
 	return fmt.Errorf("unknown Invoice field %s", name)
 }
@@ -10143,6 +12144,30 @@ func (m *InvoiceMutation) AddedFields() []string {
 	if m.addamount != nil {
 		fields = append(fields, invoice.FieldAmount)
 	}
+	if m.addmobilization_percentage != nil {
+		fields = append(fields, invoice.FieldMobilizationPercentage)
+	}
+	if m.addcancellation_fee_percentage != nil {
+		fields = append(fields, invoice.FieldCancellationFeePercentage)
+	}
+	if m.addpaid_amount != nil {
+		fields = append(fields, invoice.FieldPaidAmount)
+	}
+	if m.addmobilization_amount != nil {
+		fields = append(fields, invoice.FieldMobilizationAmount)
+	}
+	if m.addholding_amount != nil {
+		fields = append(fields, invoice.FieldHoldingAmount)
+	}
+	if m.addrefunded_amount != nil {
+		fields = append(fields, invoice.FieldRefundedAmount)
+	}
+	if m.addsettled_amount != nil {
+		fields = append(fields, invoice.FieldSettledAmount)
+	}
+	if m.addcancellation_fee_amount != nil {
+		fields = append(fields, invoice.FieldCancellationFeeAmount)
+	}
 	return fields
 }
 
@@ -10153,6 +12178,22 @@ func (m *InvoiceMutation) AddedField(name string) (ent.Value, bool) {
 	switch name {
 	case invoice.FieldAmount:
 		return m.AddedAmount()
+	case invoice.FieldMobilizationPercentage:
+		return m.AddedMobilizationPercentage()
+	case invoice.FieldCancellationFeePercentage:
+		return m.AddedCancellationFeePercentage()
+	case invoice.FieldPaidAmount:
+		return m.AddedPaidAmount()
+	case invoice.FieldMobilizationAmount:
+		return m.AddedMobilizationAmount()
+	case invoice.FieldHoldingAmount:
+		return m.AddedHoldingAmount()
+	case invoice.FieldRefundedAmount:
+		return m.AddedRefundedAmount()
+	case invoice.FieldSettledAmount:
+		return m.AddedSettledAmount()
+	case invoice.FieldCancellationFeeAmount:
+		return m.AddedCancellationFeeAmount()
 	}
 	return nil, false
 }
@@ -10169,6 +12210,62 @@ func (m *InvoiceMutation) AddField(name string, value ent.Value) error {
 		}
 		m.AddAmount(v)
 		return nil
+	case invoice.FieldMobilizationPercentage:
+		v, ok := value.(int)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddMobilizationPercentage(v)
+		return nil
+	case invoice.FieldCancellationFeePercentage:
+		v, ok := value.(int)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCancellationFeePercentage(v)
+		return nil
+	case invoice.FieldPaidAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddPaidAmount(v)
+		return nil
+	case invoice.FieldMobilizationAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddMobilizationAmount(v)
+		return nil
+	case invoice.FieldHoldingAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddHoldingAmount(v)
+		return nil
+	case invoice.FieldRefundedAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddRefundedAmount(v)
+		return nil
+	case invoice.FieldSettledAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddSettledAmount(v)
+		return nil
+	case invoice.FieldCancellationFeeAmount:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCancellationFeeAmount(v)
+		return nil
 	}
 	return fmt.Errorf("unknown Invoice numeric field %s", name)
 }
@@ -10180,8 +12277,62 @@ func (m *InvoiceMutation) ClearedFields() []string {
 	if m.FieldCleared(invoice.FieldDeletedAt) {
 		fields = append(fields, invoice.FieldDeletedAt)
 	}
+	if m.FieldCleared(invoice.FieldRecipientOwnerID) {
+		fields = append(fields, invoice.FieldRecipientOwnerID)
+	}
+	if m.FieldCleared(invoice.FieldTitle) {
+		fields = append(fields, invoice.FieldTitle)
+	}
+	if m.FieldCleared(invoice.FieldDescription) {
+		fields = append(fields, invoice.FieldDescription)
+	}
+	if m.FieldCleared(invoice.FieldTerms) {
+		fields = append(fields, invoice.FieldTerms)
+	}
+	if m.FieldCleared(invoice.FieldInvoicerConfirmedAt) {
+		fields = append(fields, invoice.FieldInvoicerConfirmedAt)
+	}
+	if m.FieldCleared(invoice.FieldCustomerConfirmedAt) {
+		fields = append(fields, invoice.FieldCustomerConfirmedAt)
+	}
+	if m.FieldCleared(invoice.FieldCustomerDisputeReason) {
+		fields = append(fields, invoice.FieldCustomerDisputeReason)
+	}
+	if m.FieldCleared(invoice.FieldCustomerDisputedAt) {
+		fields = append(fields, invoice.FieldCustomerDisputedAt)
+	}
+	if m.FieldCleared(invoice.FieldGracePeriodExpiresAt) {
+		fields = append(fields, invoice.FieldGracePeriodExpiresAt)
+	}
+	if m.FieldCleared(invoice.FieldDisputePeriodExpiresAt) {
+		fields = append(fields, invoice.FieldDisputePeriodExpiresAt)
+	}
+	if m.FieldCleared(invoice.FieldAdminResolution) {
+		fields = append(fields, invoice.FieldAdminResolution)
+	}
+	if m.FieldCleared(invoice.FieldWorkflowID) {
+		fields = append(fields, invoice.FieldWorkflowID)
+	}
+	if m.FieldCleared(invoice.FieldItems) {
+		fields = append(fields, invoice.FieldItems)
+	}
+	if m.FieldCleared(invoice.FieldPeriodStart) {
+		fields = append(fields, invoice.FieldPeriodStart)
+	}
+	if m.FieldCleared(invoice.FieldPeriodEnd) {
+		fields = append(fields, invoice.FieldPeriodEnd)
+	}
+	if m.FieldCleared(invoice.FieldDueAt) {
+		fields = append(fields, invoice.FieldDueAt)
+	}
 	if m.FieldCleared(invoice.FieldPaidAt) {
 		fields = append(fields, invoice.FieldPaidAt)
+	}
+	if m.FieldCleared(invoice.FieldCompletedAt) {
+		fields = append(fields, invoice.FieldCompletedAt)
+	}
+	if m.FieldCleared(invoice.FieldCancelledAt) {
+		fields = append(fields, invoice.FieldCancelledAt)
 	}
 	return fields
 }
@@ -10200,8 +12351,62 @@ func (m *InvoiceMutation) ClearField(name string) error {
 	case invoice.FieldDeletedAt:
 		m.ClearDeletedAt()
 		return nil
+	case invoice.FieldRecipientOwnerID:
+		m.ClearRecipientOwnerID()
+		return nil
+	case invoice.FieldTitle:
+		m.ClearTitle()
+		return nil
+	case invoice.FieldDescription:
+		m.ClearDescription()
+		return nil
+	case invoice.FieldTerms:
+		m.ClearTerms()
+		return nil
+	case invoice.FieldInvoicerConfirmedAt:
+		m.ClearInvoicerConfirmedAt()
+		return nil
+	case invoice.FieldCustomerConfirmedAt:
+		m.ClearCustomerConfirmedAt()
+		return nil
+	case invoice.FieldCustomerDisputeReason:
+		m.ClearCustomerDisputeReason()
+		return nil
+	case invoice.FieldCustomerDisputedAt:
+		m.ClearCustomerDisputedAt()
+		return nil
+	case invoice.FieldGracePeriodExpiresAt:
+		m.ClearGracePeriodExpiresAt()
+		return nil
+	case invoice.FieldDisputePeriodExpiresAt:
+		m.ClearDisputePeriodExpiresAt()
+		return nil
+	case invoice.FieldAdminResolution:
+		m.ClearAdminResolution()
+		return nil
+	case invoice.FieldWorkflowID:
+		m.ClearWorkflowID()
+		return nil
+	case invoice.FieldItems:
+		m.ClearItems()
+		return nil
+	case invoice.FieldPeriodStart:
+		m.ClearPeriodStart()
+		return nil
+	case invoice.FieldPeriodEnd:
+		m.ClearPeriodEnd()
+		return nil
+	case invoice.FieldDueAt:
+		m.ClearDueAt()
+		return nil
 	case invoice.FieldPaidAt:
 		m.ClearPaidAt()
+		return nil
+	case invoice.FieldCompletedAt:
+		m.ClearCompletedAt()
+		return nil
+	case invoice.FieldCancelledAt:
+		m.ClearCancelledAt()
 		return nil
 	}
 	return fmt.Errorf("unknown Invoice nullable field %s", name)
@@ -10226,11 +12431,98 @@ func (m *InvoiceMutation) ResetField(name string) error {
 	case invoice.FieldStatus:
 		m.ResetStatus()
 		return nil
+	case invoice.FieldPaymentStatus:
+		m.ResetPaymentStatus()
+		return nil
+	case invoice.FieldFulfillmentStatus:
+		m.ResetFulfillmentStatus()
+		return nil
 	case invoice.FieldAmount:
 		m.ResetAmount()
 		return nil
 	case invoice.FieldCurrency:
 		m.ResetCurrency()
+		return nil
+	case invoice.FieldInvoicerOwnerID:
+		m.ResetInvoicerOwnerID()
+		return nil
+	case invoice.FieldRecipientOwnerID:
+		m.ResetRecipientOwnerID()
+		return nil
+	case invoice.FieldRecipientEmail:
+		m.ResetRecipientEmail()
+		return nil
+	case invoice.FieldRecipientName:
+		m.ResetRecipientName()
+		return nil
+	case invoice.FieldTitle:
+		m.ResetTitle()
+		return nil
+	case invoice.FieldDescription:
+		m.ResetDescription()
+		return nil
+	case invoice.FieldTerms:
+		m.ResetTerms()
+		return nil
+	case invoice.FieldMobilizationPercentage:
+		m.ResetMobilizationPercentage()
+		return nil
+	case invoice.FieldCancellationFeePercentage:
+		m.ResetCancellationFeePercentage()
+		return nil
+	case invoice.FieldPaidAmount:
+		m.ResetPaidAmount()
+		return nil
+	case invoice.FieldMobilizationAmount:
+		m.ResetMobilizationAmount()
+		return nil
+	case invoice.FieldHoldingAmount:
+		m.ResetHoldingAmount()
+		return nil
+	case invoice.FieldRefundedAmount:
+		m.ResetRefundedAmount()
+		return nil
+	case invoice.FieldSettledAmount:
+		m.ResetSettledAmount()
+		return nil
+	case invoice.FieldCancellationFeeAmount:
+		m.ResetCancellationFeeAmount()
+		return nil
+	case invoice.FieldInvoicerConfirmed:
+		m.ResetInvoicerConfirmed()
+		return nil
+	case invoice.FieldInvoicerConfirmedAt:
+		m.ResetInvoicerConfirmedAt()
+		return nil
+	case invoice.FieldCustomerConfirmed:
+		m.ResetCustomerConfirmed()
+		return nil
+	case invoice.FieldCustomerConfirmedAt:
+		m.ResetCustomerConfirmedAt()
+		return nil
+	case invoice.FieldCustomerDisputed:
+		m.ResetCustomerDisputed()
+		return nil
+	case invoice.FieldCustomerDisputeReason:
+		m.ResetCustomerDisputeReason()
+		return nil
+	case invoice.FieldCustomerDisputedAt:
+		m.ResetCustomerDisputedAt()
+		return nil
+	case invoice.FieldGracePeriodExpiresAt:
+		m.ResetGracePeriodExpiresAt()
+		return nil
+	case invoice.FieldDisputePeriodExpiresAt:
+		m.ResetDisputePeriodExpiresAt()
+		return nil
+	case invoice.FieldAdminResolution:
+		m.ResetAdminResolution()
+		return nil
+	case invoice.FieldWorkflowID:
+		m.ResetWorkflowID()
+		return nil
+	case invoice.FieldItems:
+		m.ResetItems()
 		return nil
 	case invoice.FieldPeriodStart:
 		m.ResetPeriodStart()
@@ -10243,6 +12535,12 @@ func (m *InvoiceMutation) ResetField(name string) error {
 		return nil
 	case invoice.FieldPaidAt:
 		m.ResetPaidAt()
+		return nil
+	case invoice.FieldCompletedAt:
+		m.ResetCompletedAt()
+		return nil
+	case invoice.FieldCancelledAt:
+		m.ResetCancelledAt()
 		return nil
 	}
 	return fmt.Errorf("unknown Invoice field %s", name)

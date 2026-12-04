@@ -21,6 +21,14 @@ type MutationResolver interface {
 	Login(ctx context.Context, input model.Login) (*model.LoginResponse, error)
 	RequestOtp(ctx context.Context, input *model.RequestOtp) (*model.OTPResponse, error)
 	Logout(ctx context.Context) (bool, error)
+	GenerateInvoice(ctx context.Context, input model.CreateInvoiceInput) (*model.InvoiceDetail, error)
+	SendInvoiceEmail(ctx context.Context, invoiceID string) (bool, error)
+	PayInvoice(ctx context.Context, input model.PayInvoiceInput) (*model.InvoiceDetail, error)
+	ConfirmInvoiceFulfillment(ctx context.Context, input model.ConfirmInvoiceFulfillmentInput) (*model.InvoiceDetail, error)
+	CancelInvoiceByBusiness(ctx context.Context, input model.CancelInvoiceByBusinessInput) (*model.InvoiceDetail, error)
+	CancelInvoiceByCustomer(ctx context.Context, input model.CancelInvoiceByCustomerInput) (*model.InvoiceDetail, error)
+	SettlePartialInvoiceCompletion(ctx context.Context, input model.PartialInvoiceCompletionInput) (*model.InvoiceDetail, error)
+	RaiseInvoiceConcern(ctx context.Context, input model.RaiseInvoiceConcernInput) (*model.InvoiceDetail, error)
 	NubanTransfer(ctx context.Context, input model.TransferPayload) (*model.TransferResult, error)
 	GenerateStaticNubanAccount(ctx context.Context, walletType *model.WalletType) (*model.StaticNubanAccountDetail, error)
 	GenerateStablecoin(ctx context.Context, input *model.StablecoinInput) (*model.Stablecoin, error)
@@ -64,6 +72,39 @@ func (ec *executionContext) field_Mutation_businessDetail_args(ctx context.Conte
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_cancel_invoice_by_business_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNCancelInvoiceByBusinessInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐCancelInvoiceByBusinessInput)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_cancel_invoice_by_customer_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNCancelInvoiceByCustomerInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐCancelInvoiceByCustomerInput)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_confirm_invoice_fulfillment_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNConfirmInvoiceFulfillmentInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐConfirmInvoiceFulfillmentInput)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_deleteDocument_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -97,6 +138,17 @@ func (ec *executionContext) field_Mutation_generateStaticNubanAccount_args(ctx c
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_generate_invoice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNCreateInvoiceInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐCreateInvoiceInput)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_login_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -112,6 +164,28 @@ func (ec *executionContext) field_Mutation_nubanTransfer_args(ctx context.Contex
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNTransferPayload2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐTransferPayload)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_pay_invoice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNPayInvoiceInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐPayInvoiceInput)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_raise_invoice_concern_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNRaiseInvoiceConcernInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐRaiseInvoiceConcernInput)
 	if err != nil {
 		return nil, err
 	}
@@ -156,6 +230,28 @@ func (ec *executionContext) field_Mutation_requestUserVerification_args(ctx cont
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNverificationPayload2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐVerificationPayload)
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_send_invoice_email_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "invoice_id", ec.unmarshalNString2string)
+	if err != nil {
+		return nil, err
+	}
+	args["invoice_id"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_settle_partial_invoice_completion_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNPartialInvoiceCompletionInput2githubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐPartialInvoiceCompletionInput)
 	if err != nil {
 		return nil, err
 	}
@@ -473,6 +569,880 @@ func (ec *executionContext) fieldContext_Mutation_logout(_ context.Context, fiel
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return nil, errors.New("field of type Boolean does not have child fields")
 		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_generate_invoice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_generate_invoice,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().GenerateInvoice(ctx, fc.Args["input"].(model.CreateInvoiceInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_generate_invoice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_generate_invoice_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_send_invoice_email(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_send_invoice_email,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().SendInvoiceEmail(ctx, fc.Args["invoice_id"].(string))
+		},
+		nil,
+		ec.marshalNBoolean2bool,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_send_invoice_email(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Boolean does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_send_invoice_email_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_pay_invoice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_pay_invoice,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().PayInvoice(ctx, fc.Args["input"].(model.PayInvoiceInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_pay_invoice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_pay_invoice_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_confirm_invoice_fulfillment(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_confirm_invoice_fulfillment,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().ConfirmInvoiceFulfillment(ctx, fc.Args["input"].(model.ConfirmInvoiceFulfillmentInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_confirm_invoice_fulfillment(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_confirm_invoice_fulfillment_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_cancel_invoice_by_business(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_cancel_invoice_by_business,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().CancelInvoiceByBusiness(ctx, fc.Args["input"].(model.CancelInvoiceByBusinessInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_cancel_invoice_by_business(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_cancel_invoice_by_business_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_cancel_invoice_by_customer(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_cancel_invoice_by_customer,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().CancelInvoiceByCustomer(ctx, fc.Args["input"].(model.CancelInvoiceByCustomerInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_cancel_invoice_by_customer(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_cancel_invoice_by_customer_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_settle_partial_invoice_completion(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_settle_partial_invoice_completion,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().SettlePartialInvoiceCompletion(ctx, fc.Args["input"].(model.PartialInvoiceCompletionInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_settle_partial_invoice_completion(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_settle_partial_invoice_completion_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_raise_invoice_concern(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_Mutation_raise_invoice_concern,
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.resolvers.Mutation().RaiseInvoiceConcern(ctx, fc.Args["input"].(model.RaiseInvoiceConcernInput))
+		},
+		nil,
+		ec.marshalNInvoiceDetail2ᚖgithubᚗcomᚋToflexᚋdirectory_v2ᚋgraphᚋmodelᚐInvoiceDetail,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_Mutation_raise_invoice_concern(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_InvoiceDetail_id(ctx, field)
+			case "reference":
+				return ec.fieldContext_InvoiceDetail_reference(ctx, field)
+			case "status":
+				return ec.fieldContext_InvoiceDetail_status(ctx, field)
+			case "payment_status":
+				return ec.fieldContext_InvoiceDetail_payment_status(ctx, field)
+			case "fulfillment_status":
+				return ec.fieldContext_InvoiceDetail_fulfillment_status(ctx, field)
+			case "amount":
+				return ec.fieldContext_InvoiceDetail_amount(ctx, field)
+			case "currency":
+				return ec.fieldContext_InvoiceDetail_currency(ctx, field)
+			case "invoicer_owner_id":
+				return ec.fieldContext_InvoiceDetail_invoicer_owner_id(ctx, field)
+			case "recipient_owner_id":
+				return ec.fieldContext_InvoiceDetail_recipient_owner_id(ctx, field)
+			case "recipient_email":
+				return ec.fieldContext_InvoiceDetail_recipient_email(ctx, field)
+			case "recipient_name":
+				return ec.fieldContext_InvoiceDetail_recipient_name(ctx, field)
+			case "title":
+				return ec.fieldContext_InvoiceDetail_title(ctx, field)
+			case "description":
+				return ec.fieldContext_InvoiceDetail_description(ctx, field)
+			case "terms":
+				return ec.fieldContext_InvoiceDetail_terms(ctx, field)
+			case "mobilization_percentage":
+				return ec.fieldContext_InvoiceDetail_mobilization_percentage(ctx, field)
+			case "cancellation_fee_percentage":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_percentage(ctx, field)
+			case "paid_amount":
+				return ec.fieldContext_InvoiceDetail_paid_amount(ctx, field)
+			case "mobilization_amount":
+				return ec.fieldContext_InvoiceDetail_mobilization_amount(ctx, field)
+			case "holding_amount":
+				return ec.fieldContext_InvoiceDetail_holding_amount(ctx, field)
+			case "refunded_amount":
+				return ec.fieldContext_InvoiceDetail_refunded_amount(ctx, field)
+			case "settled_amount":
+				return ec.fieldContext_InvoiceDetail_settled_amount(ctx, field)
+			case "cancellation_fee_amount":
+				return ec.fieldContext_InvoiceDetail_cancellation_fee_amount(ctx, field)
+			case "invoicer_confirmed":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed(ctx, field)
+			case "invoicer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_invoicer_confirmed_at(ctx, field)
+			case "customer_confirmed":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed(ctx, field)
+			case "customer_confirmed_at":
+				return ec.fieldContext_InvoiceDetail_customer_confirmed_at(ctx, field)
+			case "customer_disputed":
+				return ec.fieldContext_InvoiceDetail_customer_disputed(ctx, field)
+			case "customer_dispute_reason":
+				return ec.fieldContext_InvoiceDetail_customer_dispute_reason(ctx, field)
+			case "customer_disputed_at":
+				return ec.fieldContext_InvoiceDetail_customer_disputed_at(ctx, field)
+			case "grace_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_grace_period_expires_at(ctx, field)
+			case "dispute_period_expires_at":
+				return ec.fieldContext_InvoiceDetail_dispute_period_expires_at(ctx, field)
+			case "admin_resolution":
+				return ec.fieldContext_InvoiceDetail_admin_resolution(ctx, field)
+			case "items":
+				return ec.fieldContext_InvoiceDetail_items(ctx, field)
+			case "due_at":
+				return ec.fieldContext_InvoiceDetail_due_at(ctx, field)
+			case "paid_at":
+				return ec.fieldContext_InvoiceDetail_paid_at(ctx, field)
+			case "completed_at":
+				return ec.fieldContext_InvoiceDetail_completed_at(ctx, field)
+			case "cancelled_at":
+				return ec.fieldContext_InvoiceDetail_cancelled_at(ctx, field)
+			case "created_at":
+				return ec.fieldContext_InvoiceDetail_created_at(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type InvoiceDetail", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_raise_invoice_concern_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
 	}
 	return fc, nil
 }
@@ -1390,6 +2360,62 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		case "logout":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_logout(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "generate_invoice":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_generate_invoice(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "send_invoice_email":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_send_invoice_email(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "pay_invoice":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_pay_invoice(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "confirm_invoice_fulfillment":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_confirm_invoice_fulfillment(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "cancel_invoice_by_business":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_cancel_invoice_by_business(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "cancel_invoice_by_customer":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_cancel_invoice_by_customer(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "settle_partial_invoice_completion":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_settle_partial_invoice_completion(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "raise_invoice_concern":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_raise_invoice_concern(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++

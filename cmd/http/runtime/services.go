@@ -5,6 +5,7 @@ import (
 	"github.com/Toflex/directory_v2/internal/business"
 	"github.com/Toflex/directory_v2/internal/crypto"
 	"github.com/Toflex/directory_v2/internal/currency"
+	"github.com/Toflex/directory_v2/internal/invoice"
 	"github.com/Toflex/directory_v2/internal/nuban"
 	"github.com/Toflex/directory_v2/internal/transaction"
 	"github.com/Toflex/directory_v2/internal/wallet"
@@ -34,6 +35,11 @@ func initializeService(i do.Injector) {
 	do.Provide(i, func(i do.Injector) (crypto.IService, error) {
 		return crypto.NewService(i), nil
 	})
+	do.Provide(i, func(i do.Injector) (invoice.IService, error) {
+		svc := invoice.NewService(i)
+		invoice.RegisterTemporalWorker(i, invoice.NewInvoiceActivities(svc))
+		return svc, nil
+	})
 }
 
 type RegisteredService struct {
@@ -45,6 +51,7 @@ type RegisteredService struct {
 	TransactionService    transaction.IService
 	NubanService          nuban.IService
 	CryptoService         crypto.IService
+	InvoiceService        invoice.IService
 }
 
 // NewService initializes and returns a new instance of the Service struct.
@@ -58,6 +65,7 @@ func NewService(i do.Injector) *RegisteredService {
 		TransactionService:    do.MustInvoke[transaction.IService](i),
 		NubanService:          do.MustInvoke[nuban.IService](i),
 		CryptoService:         do.MustInvoke[crypto.IService](i),
+		InvoiceService:        do.MustInvoke[invoice.IService](i),
 	}
 	return s
 }
